@@ -1,0 +1,385 @@
+// Einstieg: Szene, Kamera, Navigation durch die Schritte, Panel.
+// Die Schritte selbst stehen in src/steps/ – hier nichts Modell-Spezifisches einbauen.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { steps } from './steps/index.js';
+import { buildModel, disposeModel } from './lib/builder.js';
+
+const COLORS = { neu: 0x2fbf71, geaendert: 0xf5a623, entfernt: 0xe5484d };
+
+// ---------- Renderer & Szene ----------
+const host = document.getElementById('canvas-host');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+host.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.className = 'label-layer';
+host.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeceae6);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0xb8b0a4, 0.6);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(2.5, 4, 3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -3; sun.shadow.camera.right = 3;
+sun.shadow.camera.top = 3; sun.shadow.camera.bottom = -3;
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.01;
+scene.add(sun);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+camera.position.set(2.6, 2.0, 3.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.7, 0.4);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 0.2;
+controls.maxDistance = 12;
+
+// Bodenraster: 100-mm-Linien, kräftiger alle 1000 mm (blendet mit "Hilfsobjekte" aus)
+const grid = new THREE.Group();
+const fine = new THREE.GridHelper(4, 40, 0xc9c4bb, 0xdcd8d1);
+const coarse = new THREE.GridHelper(4, 4, 0xa59f95, 0xa59f95);
+fine.position.set(0, 0.0005, 1.5); coarse.position.set(0, 0.001, 1.5);
+fine.scale.set(1, 1, 0.75); coarse.scale.set(1, 1, 0.75);
+grid.add(fine, coarse);
+scene.add(grid);
+
+// ---------- Zustand ----------
+const state = {
+  index: 0,
+  showDiff: true,
+  showDims: true,
+  showHelpers: true,
+  comparePrev: false,
+  current: null,  // Model für aktuellen Schritt
+  previous: null, // Model für Schritt davor (für Diff)
+  overlay: new THREE.Group(), // Diff-Markierungen
+  selected: null,
+};
+scene.add(state.overlay);
+
+// ---------- Kamera-Ansichten ----------
+const VIEWS = {
+  perspektive: { position: [2.6, 2.0, 3.4], ziel: [0, 0.7, 0.4] },
+  vorne:       { position: [0, 1.0, 3.6],   ziel: [0, 0.8, 0.4] },
+  oben:        { position: [0, 4.2, 0.45],  ziel: [0, 0.7, 0.45] },
+  links:       { position: [-3.4, 1.0, 0.5], ziel: [0, 0.8, 0.5] },
+  rechts:      { position: [3.4, 1.0, 0.5],  ziel: [0, 0.8, 0.5] },
+};
+let camTween = null;
+function flyTo(view, instant = false) {
+  if (!view) return;
+  const toPos = new THREE.Vector3(...view.position);
+  const toTarget = new THREE.Vector3(...view.ziel);
+  if (instant) {
+    camera.position.copy(toPos); controls.target.copy(toTarget); controls.update(); return;
+  }
+  camTween = { t: 0, fromPos: camera.position.clone(), fromTarget: controls.target.clone(), toPos, toTarget };
+}
+
+// ---------- Diff-Markierungen ----------
+function clearOverlay() {
+  for (const c of [...state.overlay.children]) {
+    state.overlay.remove(c);
+    c.traverse((o) => { o.geometry?.dispose(); if (o.material && o.userData.ownMaterial) o.material.dispose(); });
+  }
+}
+
+function edgesFor(obj, color) {
+  const g = new THREE.Group();
+  obj.updateWorldMatrix(true, true);
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const e = new THREE.LineSegments(
+      new THREE.EdgesGeometry(o.geometry, 25),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95, depthTest: true })
+    );
+    e.userData.ownMaterial = true;
+    e.matrixAutoUpdate = false;
+    e.matrix.copy(o.matrixWorld);
+    g.add(e);
+  });
+  return g;
+}
+
+function ghostFor(obj) {
+  const g = new THREE.Group();
+  obj.updateWorldMatrix(true, true);
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = new THREE.Mesh(o.geometry.clone(), new THREE.MeshBasicMaterial({
+      color: COLORS.entfernt, transparent: true, opacity: 0.25, depthWrite: false,
+    }));
+    m.userData.ownMaterial = true;
+    m.matrixAutoUpdate = false;
+    m.matrix.copy(o.matrixWorld);
+    g.add(m);
+  });
+  g.add(edgesFor(obj, COLORS.entfernt));
+  return g;
+}
+
+/** Ermittelt, was in Schritt index gegenüber index-1 neu/geändert/entfernt ist. */
+function diff(current, previous, index) {
+  const neu = [], geaendert = [], entfernt = [];
+  for (const [id, p] of current.parts) {
+    if (!previous || !previous.parts.has(id)) neu.push(id);
+    else if (p.changedIn === index) geaendert.push(id);
+  }
+  if (previous) for (const id of previous.parts.keys()) if (!current.parts.has(id)) entfernt.push(id);
+  return { neu, geaendert, entfernt };
+}
+
+function renderOverlay(changes) {
+  clearOverlay();
+  if (!state.showDiff || state.comparePrev) return;
+  const visible = (m, id) => m.parts.get(id).obj.visible;
+  changes = { ...changes, neu: changes.neu.filter((id) => visible(state.current, id)), geaendert: changes.geaendert.filter((id) => visible(state.current, id)) };
+  for (const id of changes.neu) state.overlay.add(edgesFor(state.current.parts.get(id).obj, COLORS.neu));
+  for (const id of changes.geaendert) state.overlay.add(edgesFor(state.current.parts.get(id).obj, COLORS.geaendert));
+  for (const id of changes.entfernt) state.overlay.add(ghostFor(state.previous.parts.get(id).obj));
+}
+
+// ---------- Sichtbarkeit ----------
+function applyVisibility() {
+  for (const model of [state.current, state.previous]) {
+    if (!model) continue;
+    const isShown = state.comparePrev ? model === state.previous : model === state.current;
+    model.root.visible = isShown;
+    for (const d of model.dims.values()) {
+      d.obj.visible = state.showDims;
+      d.obj.traverse((o) => { if (o.isCSS2DObject) o.element.style.display = isShown && state.showDims ? '' : 'none'; });
+    }
+    for (const p of model.parts.values()) if (p.meta.hilfsobjekt) p.obj.visible = state.showHelpers;
+  }
+  if (state.current) {
+    const changes = diff(state.current, state.previous, state.index);
+    renderOverlay(changes);
+  }
+  grid.visible = state.showHelpers;
+  document.getElementById('compare-badge').hidden = !state.comparePrev;
+}
+
+// ---------- Schritt laden ----------
+const $ = (id) => document.getElementById(id);
+function showError(err) {
+  console.error(err);
+  const box = $('error');
+  box.hidden = false;
+  box.textContent = err.message;
+}
+
+function goTo(index, { fly = false } = {}) {
+  index = Math.max(0, Math.min(steps.length - 1, index));
+  $('error').hidden = true;
+  for (const m of [state.current, state.previous]) if (m) { scene.remove(m.root); disposeModel(m); }
+  state.current = state.previous = null;
+  state.index = index;
+  try {
+    state.current = buildModel(steps, index);
+    state.previous = index > 0 ? buildModel(steps, index - 1) : null;
+  } catch (err) {
+    showError(err);
+  }
+  if (state.current) scene.add(state.current.root);
+  if (state.previous) scene.add(state.previous.root);
+  selectPart(null);
+  applyVisibility();
+  renderPanel();
+  if (fly && steps[index].kamera) flyTo(steps[index].kamera);
+  if (location.hash !== `#schritt=${index}`) history.replaceState(null, '', `#schritt=${index}`);
+}
+
+// ---------- Panel ----------
+function li(text, cls) { const el = document.createElement('li'); el.textContent = text; if (cls) el.className = cls; return el; }
+
+function renderPanel() {
+  const s = steps[state.index];
+  $('step-counter').textContent = `Schritt ${state.index} / ${steps.length - 1}`;
+  $('step-title').textContent = s.titel;
+  $('step-short').textContent = s.kurz ?? '';
+  $('step-desc').replaceChildren(...(s.beschreibung ?? []).map((t) => li(t)));
+
+  const qs = s.offeneFragen ?? [];
+  $('sec-questions').hidden = qs.length === 0;
+  $('step-questions').replaceChildren(...qs.map((t) => li(t)));
+
+  if (state.current) {
+    const ch = diff(state.current, state.previous, state.index);
+    const name = (m, id) => m.parts.get(id).meta.name;
+    const items = [
+      ...ch.neu.map((id) => li(`neu: ${name(state.current, id)}`, 'c-new')),
+      ...ch.geaendert.map((id) => li(`geändert: ${name(state.current, id)}`, 'c-changed')),
+      ...ch.entfernt.map((id) => li(`entfernt: ${name(state.previous, id)}`, 'c-removed')),
+    ];
+    $('step-changes').replaceChildren(...(items.length ? items : [li('keine Teile verändert')]));
+
+    const rows = [...state.current.parts.entries()].map(([id, p]) => {
+      const tr = document.createElement('tr');
+      tr.dataset.id = id;
+      if (p.addedIn === state.index) tr.className = 'r-new';
+      else if (p.changedIn === state.index) tr.className = 'r-changed';
+      for (const t of [p.meta.name, p.meta.masse ?? '–', String(p.addedIn)]) {
+        const td = document.createElement('td'); td.textContent = t; tr.appendChild(td);
+      }
+      tr.addEventListener('click', () => selectPart(id));
+      return tr;
+    });
+    $('parts').querySelector('tbody').replaceChildren(...rows);
+  }
+
+  const dots = steps.map((st, i) => {
+    const el = document.createElement('li');
+    const b = document.createElement('button');
+    b.textContent = i;
+    b.title = `${i}: ${st.titel}`;
+    if (i === state.index) b.setAttribute('aria-current', 'step');
+    if (i < state.index) b.className = 'done';
+    b.addEventListener('click', () => goTo(i, { fly: true }));
+    el.appendChild(b);
+    return el;
+  });
+  $('timeline-dots').replaceChildren(...dots);
+  $('b-prev').disabled = state.index === 0;
+  $('b-next').disabled = state.index === steps.length - 1;
+}
+
+// ---------- Auswahl per Klick ----------
+let selectionOverlay = null;
+function selectPart(id) {
+  if (selectionOverlay) { scene.remove(selectionOverlay); selectionOverlay.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); selectionOverlay = null; }
+  state.selected = id;
+  document.querySelectorAll('#parts tr.selected').forEach((r) => r.classList.remove('selected'));
+  if (!id || !state.current?.parts.has(id)) { $('sec-selected').hidden = true; return; }
+  const p = state.current.parts.get(id);
+  selectionOverlay = edgesFor(p.obj, 0x1f6feb);
+  scene.add(selectionOverlay);
+  document.querySelector(`#parts tr[data-id="${CSS.escape(id)}"]`)?.classList.add('selected');
+  const dl = document.createElement('dl');
+  const entries = { ID: id, ...p.meta, 'hinzugefügt in Schritt': p.addedIn, 'zuletzt geändert in Schritt': p.changedIn };
+  for (const [k, v] of Object.entries(entries)) {
+    if (v === undefined || k === 'name') continue;
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = String(v);
+    dl.append(dt, dd);
+  }
+  const h = document.createElement('h3'); h.textContent = p.meta.name;
+  $('selected').replaceChildren(h, dl);
+  $('sec-selected').hidden = false;
+}
+
+const raycaster = new THREE.Raycaster();
+let downAt = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4 || !state.current) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.intersectObject(state.current.root, true).find((h) => h.object.visible && h.object.userData.partId);
+  selectPart(hit ? hit.object.userData.partId : null);
+});
+
+// ---------- Bedienung ----------
+$('b-prev').addEventListener('click', () => goTo(state.index - 1, { fly: true }));
+$('b-next').addEventListener('click', () => goTo(state.index + 1, { fly: true }));
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+  flyTo(b.dataset.view === 'schritt' ? steps[state.index].kamera ?? VIEWS.perspektive : VIEWS[b.dataset.view]);
+}));
+const bindToggle = (id, key) => $(id).addEventListener('change', (e) => { state[key] = e.target.checked; applyVisibility(); });
+bindToggle('t-diff', 'showDiff');
+bindToggle('t-dims', 'showDims');
+bindToggle('t-helpers', 'showHelpers');
+const setCompare = (on) => { if (state.comparePrev === on || (on && !state.previous)) return; state.comparePrev = on; applyVisibility(); };
+const hold = $('b-prev-hold');
+hold.addEventListener('pointerdown', () => setCompare(true));
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) hold.addEventListener(ev, () => setCompare(false));
+
+const flip = (id) => { const el = $(id); el.checked = !el.checked; el.dispatchEvent(new Event('change')); };
+window.addEventListener('keydown', (e) => {
+  if (e.target.closest?.('input, textarea')) return;
+  const viewKeys = { 1: 'perspektive', 2: 'vorne', 3: 'oben', 4: 'links', 5: 'rechts' };
+  if (e.key === 'ArrowRight') goTo(state.index + 1, { fly: true });
+  else if (e.key === 'ArrowLeft') goTo(state.index - 1, { fly: true });
+  else if (e.key === 'Home') goTo(0, { fly: true });
+  else if (e.key === 'End') goTo(steps.length - 1, { fly: true });
+  else if (e.key === 'v' || e.key === 'V') setCompare(true);
+  else if (e.key === 'd' || e.key === 'D') flip('t-diff');
+  else if (e.key === 'm' || e.key === 'M') flip('t-dims');
+  else if (e.key === 'h' || e.key === 'H') flip('t-helpers');
+  else if (e.key === 'c' || e.key === 'C') flyTo(steps[state.index].kamera ?? VIEWS.perspektive);
+  else if (viewKeys[e.key]) flyTo(VIEWS[viewKeys[e.key]]);
+  else return;
+  e.preventDefault();
+});
+window.addEventListener('keyup', (e) => { if (e.key === 'v' || e.key === 'V') setCompare(false); });
+window.addEventListener('hashchange', () => {
+  const n = readHash();
+  if (n !== null && n !== state.index) goTo(n, { fly: true });
+});
+
+function readHash() {
+  const m = location.hash.match(/schritt=(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+
+// ---------- Größe & Render-Loop ----------
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h);
+  labelRenderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (camTween) {
+    camTween.t = Math.min(1, camTween.t + dt / 0.7);
+    const k = 1 - Math.pow(1 - camTween.t, 3);
+    camera.position.lerpVectors(camTween.fromPos, camTween.toPos, k);
+    controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, k);
+    if (camTween.t >= 1) camTween = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+});
+
+// ---------- Start ----------
+const start = readHash() ?? steps.length - 1;
+goTo(start);
+flyTo(steps[state.index].kamera ?? VIEWS.perspektive, true);
+
+// Test-/Automatisierungs-Schnittstelle (tools/check.mjs, tools/screenshot.mjs)
+window.__desk = {
+  count: steps.length,
+  goTo: (n) => goTo(n),
+  view: (name) => flyTo(name === 'schritt' ? steps[state.index].kamera ?? VIEWS.perspektive : VIEWS[name], true),
+  current: () => state.index,
+  parts: () => state.current ? [...state.current.parts.entries()].map(([id, p]) => ({ id, ...p.meta, addedIn: p.addedIn, changedIn: p.changedIn })) : [],
+  bounds: (id) => {
+    const b = new THREE.Box3().setFromObject(state.current.parts.get(id).obj);
+    return { min: b.min.toArray().map((v) => Math.round(v * 1000)), max: b.max.toArray().map((v) => Math.round(v * 1000)) };
+  },
+  error: () => ($('error').hidden ? null : $('error').textContent),
+  ready: true,
+};

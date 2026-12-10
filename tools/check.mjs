@@ -1,0 +1,34 @@
+// Rendert JEDEN Schritt in Chromium und bricht ab, sobald etwas schiefgeht:
+// Konsolenfehler, Exceptions in build(), doppelte IDs, Teile unter dem Boden.
+// Aufruf: npm run check
+import { chromium } from './pw.mjs';
+import { startServer } from './serve.mjs';
+
+const server = await startServer(0);
+const url = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+const problems = [];
+page.on('console', (m) => { if (m.type() === 'error') problems.push(`Konsole: ${m.text()}`); });
+page.on('pageerror', (e) => problems.push(`Exception: ${e.message}`));
+
+await page.goto(url + '#schritt=0');
+await page.waitForFunction(() => window.__desk?.ready, null, { timeout: 15000 });
+const count = await page.evaluate(() => window.__desk.count);
+
+for (let i = 0; i < count; i++) {
+  const r = await page.evaluate((n) => {
+    window.__desk.goTo(n);
+    const parts = window.__desk.parts();
+    const below = parts.filter((p) => p.id !== 'boden' && window.__desk.bounds(p.id).min[1] < -1).map((p) => p.id);
+    return { error: window.__desk.error(), n: parts.length, below };
+  }, i);
+  if (r.error) problems.push(`Schritt ${i}: ${r.error}`);
+  if (r.below.length) problems.push(`Schritt ${i}: Teile unter dem Fußboden: ${r.below.join(', ')}`);
+  console.log(`Schritt ${i}: ${r.n} Teile ${r.error ? '✗' : '✓'}`);
+}
+
+await browser.close();
+server.close();
+if (problems.length) { console.error('\nPROBLEME:\n- ' + problems.join('\n- ')); process.exit(1); }
+console.log(`\nAlle ${count} Schritte OK.`);

@@ -1,0 +1,17 @@
+{
+  "name": "schreibtisch",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Schritt-für-Schritt 3D-Planung des Schreibtischs (Three.js)",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "check": "node tools/check.mjs",
+    "shots": "node tools/screenshot.mjs",
+    "masse": "node tools/measure.mjs"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  }
+}

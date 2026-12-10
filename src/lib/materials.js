@@ -1,0 +1,43 @@
+// Materialbibliothek. Steps verwenden Materialien nur über ihren Namen (ctx.mat('eiche')),
+// damit Farben/Oberflächen zentral angepasst werden können.
+import * as THREE from 'three';
+
+const defs = {
+  // Holz
+  eiche:        { color: 0xc8a27a, roughness: 0.65, metalness: 0.0 },
+  nussbaum:     { color: 0x6b4a32, roughness: 0.6,  metalness: 0.0 },
+  birke_multiplex: { color: 0xe2cfa8, roughness: 0.7, metalness: 0.0 },
+  // Metall
+  stahl_schwarz:{ color: 0x2a2a2d, roughness: 0.45, metalness: 0.6 },
+  stahl_weiss:  { color: 0xe8e8e6, roughness: 0.4,  metalness: 0.3 },
+  alu:          { color: 0xb8bcc2, roughness: 0.3,  metalness: 0.9 },
+  // Kunststoff / Sonstiges
+  kunststoff_schwarz: { color: 0x1c1c1f, roughness: 0.55, metalness: 0.0 },
+  kunststoff_weiss:   { color: 0xf2f2f0, roughness: 0.5,  metalness: 0.0 },
+  filz_grau:    { color: 0x7d7f84, roughness: 0.95, metalness: 0.0 },
+  glas:         { color: 0xbfd8e8, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.3 },
+  bildschirm:   { color: 0x0b0d12, roughness: 0.2,  metalness: 0.1 },
+  led_warm:     { color: 0xffd9a0, emissive: 0xffc070, emissiveIntensity: 1.5, roughness: 0.4 },
+  led_rgb:      { color: 0x9fd0ff, emissive: 0x6fb0ff, emissiveIntensity: 1.5, roughness: 0.4 },
+  // Raum
+  boden:        { color: 0xd9d4cc, roughness: 0.9,  metalness: 0.0 },
+  wand:         { color: 0xf4f2ee, roughness: 0.95, metalness: 0.0 },
+  hilfsobjekt:  { color: 0x9aa3ad, roughness: 0.9, metalness: 0.0, transparent: true, opacity: 0.45 },
+  // Platzhalter (für noch nicht genau definierte Teile)
+  platzhalter:  { color: 0xff8fb1, roughness: 0.8, metalness: 0.0, transparent: true, opacity: 0.6 },
+};
+
+const cache = new Map();
+
+export function getMaterial(name) {
+  if (typeof name !== 'string') return name; // erlaubt eigenes THREE.Material
+  if (cache.has(name)) return cache.get(name);
+  const def = defs[name];
+  if (!def) throw new Error(`Unbekanntes Material "${name}". Verfügbar: ${Object.keys(defs).join(', ')}`);
+  const m = new THREE.MeshStandardMaterial(def);
+  m.name = name;
+  cache.set(name, m);
+  return m;
+}
+
+export const materialNames = Object.keys(defs);
