@@ -6,6 +6,7 @@ const defs = {
   // Holz
   eiche:        { color: 0xc8a27a, roughness: 0.65, metalness: 0.0 },
   nussbaum:     { color: 0x6b4a32, roughness: 0.6,  metalness: 0.0 },
+  walnuss:      { color: 0x5b3a26, roughness: 0.5,  metalness: 0.0 }, // amerik. Nussbaum, geölt
   birke_multiplex: { color: 0xe2cfa8, roughness: 0.7, metalness: 0.0 },
   // Metall
   stahl_schwarz:{ color: 0x2a2a2d, roughness: 0.45, metalness: 0.6 },
@@ -22,6 +23,7 @@ const defs = {
   // Raum
   boden:        { color: 0xd9d4cc, roughness: 0.9,  metalness: 0.0 },
   wand:         { color: 0xf4f2ee, roughness: 0.95, metalness: 0.0 },
+  decke:        { color: 0xfbfaf7, roughness: 0.95, metalness: 0.0, emissive: 0xdedad3, emissiveIntensity: 0.75 }, // Licht kommt von oben → selbstleuchtend, sonst schwarz
   hilfsobjekt:  { color: 0x9aa3ad, roughness: 0.9, metalness: 0.0, transparent: true, opacity: 0.45 },
   // Platzhalter (für noch nicht genau definierte Teile)
   platzhalter:  { color: 0xff8fb1, roughness: 0.8, metalness: 0.0, transparent: true, opacity: 0.6 },
