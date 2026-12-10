@@ -180,8 +180,10 @@ export function createContext(model, stepIndex, params = {}, steps = [], { hinwe
      * Nummerierte Markierung im Modell: zeigt dem Nutzer, WO etwas gemacht wurde.
      * Nur für den gerade angezeigten Schritt sichtbar (in früheren Schritten ignoriert).
      * punkt in mm, text = kurze Erklärung (erscheint nummeriert im Panel).
+     * opts.masse = IDs der Maßlinien, die zu diesem Punkt gehören (nur diese werden standardmäßig gezeigt),
+     * opts.details = weitere Zeilen, die beim Antippen des Punkts erscheinen.
      */
-    hinweis(text, punkt) {
+    hinweis(text, punkt, { masse = [], details = [] } = {}) {
       if (!hinweise) return;
       const nr = model.hinweise.length + 1;
       const el = document.createElement('div');
@@ -192,7 +194,8 @@ export function createContext(model, stepIndex, params = {}, steps = [], { hinwe
       pin.position.copy(v3(punkt));
       pin.userData.isHinweis = true;
       model.root.add(pin);
-      model.hinweise.push({ nr, text, obj: pin });
+      el.dataset.nr = String(nr);
+      model.hinweise.push({ nr, text, obj: pin, el, masse, details });
     },
 
     removeDim(id) {

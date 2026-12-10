@@ -29,8 +29,9 @@ Lies zuerst `CLAUDE.md` (Koordinatensystem, ctx-API), falls nicht schon im Konte
 - Stabile, sprechende IDs. Bestehende Teile nur per `ctx.update/replace/remove` ändern.
 - Wichtige Maße zusätzlich als `ctx.dim(...)` einzeichnen (Breite, Höhe, Abstände).
 - `kamera` so setzen, dass das neue Feature gut sichtbar ist (Meter!).
-- Für jede wichtige Änderung `ctx.hinweis('Was hier gemacht wurde', [x, y, z])` setzen (Pflicht – der Nutzer will
-  im Modell sehen, was passiert ist).
+- Für jede wichtige Änderung `ctx.hinweis('Was hier gemacht wurde', [x, y, z], { masse: ['mass-…'], details: ['…'] })`
+  setzen (Pflicht – der Nutzer will im Modell sehen, was passiert ist). Jede neue Maßlinie einem Punkt zuordnen:
+  der Viewer zeigt standardmäßig NUR Maße, die in `masse` eines Punkts stehen; Antippen zeigt Maße + `details`.
 - Ist das Feature bei Sitzhöhe verdeckt: `ansicht: { parameter: { tischhoehe: 2000 } }` – beim Öffnen des Schritts
   fährt der Tisch dorthin.
 - Fehlt ein Material: in `src/lib/materials.js` ergänzen.
@@ -38,7 +39,7 @@ Lies zuerst `CLAUDE.md` (Koordinatensystem, ctx-API), falls nicht schon im Konte
 
 ## 4. Prüfen (Pflicht)
 - `npm run check` → muss „Alle N Schritte OK“ melden.
-- `npm run shots -- NN` → alle 6 Ansichten mit Read ansehen. Stimmen Lage, Proportionen,
+- `npm run shots -- NN` und `HANDY=1 npm run shots -- NN schritt` → mit Read ansehen. Stimmen Lage, Proportionen,
   Abstände mit der Maßtabelle? Ist das Feature von der Schritt-Kamera aus gut sichtbar?
 - Bei Maßen/Statik/Ergonomie unsicher → Agent `masse-pruefer`. Für eine unabhängige
   Sichtprüfung → Agent `visueller-pruefer`.

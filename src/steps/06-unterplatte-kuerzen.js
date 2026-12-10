@@ -100,14 +100,14 @@ export default {
     ctx.dim('mass-saeule-hinten', { from: [850, Y + 8, 1000], to: [850, Y + 8, S['saeule-rechts'].z], label: '350 mm' });
 
     // --- Markierungen
-    ctx.hinweis('Seitenteil oben + unten jetzt 1 m lang (vorher 1,20 m).', [-700, Y, SEITE_ENDE - 60]);
-    ctx.hinweis('Bein Seitenteil: mit dem Seitenteil 20 cm zurück + 5 cm zur Außenkante links.', [-750, BOX_H / 2, SEITE_ENDE - 300]);
-    ctx.hinweis('Hauptbeine 5 cm Richtung Wand; Ecksäule links zusätzlich 5 cm zur Außenkante.', [700, Y + 250, S['saeule-rechts'].z]);
-    ctx.hinweis('10 cm Schlitz über die ganze Breite – Platz für die Traverse zwischen den Beinen.', [550, Y, 1050]);
-    ctx.hinweis('Zwischen den Boxen 20 cm frei – Platz für die Kabelführung nach unten.', [150, Y, 1150]);
+    ctx.hinweis('Seitenteil oben + unten jetzt 1 m lang (vorher 1,20 m).', [-700, Y, SEITE_ENDE - 60], { masse: ['mass-tiefe-seite', 'mass-unten-seite', 'mass-breite-seite'], details: ['Oben: Platte 600 × 1000 mm, Vorderkante Z 2800 (vorher 3000).', 'Unten: gleiche Länge, Blende läuft mit.'] });
+    ctx.hinweis('Bein Seitenteil: mit dem Seitenteil 20 cm zurück + 5 cm zur Außenkante links.', [-750, BOX_H / 2, SEITE_ENDE - 300], { masse: ['mass-saeule-aussen'], details: ['Säulenmitte X −750, Z 2500 (vorher X −700, Z 2700).', 'Abstand zur linken Außenkante 250 mm.'] });
+    ctx.hinweis('Hauptbeine 5 cm Richtung Wand; Ecksäule links zusätzlich 5 cm zur Außenkante.', [700, Y + 250, S['saeule-rechts'].z], { masse: ['mass-saeule-hinten'], details: ['Rechts: X 700, Z 1350 (vorher 1400).', 'Ecksäule links: X −750, Z 1350 (vorher −700 / 1400).', 'Abstand Säulenmitte ↔ Hinterkante 350 mm.'] });
+    ctx.hinweis('10 cm Schlitz über die ganze Breite – Platz für die Traverse zwischen den Beinen.', [550, Y, 1050], { masse: ['mass-schlitz'], details: ['Schlitz Z 1000…1100 über die ganze Breite.', 'Traverse 60 × 50 mm liegt bei Z 1020…1070 – auch bei 71,5 cm Tischhöhe kein Kontakt.'] });
+    ctx.hinweis('Zwischen den Boxen 20 cm frei – Platz für die Kabelführung nach unten.', [150, Y, 1150], { masse: ['mass-kabel-tiefe', 'mass-kabel-breite'], details: ['Frei: X −450…450, Z 1000…1200 (900 × 200 mm).', 'Hier kommt in Aufgabe 3 die Kabelführung durch.'] });
     ctx.hinweis('Über den Boxen bleibt die Platte voll.', [-650, Y, 1600]);
-    ctx.hinweis('Zwischen Hauptbox und kleiner Box: 15 cm ausgeschnitten (wie hinten zwischen den Boxen).', [-925, Y, 2050]);
-    ctx.hinweis('Kleine Box gedreht: zum Seitenteil gedreht sitzend vorne 50 cm breit, 60 cm tief; Fuß zeigt zu dir.', [-400, BOX_H / 2, SEITE_ENDE - 250]);
-    ctx.hinweis('Seitenteil: 10 cm Schlitz an der Außenkante links – dort läuft jetzt der Träger zwischen den Beinen (wie die Traverse hinten).', [-950, Y, 2150]);
+    ctx.hinweis('Zwischen Hauptbox und kleiner Box: 15 cm ausgeschnitten (wie hinten zwischen den Boxen).', [-925, Y, 2050], { masse: ['mass-ausschnitt-seite'], details: ['Frei: X −1000…−850, Z 1800…2300.'] });
+    ctx.hinweis('Kleine Box gedreht: zum Seitenteil gedreht sitzend vorne 50 cm breit, 60 cm tief; Fuß zeigt zu dir.', [-400, BOX_H / 2, SEITE_ENDE - 250], { masse: ['mass-box-seite', 'mass-box-seite-breit'], details: ['Box X −1000…−400 (60 cm tief), Z 2300…2800 (50 cm Front).', 'Fuß 560 mm quer (X −990…−430), zeigt zur Person am Seitenteil.'] });
+    ctx.hinweis('Seitenteil: 10 cm Schlitz an der Außenkante links – dort läuft jetzt der Träger zwischen den Beinen (wie die Traverse hinten).', [-950, Y, 2150], { masse: ['mass-schlitz-links'], details: ['Schlitz X −1000…−900 über die ganze Länge.', 'Träger 50 × 60 mm bei X −980…−930, direkt hinter der Blende.'] });
   },
 };

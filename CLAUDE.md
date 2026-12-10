@@ -22,10 +22,15 @@ Sprache im Projekt: **Deutsch** (UI-Texte, Kommentare, Commit-Messages, Antworte
 ## Ablauf der Zusammenarbeit (vom Nutzer festgelegt – IMMER einhalten)
 
 1. **Backlog:** `docs/plan.md` ist die Aufgabenliste (Reihenfolge, Abhängigkeiten, Status). Status pflegen.
-2. **Eine Aufgabe pro Runde.** Aufgabe bauen → prüfen → im Modell zeigen → melden → **STOPP: warten**, bis der
-   Nutzer „weiter“/„nächster Schritt“ sagt. Nie ungefragt mit der nächsten Aufgabe anfangen.
-3. **Im Modell zeigen, was gemacht wurde:** in jedem Schritt `ctx.hinweis(text, [x, y, z])` für jede wichtige
-   Änderung (nummerierte blaue Markierung + Liste im Panel) und eine `kamera`, die genau darauf schaut.
+2. **Eine Aufgabe = ein Schritt.** Aufgabe bauen → prüfen → im Modell zeigen → committen/veröffentlichen.
+   Seit 10.12. (Nutzer: „arbeite alle Aufgaben Schritt für Schritt ab“): danach direkt mit der nächsten Aufgabe
+   weitermachen, bis der Nutzer etwas anderes sagt. Unklares nicht blockierend erfragen, sondern als Annahme
+   (`platzhalter`/`offeneFragen`) bauen und gesammelt melden.
+3. **Im Modell zeigen, was gemacht wurde:** in jedem Schritt `ctx.hinweis(text, [x, y, z], { masse: [...], details: [...] })`
+   für jede wichtige Änderung und eine `kamera`, die genau darauf schaut. Der Nutzer will **nur die Daten zu den
+   Punkten** sehen: Standardmäßig zeigt der Viewer nur die Maßlinien, die in `masse` eines Punkts stehen; Antippen
+   eines Punkts zeigt nur dessen Maße + `details`. Jede neue Maßlinie deshalb einem Punkt zuordnen.
+   Handy zuerst denken: nichts darf das Modell dauerhaft verdecken – alles Überlagernde ist zuklappbar.
 4. **Notizen-Eingang:** Sagt der Nutzer nebenbei etwas, das nicht zur laufenden Aufgabe gehört → in
    `docs/notizen.md` eintragen (mit Aufgabennummer). Beim Start jeder Aufgabe dort nachsehen.
 5. Unklarheiten der Aufgabe **vor** dem Bauen klären (AskUserQuestion mit Vorschlägen). Der Nutzer diktiert per
@@ -62,6 +67,7 @@ und Agenten in `.claude/agents/` (siehe unten).
 | `npm run check` | rendert alle Schritte headless in Chromium; Fehler, doppelte IDs, Teile unter dem Boden → Exit 1 |
 | `npm run shots` | Screenshot jedes Schritts (Schritt-Kamera) nach `shots/` |
 | `npm run shots -- 3` | Schritt 3 aus allen 6 Ansichten |
+| `HANDY=1 npm run shots -- 6 schritt` | Screenshot in iPhone-Größe (375 × 667) |
 | `npm run shots -- 2-4 vorne oben` | Bereich + bestimmte Ansichten (`schritt, perspektive, vorne, oben, links, rechts`) |
 | `npm run masse -- 3` | alle Teile von Schritt 3 mit gemessener Bounding-Box in mm |
 | `npm run build` | `dist/index.html` bauen – eine Datei mit allem, läuft auf altem iOS-Safari |
@@ -134,7 +140,8 @@ den aktuellen Wert. Das Panel zeigt Schieberegler + Zahlenfeld; jede Änderung b
 Regler gelten auch in allen späteren Schritten. `npm run check` testet jeden Regler an Minimum und Maximum.
 Alles, was von einem Regler abhängt (z. B. Säulenlänge, Maßlinien), muss aus dem Reglerwert berechnet werden.
 
-`ctx.hinweis(text, [x, y, z])` setzt eine nummerierte Markierung (nur im gerade angezeigten Schritt sichtbar).
+`ctx.hinweis(text, [x, y, z], { masse, details })` setzt eine nummerierte, antippbare Markierung (nur im gerade angezeigten
+Schritt sichtbar); `masse` = IDs der zugehörigen Maßlinien, `details` = Zeilen für die Info-Karte.
 
 Weitere ctx-Funktionen: `ctx.group(id, meta)` (mehrere Meshes = ein Teil), `ctx.add(id, object3d, meta)`,
 `ctx.get(id)`, `ctx.has(id)`, `ctx.removeDim(id)`, `ctx.mat(name)`, `ctx.THREE`.
@@ -151,7 +158,8 @@ hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
 - „Änderungen“ (D): grün = neu, orange = geändert, rot transparent = entfernt.
 - „Vorher ⇆“ gedrückt halten oder Taste **V**: zeigt den vorherigen Schritt.
 - Ansichten 1–5 (3D, vorne, oben, links, rechts), C = Kamera des Schritts.
-- Maße (M), Hilfsobjekte/Raster (H), Markierungen (N). Klick auf Teil oder Zeile der Stückliste → Details.
+- Leisten über „☰“ zuklappbar (Handy: eingeklappt). Maße (M) – standardmäßig nur die zu den Punkten, Schalter „alle Maße“;
+  Punkt antippen → Info-Karte. Hilfsobjekte/Raster (H), Markierungen (N). Klick auf Teil oder Zeile der Stückliste → Details.
 - `window.__desk` = Test-API (`goTo`, `view`, `parts`, `bounds`, `error`, `params`, `setParam`) – von `tools/` benutzt.
 
 ## Alte Geräte (wichtig)

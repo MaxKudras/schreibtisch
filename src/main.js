@@ -67,6 +67,8 @@ const state = {
   showDims: true,
   showHelpers: true,
   showHints: true,
+  showAllDims: false, // false = nur Maße zu den Punkten dieses Schritts
+  hint: null,         // angetippter Punkt (Nr.) → nur seine Maße + Details
   comparePrev: false,
   current: null,  // Model für aktuellen Schritt
   previous: null, // Model für Schritt davor (für Diff)
@@ -158,6 +160,56 @@ function renderOverlay(changes) {
 }
 
 // ---------- Sichtbarkeit ----------
+/** Welche Maßlinien zu sehen sind: angetippter Punkt → nur seine; sonst die der Punkte dieses Schritts; „Alle Maße“ → alle. */
+function dimFilter() {
+  if (state.showAllDims) return () => true;
+  const hs = state.current ? state.current.hinweise : [];
+  const gewaehlt = hs.find((h) => h.nr === state.hint);
+  if (gewaehlt) return (id) => gewaehlt.masse.includes(id);
+  const ids = new Set();
+  hs.forEach((h) => h.masse.forEach((m) => ids.add(m)));
+  if (ids.size) return (id) => ids.has(id);
+  return (id, d) => d.addedIn === state.index; // Schritte ohne Punkte: Maße, die in diesem Schritt neu sind
+}
+
+/** Punkt antippen → nur seine Maße + Details; nochmal antippen (oder ×) → zurück. */
+function selectHint(nr) {
+  state.hint = state.hint === nr ? null : nr;
+  applyVisibility();
+  renderHintCard();
+  renderHintList();
+}
+function renderHintCard() {
+  const card = $('hint-card');
+  const h = state.current && state.current.hinweise.find((x) => x.nr === state.hint);
+  card.hidden = !h;
+  if (!h) return;
+  const nr = document.createElement('span'); nr.className = 'hinweis-nr'; nr.textContent = h.nr;
+  const t = document.createElement('strong'); t.textContent = h.text;
+  const kopf = document.createElement('div'); kopf.className = 'hint-card-kopf'; kopf.append(nr, t);
+  const zu = document.createElement('button'); zu.className = 'hint-card-zu'; zu.textContent = '×'; zu.title = 'Schließen';
+  zu.addEventListener('click', () => selectHint(h.nr));
+  const ul = document.createElement('ul');
+  h.details.forEach((d) => ul.appendChild(li(d)));
+  card.replaceChildren(zu, kopf, ul);
+}
+function renderHintList() {
+  const hs = state.current ? state.current.hinweise : [];
+  $('sec-hints').hidden = hs.length === 0;
+  $('step-hints').replaceChildren(...hs.map((h) => {
+    const el = document.createElement('li');
+    el.className = state.hint === h.nr ? 'aktiv' : '';
+    const n = document.createElement('span'); n.className = 'hinweis-nr'; n.textContent = h.nr;
+    const body = document.createElement('div');
+    body.appendChild(document.createTextNode(h.text));
+    if (state.hint === h.nr && h.details.length) {
+      const ul = document.createElement('ul'); h.details.forEach((d) => ul.appendChild(li(d))); body.appendChild(ul);
+    }
+    el.append(n, body);
+    el.addEventListener('click', () => selectHint(h.nr));
+    return el;
+  }));
+}
 function applyVisibility() {
   for (const model of [state.current, state.previous]) {
     if (!model) continue;
@@ -165,12 +217,18 @@ function applyVisibility() {
     model.root.visible = isShown;
     // Achtung: CSS2DRenderer prüft nur object.visible des Labels selbst (nicht der Eltern) und setzt
     // element.style.display bei jedem Bild neu → Sichtbarkeit über .visible des Labels steuern.
-    for (const d of model.dims.values()) {
-      d.obj.visible = state.showDims;
-      d.obj.traverse((o) => { if (o.isCSS2DObject) o.visible = isShown && state.showDims; });
+    const zeigen = dimFilter();
+    for (const [id, d] of model.dims) {
+      const an = state.showDims && zeigen(id, d);
+      d.obj.visible = an;
+      d.obj.traverse((o) => { if (o.isCSS2DObject) o.visible = isShown && an; });
     }
     for (const p of model.parts.values()) if (p.meta.hilfsobjekt) p.obj.visible = state.showHelpers;
-    for (const h of model.hinweise) h.obj.visible = isShown && state.showHints;
+    for (const h of model.hinweise) {
+      h.obj.visible = isShown && state.showHints;
+      h.el.classList.toggle('aktiv', state.hint === h.nr);
+      h.el.classList.toggle('blass', state.hint != null && state.hint !== h.nr);
+    }
   }
   if (state.current) {
     const changes = diff(state.current, state.previous, state.index);
@@ -216,6 +274,7 @@ function setParam(name, value) {
 function goTo(index, { fly = false } = {}) {
   index = Math.max(0, Math.min(steps.length - 1, index));
   state.index = index;
+  state.hint = null;
   // Ein Schritt kann beim Öffnen Reglerwerte vorgeben, damit das Neue sichtbar ist (z. B. Tisch ganz hoch)
   const vorgabe = steps[index].ansicht?.parameter;
   if (vorgabe) Object.assign(state.params, vorgabe);
@@ -294,14 +353,8 @@ function renderPanel({ keepParams = false } = {}) {
   $('step-title').textContent = s.titel;
   $('step-short').textContent = s.kurz ?? '';
   $('step-desc').replaceChildren(...(s.beschreibung ?? []).map((t) => li(t)));
-  const hs = state.current?.hinweise ?? [];
-  $('sec-hints').hidden = hs.length === 0;
-  $('step-hints').replaceChildren(...hs.map((h) => {
-    const el = document.createElement('li');
-    const n = document.createElement('span'); n.className = 'hinweis-nr'; n.textContent = h.nr;
-    el.append(n, document.createTextNode(h.text));
-    return el;
-  }));
+  renderHintList();
+  renderHintCard();
 
   const qs = s.offeneFragen ?? [];
   $('sec-questions').hidden = qs.length === 0;
@@ -402,7 +455,12 @@ function setMenu(offen) {
 }
 $('b-menu').addEventListener('click', () => setMenu($('toolbars').classList.contains('zu')));
 setMenu(!handy);
-if (handy) { state.showDims = false; $('t-dims').checked = false; applyVisibility(); }
+bindToggle('t-alle-masse', 'showAllDims');
+// Punkte im Modell antippbar
+labelRenderer.domElement.addEventListener('click', (e) => {
+  const pin = e.target.closest && e.target.closest('.hinweis-pin');
+  if (pin) selectHint(Number(pin.dataset.nr));
+});
 bindToggle('t-helpers', 'showHelpers');
 bindToggle('t-hints', 'showHints');
 const setCompare = (on) => { if (state.comparePrev === on || (on && !state.previous)) return; state.comparePrev = on; applyVisibility(); };

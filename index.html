@@ -37,7 +37,7 @@
 <body>
   <main id="app">
     <section id="viewport" aria-label="3D-Ansicht">
-      <div id="canvas-host"></div>
+      <div id="canvas-host"><div id="hint-card" class="hint-card" hidden></div></div>
 
       <div class="toolbars" id="toolbars">
         <button id="b-menu" class="menu-btn" aria-expanded="true" title="Leisten ein-/ausklappen">☰ <span id="b-menu-text">Einklappen</span></button>
@@ -53,6 +53,7 @@
       <div class="toolbar toolbar-toggles" role="group" aria-label="Anzeige">
         <label title="Neu/geändert/entfernt farbig markieren (D)"><input type="checkbox" id="t-diff" checked /> Änderungen</label>
         <label title="Maßlinien (M)"><input type="checkbox" id="t-dims" checked /> Maße</label>
+        <label title="Alle Maßlinien statt nur der zu den Punkten dieses Schritts"><input type="checkbox" id="t-alle-masse" /> alle Maße</label>
         <label title="Hilfsobjekte wie Größenvergleich (H)"><input type="checkbox" id="t-helpers" checked /> Hilfsobjekte</label>
         <label title="Nummerierte Markierungen: was in diesem Schritt gemacht wurde (N)"><input type="checkbox" id="t-hints" checked /> Markierungen</label>
         <button id="b-prev-hold" title="Gedrückt halten (oder Taste V): vorherigen Schritt zeigen">Vorher ⇆</button>
