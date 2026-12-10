@@ -9,9 +9,11 @@
     "vendor": "node tools/vendor.mjs",
     "check": "node tools/check.mjs",
     "shots": "node tools/screenshot.mjs",
-    "masse": "node tools/measure.mjs"
+    "masse": "node tools/measure.mjs",
+    "build": "node tools/build.mjs"
   },
   "devDependencies": {
-    "three": "0.187.0"
+    "esbuild": "0.28.2",
+    "three": "0.162.0"
   }
 }

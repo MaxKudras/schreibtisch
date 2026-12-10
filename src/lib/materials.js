@@ -34,7 +34,7 @@ export function getMaterial(name) {
   if (cache.has(name)) return cache.get(name);
   const def = defs[name];
   if (!def) throw new Error(`Unbekanntes Material "${name}". Verfügbar: ${Object.keys(defs).join(', ')}`);
-  const m = new THREE.MeshStandardMaterial(def);
+  const m = new THREE.MeshStandardMaterial({ envMapIntensity: 0.55, ...def });
   m.name = name;
   cache.set(name, m);
   return m;

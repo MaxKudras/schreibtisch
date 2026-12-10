@@ -12,7 +12,14 @@ const problems = [];
 page.on('console', (m) => { if (m.type() === 'error') problems.push(`Konsole: ${m.text()}`); });
 page.on('pageerror', (e) => problems.push(`Exception: ${e.message}`));
 
-await page.goto(url + '#schritt-0');
+// CHECK_DIST=1 → gebaute Einzeldatei prüfen; NO_WEBGL2=1 → altes Gerät ohne WebGL2 simulieren
+if (process.env.NO_WEBGL2) {
+  await page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...a) { return type === 'webgl2' ? null : orig.call(this, type, ...a); };
+  });
+}
+await page.goto(url + (process.env.CHECK_DIST ? 'dist/index.html' : '') + '#schritt-0');
 await page.waitForFunction(() => window.__desk?.ready, null, { timeout: 15000 });
 const count = await page.evaluate(() => window.__desk.count);
 

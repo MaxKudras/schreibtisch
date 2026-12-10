@@ -40,6 +40,8 @@ und Agenten in `.claude/agents/` (siehe unten).
 | `npm run shots -- 3` | Schritt 3 aus allen 6 Ansichten |
 | `npm run shots -- 2-4 vorne oben` | Bereich + bestimmte Ansichten (`schritt, perspektive, vorne, oben, links, rechts`) |
 | `npm run masse -- 3` | alle Teile von Schritt 3 mit gemessener Bounding-Box in mm |
+| `npm run build` | `dist/index.html` bauen – eine Datei mit allem, läuft auf altem iOS-Safari |
+| `CHECK_DIST=1 NO_WEBGL2=1 npm run check` | gebaute Datei prüfen und dabei ein Gerät ohne WebGL2 simulieren |
 | `npm run vendor` | Three.js aus `node_modules` nach `vendor/three` kopieren (nur bei Versions-Update) |
 
 Playwright/Chromium sind in der Cloud-Umgebung vorinstalliert (nicht neu installieren).
@@ -57,7 +59,10 @@ src/steps/index.js      Reihenfolge aller Schritte (neue Schritte HINTEN anhäng
 src/steps/NN-name.js    ein Schritt = ein Modul
 docs/schritte/NN-name.md  Spezifikation des Schritts (Nutzer-Erklärung + Maßtabelle)
 tools/                  serve.mjs, check.mjs, screenshot.mjs, vendor.mjs
-vendor/three/           Three.js 0.187.0 (eingecheckt, keine CDN-Abhängigkeit)
+vendor/three/           Three.js 0.162.0 (eingecheckt, keine CDN-Abhängigkeit) – bewusst r162:
+                        letzte Version mit WebGL1-Fallback (altes iPhone des Nutzers!). Nicht ohne Rückfrage updaten.
+dist/index.html         Build-Ergebnis (gitignored): EINE Datei, ES2017, ohne Import-Map
+.github/workflows/pages.yml  baut dist/ und veröffentlicht auf GitHub Pages (bei Push auf main)
 ```
 
 **Prinzip:** Schritt N wird angezeigt, indem die Schritte `0..N` der Reihe nach auf ein
@@ -116,6 +121,15 @@ hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
 - Ansichten 1–5 (3D, vorne, oben, links, rechts), C = Kamera des Schritts.
 - Maße (M), Hilfsobjekte/Raster (H). Klick auf Teil oder Zeile der Stückliste → Details.
 - `window.__desk` = Test-API (`goTo`, `view`, `parts`, `bounds`, `error`) – von `tools/` benutzt.
+
+## Alte Geräte (wichtig)
+
+Der Nutzer schaut oft auf einem **alten iPhone** (kein Update mehr möglich). Die claude.ai-Artifact-Ansicht
+läuft dort nicht („This browser isn't supported“). Deshalb:
+- Hauptweg zum Ansehen: `dist/index.html` über GitHub Pages (Workflow `pages.yml`).
+- Kein Code, der neueres Safari braucht, ohne Fallback: z. B. `structuredClone`, `Array.prototype.at`,
+  `:has()`, Container Queries, Top-Level-await. Neue DOM-APIs ggf. in `src/lib/compat.js` nachrüsten.
+- Nach UI-Änderungen: `npm run build && CHECK_DIST=1 NO_WEBGL2=1 npm run check`.
 
 ## Qualitätsregeln
 

@@ -1,6 +1,6 @@
 // Kopiert die benötigten Three.js-Dateien aus node_modules nach vendor/three.
 // Aufruf: npm run vendor  (nach `npm install`, z. B. beim Versions-Update)
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,6 +21,7 @@ const files = [
 
 rmSync(dst, { recursive: true, force: true });
 for (const f of files) {
+  if (!existsSync(join(src, f))) continue; // three.core.js gibt es erst ab r17x
   const out = join(dst, f.replace('examples/jsm/', 'addons/'));
   mkdirSync(dirname(out), { recursive: true });
   cpSync(join(src, f), out);

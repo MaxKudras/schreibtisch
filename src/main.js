@@ -1,5 +1,6 @@
 // Einstieg: Szene, Kamera, Navigation durch die Schritte, Panel.
 // Die Schritte selbst stehen in src/steps/ – hier nichts Modell-Spezifisches einbauen.
+import './lib/compat.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -27,7 +28,6 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xeceae6);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0xb8b0a4, 0.6);
 scene.add(hemi);
@@ -344,9 +344,13 @@ function resize() {
   renderer.setSize(w, h);
   labelRenderer.setSize(w, h);
   camera.aspect = w / h;
+  // Hochformat (Handy): vertikalen Bildwinkel vergrößern, damit seitlich nichts abgeschnitten wird
+  const hfovHalf = THREE.MathUtils.degToRad(27);
+  camera.fov = camera.aspect >= 1.4 ? 40 : Math.min(80, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hfovHalf) / camera.aspect)));
   camera.updateProjectionMatrix();
 }
-new ResizeObserver(resize).observe(host);
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
+else window.addEventListener('resize', resize);
 resize();
 
 const clock = new THREE.Clock();
