@@ -26,7 +26,7 @@ export class Model {
 }
 
 /** Erzeugt den ctx, den ein Step in build(ctx) bekommt. */
-export function createContext(model, stepIndex) {
+export function createContext(model, stepIndex, params = {}, steps = []) {
   model.step = stepIndex;
 
   function register(id, obj, meta = {}) {
@@ -54,6 +54,17 @@ export function createContext(model, stepIndex) {
   const ctx = {
     THREE,
     step: stepIndex,
+
+    /**
+     * Aktueller Wert eines Reglers (in mm bzw. Grundeinheit). Der Regler muss in diesem
+     * oder einem früheren Schritt unter `parameter` deklariert sein.
+     */
+    param(name) {
+      const def = paramDefs(steps, stepIndex)[name];
+      if (!def) throw new Error(`Schritt ${stepIndex}: Parameter "${name}" ist in keinem Schritt ≤ ${stepIndex} deklariert.`);
+      const v = params[name];
+      return typeof v === 'number' && Number.isFinite(v) ? Math.min(def.max, Math.max(def.min, v)) : def.start;
+    },
 
     /** Material per Name aus src/lib/materials.js */
     mat: getMaterial,
@@ -175,11 +186,20 @@ export function createContext(model, stepIndex) {
 }
 
 /** Baut das Modell für die Schritte 0..upTo (inklusive) frisch auf. */
-export function buildModel(steps, upTo) {
+/** Alle Regler-Definitionen der Schritte 0..upTo (spätere überschreiben frühere gleichen Namens). */
+export function paramDefs(steps, upTo) {
+  const defs = {};
+  for (let i = 0; i <= upTo && i < steps.length; i++) {
+    for (const [name, def] of Object.entries(steps[i].parameter ?? {})) defs[name] = { ...def, name, seit: i };
+  }
+  return defs;
+}
+
+export function buildModel(steps, upTo, params = {}) {
   const model = new Model();
   for (let i = 0; i <= upTo; i++) {
     try {
-      steps[i].build(createContext(model, i));
+      steps[i].build(createContext(model, i, params, steps));
     } catch (err) {
       err.message = `Fehler in Schritt ${i} („${steps[i].titel}“): ${err.message}`;
       throw err;

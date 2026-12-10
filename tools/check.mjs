@@ -31,6 +31,23 @@ for (let i = 0; i < count; i++) {
     return { error: window.__desk.error(), n: parts.length, below };
   }, i);
   if (r.error) problems.push(`Schritt ${i}: ${r.error}`);
+  // Jeden Regler an Minimum und Maximum testen
+  const extremes = await page.evaluate((n) => {
+    const d = window.__desk; const out = [];
+    for (const p of d.params()) {
+      for (const v of [p.min, p.max]) {
+        d.setParam(p.name, v);
+        const below = d.parts().filter((x) => x.id !== 'boden' && d.bounds(x.id).min[1] < -1).map((x) => x.id);
+        out.push({ name: p.name, v, error: d.error(), below });
+      }
+      d.setParam(p.name, p.start);
+    }
+    return out;
+  }, i);
+  for (const e of extremes) {
+    if (e.error) problems.push(`Schritt ${i}, ${e.name}=${e.v}: ${e.error}`);
+    if (e.below.length) problems.push(`Schritt ${i}, ${e.name}=${e.v}: Teile unter dem Fußboden: ${e.below.join(', ')}`);
+  }
   if (r.below.length) problems.push(`Schritt ${i}: Teile unter dem Fußboden: ${r.below.join(', ')}`);
   console.log(`Schritt ${i}: ${r.n} Teile ${r.error ? '✗' : '✓'}`);
 }

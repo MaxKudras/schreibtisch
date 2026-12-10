@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { steps } from './steps/index.js';
-import { buildModel, disposeModel } from './lib/builder.js';
+import { buildModel, disposeModel, paramDefs } from './lib/builder.js';
 
 const COLORS = { neu: 0x2fbf71, geaendert: 0xf5a623, entfernt: 0xe5484d };
 
@@ -61,6 +61,7 @@ scene.add(grid);
 
 // ---------- Zustand ----------
 const state = {
+  params: {}, // aktuelle Reglerwerte (mm), gelten über alle Schritte
   index: 0,
   showDiff: true,
   showDims: true,
@@ -184,20 +185,34 @@ function showError(err) {
   box.textContent = err.message;
 }
 
-function goTo(index, { fly = false } = {}) {
-  index = Math.max(0, Math.min(steps.length - 1, index));
+function rebuild() {
   $('error').hidden = true;
   for (const m of [state.current, state.previous]) if (m) { scene.remove(m.root); disposeModel(m); }
   state.current = state.previous = null;
-  state.index = index;
   try {
-    state.current = buildModel(steps, index);
-    state.previous = index > 0 ? buildModel(steps, index - 1) : null;
+    state.current = buildModel(steps, state.index, state.params);
+    state.previous = state.index > 0 ? buildModel(steps, state.index - 1, state.params) : null;
   } catch (err) {
     showError(err);
   }
   if (state.current) scene.add(state.current.root);
   if (state.previous) scene.add(state.previous.root);
+}
+
+/** Regler verändert → Modell sofort neu bauen; Kamera und Auswahl bleiben. */
+function setParam(name, value) {
+  state.params[name] = value;
+  const keep = state.selected;
+  rebuild();
+  selectPart(keep);
+  applyVisibility();
+  renderPanel({ keepParams: true });
+}
+
+function goTo(index, { fly = false } = {}) {
+  index = Math.max(0, Math.min(steps.length - 1, index));
+  state.index = index;
+  rebuild();
   selectPart(null);
   applyVisibility();
   renderPanel();
@@ -208,7 +223,47 @@ function goTo(index, { fly = false } = {}) {
 // ---------- Panel ----------
 function li(text, cls) { const el = document.createElement('li'); el.textContent = text; if (cls) el.className = cls; return el; }
 
-function renderPanel() {
+// Regler (Parameter) – Definition im Schritt: parameter: { name: { label, min, max, start, schritt, einheit: 'cm'|'mm' } }
+// Werte intern immer in mm; bei einheit 'cm' wird in cm angezeigt/eingegeben.
+function renderParams() {
+  const defs = Object.values(paramDefs(steps, state.index));
+  $('sec-params').hidden = defs.length === 0;
+  const rows = defs.map((d) => {
+    const f = d.einheit === 'cm' ? 10 : 1;
+    const val = state.params[d.name] ?? d.start;
+    const wrap = document.createElement('div');
+    wrap.className = 'param';
+    const label = document.createElement('label');
+    label.htmlFor = `p-${d.name}`;
+    label.textContent = d.label;
+    const range = document.createElement('input');
+    range.type = 'range'; range.id = `p-${d.name}`;
+    range.min = d.min / f; range.max = d.max / f; range.step = (d.schritt ?? f) / f; range.value = val / f;
+    const num = document.createElement('input');
+    num.type = 'number'; num.inputMode = 'decimal';
+    num.min = range.min; num.max = range.max; num.step = range.step; num.value = val / f;
+    num.setAttribute('aria-label', `${d.label} in ${d.einheit ?? 'mm'}`);
+    const unit = document.createElement('span'); unit.className = 'unit'; unit.textContent = d.einheit ?? 'mm';
+    const hint = document.createElement('small'); hint.textContent = `${d.min / f}–${d.max / f} ${d.einheit ?? 'mm'}`;
+    const apply = (v, from) => {
+      v = Math.min(d.max / f, Math.max(d.min / f, Number(v)));
+      if (!Number.isFinite(v)) return;
+      if (from !== range) range.value = v;
+      if (from !== num) num.value = v;
+      setParam(d.name, Math.round(v * f));
+    };
+    range.addEventListener('input', () => apply(range.value, range));
+    num.addEventListener('change', () => apply(num.value, num));
+    const line = document.createElement('div'); line.className = 'param-line';
+    line.append(range, num, unit);
+    wrap.append(label, line, hint);
+    return wrap;
+  });
+  $('params').replaceChildren(...rows);
+}
+
+function renderPanel({ keepParams = false } = {}) {
+  if (!keepParams) renderParams();
   const s = steps[state.index];
   $('step-counter').textContent = `Schritt ${state.index} / ${steps.length - 1}`;
   $('step-title').textContent = s.titel;
@@ -385,5 +440,7 @@ window.__desk = {
     return { min: b.min.toArray().map((v) => Math.round(v * 1000)), max: b.max.toArray().map((v) => Math.round(v * 1000)) };
   },
   error: () => ($('error').hidden ? null : $('error').textContent),
+  params: () => Object.values(paramDefs(steps, state.index)),
+  setParam: (name, value) => setParam(name, value),
   ready: true,
 };
