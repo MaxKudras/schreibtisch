@@ -257,6 +257,23 @@ function renderParams() {
     const line = document.createElement('div'); line.className = 'param-line';
     line.append(range, num, unit);
     wrap.append(label, line, hint);
+    // Voreinstellungen (Modi) als Knöpfe, z. B. Sitzen / Stehen / Max
+    if (d.presets?.length) {
+      const bar = document.createElement('div'); bar.className = 'presets';
+      for (const pr of d.presets) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = `${pr.label} · ${pr.wert / f} ${d.einheit ?? 'mm'}`;
+        if (val === pr.wert) b.className = 'active';
+        b.addEventListener('click', () => {
+          apply(pr.wert / f);
+          bar.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+        });
+        bar.appendChild(b);
+      }
+      range.addEventListener('input', () => bar.querySelectorAll('button').forEach((x, i) => x.classList.toggle('active', Number(range.value) * f === d.presets[i].wert)));
+      wrap.appendChild(bar);
+    }
     return wrap;
   });
   $('params').replaceChildren(...rows);

@@ -1,5 +1,6 @@
 // Schritt 2 – Höhenverstellbarer L-Tisch. Spezifikation: docs/schritte/02-l-tisch.md
 // Alle Höhen hängen vom Regler `tischhoehe` (H = Oberkante Platte) ab.
+import { saeule, SAEULEN } from './_gestell.js';
 const DICKE = 40;       // Plattendicke
 const TRAEGER = 30;     // Höhe der Träger unter der Platte
 const FUSS = 30;        // Höhe der Füße
@@ -51,26 +52,7 @@ export default {
     ctx.box('konsole-vorne', { size: [560, TRAEGER, 60], from: [-980, traegerY, 2670], material: stahl, name: 'Konsole Säule vorne' });
 
     // --- Hubsäulen (3-fach Teleskop) + Füße
-    const L = traegerY - FUSS; // Säulenlänge zwischen Fuß und Träger
-    const saeule = (id, x, z, name) => {
-      const g = ctx.group(id, { name, masse: `90 × 70 mm, Länge ${Math.round(L)} mm`, material: stahl });
-      const stufen = [
-        { b: 90, t: 70, von: 0, bis: 0.42 },
-        { b: 80, t: 60, von: 0.28, bis: 0.72 },
-        { b: 70, t: 50, von: 0.58, bis: 1 },
-      ];
-      for (const s of stufen) {
-        const h = (s.bis - s.von) * L;
-        const m = new THREE.Mesh(new THREE.BoxGeometry(s.b, h, s.t), ctx.mat(stahl));
-        m.position.set(x, FUSS + s.von * L + h / 2, z);
-        m.castShadow = m.receiveShadow = true;
-        m.userData.partId = id;
-        g.add(m);
-      }
-    };
-    saeule('saeule-links', -700, 1400, 'Hubsäule links');
-    saeule('saeule-rechts', 700, 1400, 'Hubsäule rechts');
-    saeule('saeule-vorne', -700, 2700, 'Hubsäule vorne (Seitenteil)');
+    for (const [id, p] of Object.entries(SAEULEN)) saeule(ctx, id, { ...p, unten: FUSS, oben: traegerY });
     ctx.box('fuss-links', { size: [70, FUSS, 700], from: [-735, 0, 1050], material: stahl, radius: 4, name: 'Fuß links' });
     ctx.box('fuss-rechts', { size: [70, FUSS, 700], from: [665, 0, 1050], material: stahl, radius: 4, name: 'Fuß rechts' });
     ctx.box('fuss-vorne', { size: [560, FUSS, 70], from: [-980, 0, 2665], material: stahl, radius: 4, name: 'Fuß vorne' });
