@@ -184,3 +184,5 @@ kbd {
   flex: none; width: 20px; height: 20px; margin: 1px 8px 0 0; border-radius: 50%;
   background: #1f6feb; color: #fff; font: 700 11px/20px inherit; font-family: inherit; text-align: center;
 }
+/* CSS2DRenderer vergibt pro Label riesige z-index-Werte → eigene Stapelebene, damit Leisten darüber bleiben */
+.label-layer { z-index: 1; }

@@ -11,6 +11,31 @@ const LOCH = { b: 110, t: 90 };                 // Säule 90 × 70 + je 10 mm Lu
 const LUFT_OBEN = 5;                             // Abstand Blende oben ↔ untere Platte im tiefsten Punkt
 export const MIN_HOEHE = OBERKANTE + SICHTBAR + LUFT_OBEN; // 715
 
+/**
+ * Baut die untere Platte als extrudierte Kontur (Punkte [x, z] in mm) mit einem Loch je Säule.
+ * Kontur in (x, s) mit s = −z, danach −90° um X gedreht → Extrusion entlang +Y.
+ */
+export function baueUnterplatte(ctx, kontur, notiz) {
+  const { THREE } = ctx;
+  const P = (x, z) => new THREE.Vector2(x, -z);
+  const shape = new THREE.Shape(kontur.map(([x, z]) => P(x, z)));
+  for (const s of Object.values(SAEULEN)) {
+    const x0 = s.x - LOCH.b / 2, x1 = s.x + LOCH.b / 2, z0 = s.z - LOCH.t / 2, z1 = s.z + LOCH.t / 2;
+    shape.holes.push(new THREE.Path([P(x0, z0), P(x0, z1), P(x1, z1), P(x1, z0)]));
+  }
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: DICKE, bevelEnabled: false });
+  geo.rotateX(-Math.PI / 2);
+  const platte = new THREE.Mesh(geo, ctx.mat('walnuss'));
+  platte.position.y = BOX_H;
+  return ctx.add('unterplatte', platte, {
+    name: 'Untere Platte Walnuss (fest)',
+    masse: `L-Form, ${DICKE} mm, Oberkante ${OBERKANTE} mm, ${notiz}, 3 Löcher ${LOCH.b} × ${LOCH.t}`,
+    material: 'walnuss',
+  });
+}
+
+export const UNTERPLATTE = { OBERKANTE, DICKE, BOX_H };
+
 export default {
   titel: 'Untere feste Platte + Boxen',
   kurz: 'Zweiter, fester Tisch auf 65 cm; die Säulen fahren durch Löcher; Boxen verdecken Beine und Füße.',
@@ -42,28 +67,10 @@ export default {
   kamera: { position: [2.7, 1.55, 4.4], ziel: [-0.2, 0.55, 1.8] },
 
   build(ctx) {
-    const { THREE } = ctx;
-
-    // --- Untere Platte als extrudierte L-Kontur mit Löchern.
-    // Kontur in (x, s) mit s = −z, danach −90° um X gedreht → Extrusion entlang +Y.
-    const P = (x, z) => new THREE.Vector2(x, -z);
-    const shape = new THREE.Shape([
-      P(-1000, AUSSCHNITT.zBis), P(1000, AUSSCHNITT.zBis), P(1000, 1800),
-      P(-400, 1800), P(-400, 3000), P(-1000, 3000),
-    ]);
-    for (const s of Object.values(SAEULEN)) {
-      const x0 = s.x - LOCH.b / 2, x1 = s.x + LOCH.b / 2, z0 = s.z - LOCH.t / 2, z1 = s.z + LOCH.t / 2;
-      shape.holes.push(new THREE.Path([P(x0, z0), P(x0, z1), P(x1, z1), P(x1, z0)]));
-    }
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: DICKE, bevelEnabled: false });
-    geo.rotateX(-Math.PI / 2);
-    const platte = new THREE.Mesh(geo, ctx.mat('walnuss'));
-    platte.position.y = BOX_H;
-    ctx.add('unterplatte', platte, {
-      name: 'Untere Platte Walnuss (fest)',
-      masse: `L-Form, ${DICKE} mm, Oberkante ${OBERKANTE} mm, hinten ${AUSSCHNITT.zBis - AUSSCHNITT.zVon} mm ausgeschnitten, 3 Löcher ${LOCH.b} × ${LOCH.t}`,
-      material: 'walnuss',
-    });
+    baueUnterplatte(ctx, [
+      [-1000, AUSSCHNITT.zBis], [1000, AUSSCHNITT.zBis], [1000, 1800],
+      [-400, 1800], [-400, 3000], [-1000, 3000],
+    ], `hinten ${AUSSCHNITT.zBis - AUSSCHNITT.zVon} mm ausgeschnitten`);
 
     // --- Boxen um Beine + Füße
     const box = 'kunststoff_schwarz';

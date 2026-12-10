@@ -22,7 +22,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 
 | # | Aufgabe | gehört zusammen mit / hängt ab von | Status |
 |---|---|---|---|
-| 1 | **Untere Platte hinten um 3/8 kürzen**: Hauptteil 80 → 50 cm Nutztiefe, Seitenteil 60 → 37,5 cm (≈ 40) – „hinten“ beim Seitenteil = Außenkante links | – | 🔨 |
+| 1 | **Untere Platte hinten um 3/8 kürzen**: Hauptteil 80 → 50 cm Nutztiefe, Seitenteil 60 → 37,5 cm (≈ 40) – „hinten“ beim Seitenteil = Außenkante links | – | ✅ gebaut (Schritt 6) – wartet auf Abnahme |
 | 2 | **Hintere Leiste der oberen Platte**: letzte 5 cm fest, davor 10 cm Klappe, die man zur Wand hin aufklappt; darunter Kabelkanal mit 1–2 Steckdosen (Hauptteil; Seitenteil kleiner) | 1 (Platz hinter der unteren Platte), 3 | ⏳ ❓ „5 cm“ oder „5 %“? |
 | 3 | **Kabelweg**: Kabelorganisierer oben → flexible Kabelführung (fährt mit) → **Hauptorganisierer unter der unteren Platte** (alle Steckdosenleisten) | 2 | ⏳ |
 | 4 | **Magnetschiene (Wyrmwood-Stil)** an oberer UND unterer Platte, Holzüberstand oben + unten, damit Module nicht rausfallen; untere Platte bleibt 4 cm dick (dafür) | 1, 2 | ⏳ ❓ an welchen Kanten genau? |

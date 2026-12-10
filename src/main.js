@@ -163,12 +163,14 @@ function applyVisibility() {
     if (!model) continue;
     const isShown = state.comparePrev ? model === state.previous : model === state.current;
     model.root.visible = isShown;
+    // Achtung: CSS2DRenderer prüft nur object.visible des Labels selbst (nicht der Eltern) und setzt
+    // element.style.display bei jedem Bild neu → Sichtbarkeit über .visible des Labels steuern.
     for (const d of model.dims.values()) {
       d.obj.visible = state.showDims;
-      d.obj.traverse((o) => { if (o.isCSS2DObject) o.element.style.display = isShown && state.showDims ? '' : 'none'; });
+      d.obj.traverse((o) => { if (o.isCSS2DObject) o.visible = isShown && state.showDims; });
     }
     for (const p of model.parts.values()) if (p.meta.hilfsobjekt) p.obj.visible = state.showHelpers;
-    for (const h of model.hinweise) h.obj.element.style.display = isShown && state.showHints ? '' : 'none';
+    for (const h of model.hinweise) h.obj.visible = isShown && state.showHints;
   }
   if (state.current) {
     const changes = diff(state.current, state.previous, state.index);
