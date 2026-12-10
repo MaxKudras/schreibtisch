@@ -10,7 +10,7 @@ Sprache im Projekt: **Deutsch** (UI-Texte, Kommentare, Commit-Messages, Antworte
 
 ## Das Konzept (Kurzfassung – Details in `docs/plan.md`)
 
-- **Zwei Tische übereinander**, beide L-Form (Hauptteil 200 × 80 cm, Seitenteil links 60 × 120 cm nach vorne):
+- **Zwei Tische übereinander**, beide L-Form (Hauptteil 200 × 80 cm, Seitenteil links 60 × 100 cm nach vorne (seit Schritt 6; vorher 120)):
   - **oben** höhenverstellbar (3 Säulen, Modi *Sitzen 75 / Stehen 110 / Max 200 cm*), Walnuss 2 cm mit Blende → 6 cm Optik.
     Hauptteil = Arbeitsplatz mit Monitoren; Seitenteil = Künstler-/Allzweck-Ecke.
   - **unten** fest auf 65 cm, Walnuss 4 cm, Säulen fahren durch Löcher. Hauptteil unten = Bastel-/Werkstatt-Ecke,

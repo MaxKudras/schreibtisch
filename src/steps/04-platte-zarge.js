@@ -9,6 +9,29 @@ const KONSOLE = 30;            // Konsolen/Träger im Hohlraum
 const TRAVERSE = { y: 60, z: 50, zVon: 1020 }; // hängt SICHTBAR−PLATTE−TRAVERSE.y = −20 mm unter die Zarge
 const FUSS = 30;
 
+/** Umlaufende Blende (Zarge) entlang der L-Außenkontur; seiteEnde = Z der Vorderkante des Seitenteils. */
+export function baueZarge(ctx, H, seiteEnde) {
+  const { THREE } = ctx;
+  const st = ZARGE_STAERKE;
+  const h = SICHTBAR - PLATTE;
+  const unterZarge = H - SICHTBAR;
+  const zarge = ctx.group('zarge', { name: 'Blende (Zarge) 40 mm', masse: `${h} hoch, ${st} stark`, material: 'walnuss' });
+  const seg = (x0, x1, z0, z1) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), ctx.mat('walnuss'));
+    m.position.set((x0 + x1) / 2, unterZarge + h / 2, (z0 + z1) / 2);
+    m.castShadow = m.receiveShadow = true;
+    m.userData.partId = 'zarge';
+    zarge.add(m);
+  };
+  seg(-1000, 1000, 1000, 1000 + st);              // hinten
+  seg(1000 - st, 1000, 1000 + st, 1800);          // rechts
+  seg(-400 - st, 1000 - st, 1800 - st, 1800);     // vorne (Hauptplatte)
+  seg(-400 - st, -400, 1800, seiteEnde);          // Innenkante Seitenteil
+  seg(-1000, -400 - st, seiteEnde - st, seiteEnde); // vorne (Seitenteil)
+  seg(-1000, -1000 + st, 1000 + st, seiteEnde - st); // links
+  return zarge;
+}
+
 export default {
   titel: 'Obere Platte: 2 cm, wirkt wie 6 cm',
   kurz: 'Platte 20 mm + umlaufende Blende → 60 mm Optik; Gestell versteckt, Traverse nach hinten.',
@@ -35,23 +58,7 @@ export default {
     ctx.replace('platte-haupt', () => ctx.box('platte-haupt', { size: [2000, PLATTE, 800], from: [-1000, unterPlatte, 1000], material: 'walnuss', radius: 2, name: 'Hauptplatte Walnuss (20 mm)' }));
     ctx.replace('platte-seite', () => ctx.box('platte-seite', { size: [600, PLATTE, 1200], from: [-1000, unterPlatte, 1800], material: 'walnuss', radius: 2, name: 'Seitenteil Walnuss (20 mm)' }));
 
-    // --- Zarge: umlaufende Blende entlang der L-Außenkontur
-    const { THREE } = ctx;
-    const zarge = ctx.group('zarge', { name: 'Blende (Zarge) 40 mm', masse: `${SICHTBAR - PLATTE} hoch, ${st} stark`, material: 'walnuss' });
-    const h = SICHTBAR - PLATTE;
-    const seg = (x0, x1, z0, z1) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), ctx.mat('walnuss'));
-      m.position.set((x0 + x1) / 2, unterZarge + h / 2, (z0 + z1) / 2);
-      m.castShadow = m.receiveShadow = true;
-      m.userData.partId = 'zarge';
-      zarge.add(m);
-    };
-    seg(-1000, 1000, 1000, 1000 + st);        // hinten
-    seg(1000 - st, 1000, 1000 + st, 1800);    // rechts
-    seg(-400 - st, 1000 - st, 1800 - st, 1800); // vorne (Hauptplatte)
-    seg(-400 - st, -400, 1800, 3000);         // Innenkante Seitenteil
-    seg(-1000, -400 - st, 3000 - st, 3000);   // vorne (Seitenteil)
-    seg(-1000, -1000 + st, 1000 + st, 3000 - st); // links
+    baueZarge(ctx, H, 3000);
 
     // --- Gestell neu an die Plattenunterseite
     const stahl = 'stahl_schwarz';
