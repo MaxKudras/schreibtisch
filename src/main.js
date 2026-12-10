@@ -392,6 +392,17 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 const bindToggle = (id, key) => $(id).addEventListener('change', (e) => { state[key] = e.target.checked; applyVisibility(); });
 bindToggle('t-diff', 'showDiff');
 bindToggle('t-dims', 'showDims');
+
+// Leisten zuklappbar: auf dem Handy startet alles eingeklappt, Maßzahlen aus (verdecken sonst das Modell)
+const handy = window.matchMedia && window.matchMedia('(max-width: 860px)').matches;
+function setMenu(offen) {
+  $('toolbars').classList.toggle('zu', !offen);
+  $('b-menu').setAttribute('aria-expanded', String(offen));
+  $('b-menu-text').textContent = offen ? 'Einklappen' : 'Ansicht & Anzeige';
+}
+$('b-menu').addEventListener('click', () => setMenu($('toolbars').classList.contains('zu')));
+setMenu(!handy);
+if (handy) { state.showDims = false; $('t-dims').checked = false; applyVisibility(); }
 bindToggle('t-helpers', 'showHelpers');
 bindToggle('t-hints', 'showHints');
 const setCompare = (on) => { if (state.comparePrev === on || (on && !state.previous)) return; state.comparePrev = on; applyVisibility(); };

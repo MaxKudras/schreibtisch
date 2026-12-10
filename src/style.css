@@ -222,3 +222,15 @@ kbd {
   .dim-label { font-size: 9px; padding: 2px 4px; }
   .hinweis-pin { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
 }
+
+/* ---------- Zuklappbare Leisten ---------- */
+.menu-btn {
+  pointer-events: auto; flex: none; margin-right: 8px;
+  font: 600 13px/1 inherit; font-family: inherit; color: var(--ink);
+  background: rgb(255 255 255 / .92); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 9px 12px; cursor: pointer; box-shadow: 0 2px 10px rgb(0 0 0 / .06);
+}
+.toolbars.zu .toolbar { display: none; }
+@media (max-width: 860px) {
+  .menu-btn { padding: 7px 10px; font-size: 12px; box-shadow: none; margin-right: 4px; }
+}
