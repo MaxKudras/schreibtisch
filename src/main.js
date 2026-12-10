@@ -66,6 +66,7 @@ const state = {
   showDiff: true,
   showDims: true,
   showHelpers: true,
+  showHints: true,
   comparePrev: false,
   current: null,  // Model für aktuellen Schritt
   previous: null, // Model für Schritt davor (für Diff)
@@ -167,6 +168,7 @@ function applyVisibility() {
       d.obj.traverse((o) => { if (o.isCSS2DObject) o.element.style.display = isShown && state.showDims ? '' : 'none'; });
     }
     for (const p of model.parts.values()) if (p.meta.hilfsobjekt) p.obj.visible = state.showHelpers;
+    for (const h of model.hinweise) h.obj.element.style.display = isShown && state.showHints ? '' : 'none';
   }
   if (state.current) {
     const changes = diff(state.current, state.previous, state.index);
@@ -190,7 +192,7 @@ function rebuild() {
   for (const m of [state.current, state.previous]) if (m) { scene.remove(m.root); disposeModel(m); }
   state.current = state.previous = null;
   try {
-    state.current = buildModel(steps, state.index, state.params);
+    state.current = buildModel(steps, state.index, state.params, { hinweise: true });
     state.previous = state.index > 0 ? buildModel(steps, state.index - 1, state.params) : null;
   } catch (err) {
     showError(err);
@@ -212,6 +214,9 @@ function setParam(name, value) {
 function goTo(index, { fly = false } = {}) {
   index = Math.max(0, Math.min(steps.length - 1, index));
   state.index = index;
+  // Ein Schritt kann beim Öffnen Reglerwerte vorgeben, damit das Neue sichtbar ist (z. B. Tisch ganz hoch)
+  const vorgabe = steps[index].ansicht?.parameter;
+  if (vorgabe) Object.assign(state.params, vorgabe);
   rebuild();
   selectPart(null);
   applyVisibility();
@@ -287,6 +292,14 @@ function renderPanel({ keepParams = false } = {}) {
   $('step-title').textContent = s.titel;
   $('step-short').textContent = s.kurz ?? '';
   $('step-desc').replaceChildren(...(s.beschreibung ?? []).map((t) => li(t)));
+  const hs = state.current?.hinweise ?? [];
+  $('sec-hints').hidden = hs.length === 0;
+  $('step-hints').replaceChildren(...hs.map((h) => {
+    const el = document.createElement('li');
+    const n = document.createElement('span'); n.className = 'hinweis-nr'; n.textContent = h.nr;
+    el.append(n, document.createTextNode(h.text));
+    return el;
+  }));
 
   const qs = s.offeneFragen ?? [];
   $('sec-questions').hidden = qs.length === 0;
@@ -378,6 +391,7 @@ const bindToggle = (id, key) => $(id).addEventListener('change', (e) => { state[
 bindToggle('t-diff', 'showDiff');
 bindToggle('t-dims', 'showDims');
 bindToggle('t-helpers', 'showHelpers');
+bindToggle('t-hints', 'showHints');
 const setCompare = (on) => { if (state.comparePrev === on || (on && !state.previous)) return; state.comparePrev = on; applyVisibility(); };
 const hold = $('b-prev-hold');
 hold.addEventListener('pointerdown', () => setCompare(true));
@@ -395,6 +409,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'd' || e.key === 'D') flip('t-diff');
   else if (e.key === 'm' || e.key === 'M') flip('t-dims');
   else if (e.key === 'h' || e.key === 'H') flip('t-helpers');
+  else if (e.key === 'n' || e.key === 'N') flip('t-hints');
   else if (e.key === 'c' || e.key === 'C') flyTo(steps[state.index].kamera ?? VIEWS.perspektive);
   else if (viewKeys[e.key]) flyTo(VIEWS[viewKeys[e.key]]);
   else return;

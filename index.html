@@ -33,6 +33,7 @@
         <label title="Neu/geändert/entfernt farbig markieren (D)"><input type="checkbox" id="t-diff" checked /> Änderungen</label>
         <label title="Maßlinien (M)"><input type="checkbox" id="t-dims" checked /> Maße</label>
         <label title="Hilfsobjekte wie Größenvergleich (H)"><input type="checkbox" id="t-helpers" checked /> Hilfsobjekte</label>
+        <label title="Nummerierte Markierungen: was in diesem Schritt gemacht wurde (N)"><input type="checkbox" id="t-hints" checked /> Markierungen</label>
         <button id="b-prev-hold" title="Gedrückt halten (oder Taste V): vorherigen Schritt zeigen">Vorher ⇆</button>
       </div>
 
@@ -69,6 +70,11 @@
         <ul id="step-desc"></ul>
       </section>
 
+      <section id="sec-hints" hidden>
+        <h2>Im Modell markiert</h2>
+        <ol id="step-hints" class="hints"></ol>
+      </section>
+
       <section id="sec-changes">
         <h2>Änderungen gegenüber vorher</h2>
         <ul id="step-changes" class="changes"></ul>
@@ -93,7 +99,7 @@
       </section>
 
       <footer class="keys">
-        <kbd>←</kbd><kbd>→</kbd> Schritte · <kbd>V</kbd> vorher · <kbd>D</kbd> Änderungen · <kbd>M</kbd> Maße · <kbd>1</kbd>–<kbd>5</kbd> Ansichten · Klick auf Teil = Details
+        <kbd>←</kbd><kbd>→</kbd> Schritte · <kbd>V</kbd> vorher · <kbd>D</kbd> Änderungen · <kbd>M</kbd> Maße · <kbd>N</kbd> Markierungen · <kbd>1</kbd>–<kbd>5</kbd> Ansichten · Klick auf Teil = Details
       </footer>
     </aside>
   </main>

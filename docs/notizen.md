@@ -1,0 +1,14 @@
+# Notizen-Eingang
+
+Alles, was der Nutzer nebenbei sagt und NICHT zur gerade laufenden Aufgabe gehört, landet hier –
+mit Zuordnung zur Aufgabe in `docs/plan.md`. Beim Start einer Aufgabe hier nachsehen!
+
+| Datum | Notiz (möglichst wortgetreu) | gehört zu Aufgabe | erledigt |
+|---|---|---|---|
+| 10.12. | Bei der oberen Seitenplatte gilt die Kabelführung ähnlich, „nur halt nicht so dringend … um einiges weniger Kabel“ | 2, 3 | ⏳ |
+| 10.12. | Steckdosen oben, „weil vielleicht die Kabel nicht lang genug sind von oben“ | 2 | ⏳ |
+| 10.12. | Die SKÅDIS-Wand ist „komplett frei“, sobald die untere Platte genutzt wird (obere Platte oben) | 13 | ⏳ |
+| 10.12. | Oberer Bereich des L-Seitenteils = Künstlerecke + Allzweck-Ecke | 5, 14 | ⏳ |
+| 10.12. | Untere Ebene = Bastelecke: Airbrush-/Spray-Kammer (klein), basteln, hämmern, Chemie | 11, 18, 20 | ⏳ |
+| 10.12. | Magnetschiene: nur ein Teil der Platte im „Künstler-Atelier“-Stil (Wyrmwood), nicht die ganze L-Platte | 4 | ⏳ |
+| 10.12. | Nutzer: „Ich weiß nicht, woher du … mit den Boxen hast, das habe ich nicht gesagt“ – unklar, welche Aussage gemeint ist (evtl. Diktierfehler) | 15 | ❓ |

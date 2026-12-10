@@ -1,0 +1,52 @@
+# Gesamtplan – Aufgabenliste (Backlog)
+
+Stand: 10.12.2026. Erledigte Schritte 0–5 siehe `docs/schritte/`.
+
+**Regel:** Immer nur EINE Aufgabe bauen → im Modell zeigen (nummerierte Markierungen) → melden →
+**warten, bis der Nutzer „weiter“ / „nächster Schritt“ sagt.** Neue Infos, die nicht zur laufenden
+Aufgabe gehören, kommen in `docs/notizen.md` (mit Zuordnung zur Aufgabe).
+
+Legende: ✅ fertig · 🔨 in Arbeit · ⏳ offen · ❓ muss vor dem Bauen geklärt werden
+
+## Das Konzept in einem Satz
+
+Zwei Tische übereinander: **oben** eine höhenverstellbare L-Platte (Arbeitsplatz, Monitore; Seitenteil =
+Künstler-/Allzweck-Ecke), **unten** eine feste L-Platte auf 65 cm (Bastel-/Werkstatt-Ecke, unten am Seitenteil
+Whiteboard-/Künstler-Ecke). Je höher die obere Platte fährt, desto mehr wird die untere nutzbar
+(Modi Sitzen 75 / Stehen 110 / Max 200 cm).
+
+## Reihenfolge
+
+Die Reihenfolge folgt den Abhängigkeiten: erst die Plattenform (wo Platz frei ist), dann Kabel und Strom, dann die
+Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
+
+| # | Aufgabe | gehört zusammen mit / hängt ab von | Status |
+|---|---|---|---|
+| 1 | **Untere Platte hinten um 3/8 kürzen**: Hauptteil 80 → 50 cm Nutztiefe, Seitenteil 60 → 37,5 cm (≈ 40) – „hinten“ beim Seitenteil = Außenkante links | – | 🔨 |
+| 2 | **Hintere Leiste der oberen Platte**: letzte 5 cm fest, davor 10 cm Klappe, die man zur Wand hin aufklappt; darunter Kabelkanal mit 1–2 Steckdosen (Hauptteil; Seitenteil kleiner) | 1 (Platz hinter der unteren Platte), 3 | ⏳ ❓ „5 cm“ oder „5 %“? |
+| 3 | **Kabelweg**: Kabelorganisierer oben → flexible Kabelführung (fährt mit) → **Hauptorganisierer unter der unteren Platte** (alle Steckdosenleisten) | 2 | ⏳ |
+| 4 | **Magnetschiene (Wyrmwood-Stil)** an oberer UND unterer Platte, Holzüberstand oben + unten, damit Module nicht rausfallen; untere Platte bleibt 4 cm dick (dafür) | 1, 2 | ⏳ ❓ an welchen Kanten genau? |
+| 5 | **Seitenteil oben custom**: erste 20 cm fest, nächste 50 cm hochklappbar (Zeichen-/Moodboard), mit 10 cm Verlängerung unten (60 → 70 cm), Rest fest | 4 | ⏳ |
+| 6 | **Klappfächer im Hohlraum der oberen Platte** (vorne runterklappbar, beide Seiten, nicht im Hochklapp-Bereich) | 4, 5 (Hohlraum evtl. höher als 4 cm) | ⏳ |
+| 7 | **Müll-System**: Einwurfloch in der oberen Platte → Röhre (passt bei jeder Höhe, z. B. teleskopisch) → durch die untere Platte → Mülleimer; zusätzlich Einwurfloch in der unteren Platte | 1, 6 | ⏳ ❓ Mülleimer wo / wie groß? |
+| 8 | **Monitore**: Samsung Odyssey 49″ (Ultrawide, Hauptmonitor) · darüber zweiter großer Monitor (Modell offen → Platzhalter) · vertikaler Seitenmonitor · schmaler Leisten-Monitor unter dem Ultrawide | 2 (Halterung an der festen Leiste) | ⏳ ❓ Halterung: Stange/Arme? Seite des Hochkant-Monitors? |
+| 9 | **Stream Deck** (großes, z. B. XL) | 8 | ⏳ |
+| 10 | **Kontrollzentrum Smart Home**: Schieber, Schalter, Dreh-/Schieberegler, Hebel, Fingerabdruck- und Schlüsselschalter, großer Alles-Aus-Knopf, Szenen-Knöpfe (Gaming, Lesen, Fernsehen …) | 8, 9 (Platz auf der Platte) | ⏳ ❓ Position + Größe |
+| 11 | **Licht**: frei platzierbare Leuchte oben, Monitorlicht + separater Drehregler (Helligkeit/Farbtemperatur), untere Ebene komplett ausgeleuchtet (Bastelecke) | 3 (Strom), 8 | ⏳ |
+| 12 | **Regal an der festen Leiste**: Stäbe + Wandregal mit mehreren Ebenen (Edelsteine, Edelmetalle, Wissenschaft, Pflanzen) + Pflanzen auf dem Tisch | 2, 8 | ⏳ |
+| 13 | **SKÅDIS-Lochwand an der oberen Platte** (fährt mit; frei, sobald die untere Platte genutzt wird): Werkzeug, Keyboards, Mäuse, Headsets | 1 (hängt hinter der unteren Platte runter) | ⏳ ❓ genaue Lage |
+| 14 | **Künstlerecke unten am Seitenteil**: magnetisches Whiteboard + SKÅDIS, Stifte, Pinsel | 1, 13 | ⏳ |
+| 15 | **Boxen → Schränke/Regale mit (Custom-)Schubladen** | – | ⏳ ❓ Nutzer: „das mit den Boxen habe ich so nicht gesagt“ – klären |
+| 16 | **3D-Drucker Bambu Lab P1S** neben der Eck-Box, Box dafür ausgeschnitten, Drucker herausziehbar | 15 | ⏳ |
+| 17 | **Homelab**: Custom-Mini-Rack in der Box unter dem Seitenteil, Glasfront, schallgedämmt | 15 | ⏳ |
+| 18 | **Auszüge unter der unteren Platte** (vorne bei den Beinen schmal, nach hinten immer breiter), Hauptteil + Seitenteil | 1, 15 | ⏳ |
+| 19 | **Ordnungsplan**: wo Notizblöcke, USB-Sticks, Stifte (oft/selten), PLA, Kunstmaterial, IT-Teile (HDD, RAM …) hinkommen | alle Stauräume | ⏳ |
+| 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
+
+## Vorschläge (noch nicht eingeplant)
+
+- Kabelkette (Energiekette) an einer Säule – Kabel fahren sauber mit bis 200 cm Hub.
+- Kollisionsschutz: Sensor/Endschalter, damit die obere Platte nie auf Gegenstände der unteren fährt (Modus „Max“ wichtig).
+- Absaugung/Abluft für die Airbrush-/Spray-Kammer unter der Platte (Aktivkohle, Abluftschlauch) – Brandschutz/Gesundheit.
+- Gemeinsame USB-C-/Ladeleiste an der Vorderkante der unteren Platte.
+- Höhen-Memory im Kontrollzentrum: Szene „Gaming“ fährt auch den Tisch in Sitzposition.

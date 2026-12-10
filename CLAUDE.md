@@ -8,6 +8,30 @@ was sich gegenüber dem Vorschritt geändert hat.
 
 Sprache im Projekt: **Deutsch** (UI-Texte, Kommentare, Commit-Messages, Antworten an den Nutzer).
 
+## Das Konzept (Kurzfassung – Details in `docs/plan.md`)
+
+- **Zwei Tische übereinander**, beide L-Form (Hauptteil 200 × 80 cm, Seitenteil links 60 × 120 cm nach vorne):
+  - **oben** höhenverstellbar (3 Säulen, Modi *Sitzen 75 / Stehen 110 / Max 200 cm*), Walnuss 2 cm mit Blende → 6 cm Optik.
+    Hauptteil = Arbeitsplatz mit Monitoren; Seitenteil = Künstler-/Allzweck-Ecke.
+  - **unten** fest auf 65 cm, Walnuss 4 cm, Säulen fahren durch Löcher. Hauptteil unten = Bastel-/Werkstatt-Ecke,
+    Seitenteil unten = Whiteboard-/Künstler-Ecke.
+- Je höher die obere Platte, desto mehr wird die untere nutzbar – alles, was an der oberen Platte hängt
+  (Kabel, Müllröhre, SKÅDIS), muss **bei jeder Höhe** funktionieren und darf nie mit der unteren Platte kollidieren.
+- Schwarze Boxen um die Beine (Stauraum, Homelab, 3D-Drucker) – Details noch zu klären.
+
+## Ablauf der Zusammenarbeit (vom Nutzer festgelegt – IMMER einhalten)
+
+1. **Backlog:** `docs/plan.md` ist die Aufgabenliste (Reihenfolge, Abhängigkeiten, Status). Status pflegen.
+2. **Eine Aufgabe pro Runde.** Aufgabe bauen → prüfen → im Modell zeigen → melden → **STOPP: warten**, bis der
+   Nutzer „weiter“/„nächster Schritt“ sagt. Nie ungefragt mit der nächsten Aufgabe anfangen.
+3. **Im Modell zeigen, was gemacht wurde:** in jedem Schritt `ctx.hinweis(text, [x, y, z])` für jede wichtige
+   Änderung (nummerierte blaue Markierung + Liste im Panel) und eine `kamera`, die genau darauf schaut.
+4. **Notizen-Eingang:** Sagt der Nutzer nebenbei etwas, das nicht zur laufenden Aufgabe gehört → in
+   `docs/notizen.md` eintragen (mit Aufgabennummer). Beim Start jeder Aufgabe dort nachsehen.
+5. Unklarheiten der Aufgabe **vor** dem Bauen klären (AskUserQuestion mit Vorschlägen). Der Nutzer diktiert per
+   Sprache: Zahlen und Einheiten können verrutschen („4 mm“ meinte 4 cm) – bei Zweifel nachfragen.
+6. Neue Ideen von Claude nur als Vorschlag (Abschnitt „Vorschläge“ in `docs/plan.md`), nie ungefragt bauen.
+
 ## Arbeitsweise (wichtigste Regeln)
 
 1. **Ein Schritt = genau ein Feature, das der Nutzer erklärt hat.** Nichts dazuerfinden.
@@ -110,6 +134,8 @@ den aktuellen Wert. Das Panel zeigt Schieberegler + Zahlenfeld; jede Änderung b
 Regler gelten auch in allen späteren Schritten. `npm run check` testet jeden Regler an Minimum und Maximum.
 Alles, was von einem Regler abhängt (z. B. Säulenlänge, Maßlinien), muss aus dem Reglerwert berechnet werden.
 
+`ctx.hinweis(text, [x, y, z])` setzt eine nummerierte Markierung (nur im gerade angezeigten Schritt sichtbar).
+
 Weitere ctx-Funktionen: `ctx.group(id, meta)` (mehrere Meshes = ein Teil), `ctx.add(id, object3d, meta)`,
 `ctx.get(id)`, `ctx.has(id)`, `ctx.removeDim(id)`, `ctx.mat(name)`, `ctx.THREE`.
 `meta.hilfsobjekt: true` → wird mit dem Schalter „Hilfsobjekte“ ausgeblendet.
@@ -125,7 +151,7 @@ hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
 - „Änderungen“ (D): grün = neu, orange = geändert, rot transparent = entfernt.
 - „Vorher ⇆“ gedrückt halten oder Taste **V**: zeigt den vorherigen Schritt.
 - Ansichten 1–5 (3D, vorne, oben, links, rechts), C = Kamera des Schritts.
-- Maße (M), Hilfsobjekte/Raster (H). Klick auf Teil oder Zeile der Stückliste → Details.
+- Maße (M), Hilfsobjekte/Raster (H), Markierungen (N). Klick auf Teil oder Zeile der Stückliste → Details.
 - `window.__desk` = Test-API (`goTo`, `view`, `parts`, `bounds`, `error`, `params`, `setParam`) – von `tools/` benutzt.
 
 ## Alte Geräte (wichtig)

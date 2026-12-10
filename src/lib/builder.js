@@ -21,12 +21,13 @@ export class Model {
     this.root.scale.setScalar(0.001); // mm → m
     this.parts = new Map(); // id → { obj, meta, addedIn, changedIn }
     this.dims = new Map();  // id → { obj, addedIn }
+    this.hinweise = [];     // [{ nr, text, obj }] – nummerierte Markierungen des angezeigten Schritts
     this.step = 0;
   }
 }
 
 /** Erzeugt den ctx, den ein Step in build(ctx) bekommt. */
-export function createContext(model, stepIndex, params = {}, steps = []) {
+export function createContext(model, stepIndex, params = {}, steps = [], { hinweise = false } = {}) {
   model.step = stepIndex;
 
   function register(id, obj, meta = {}) {
@@ -175,6 +176,25 @@ export function createContext(model, stepIndex, params = {}, steps = []) {
       return g;
     },
 
+    /**
+     * Nummerierte Markierung im Modell: zeigt dem Nutzer, WO etwas gemacht wurde.
+     * Nur für den gerade angezeigten Schritt sichtbar (in früheren Schritten ignoriert).
+     * punkt in mm, text = kurze Erklärung (erscheint nummeriert im Panel).
+     */
+    hinweis(text, punkt) {
+      if (!hinweise) return;
+      const nr = model.hinweise.length + 1;
+      const el = document.createElement('div');
+      el.className = 'hinweis-pin';
+      el.textContent = String(nr);
+      el.title = text;
+      const pin = new CSS2DObject(el);
+      pin.position.copy(v3(punkt));
+      pin.userData.isHinweis = true;
+      model.root.add(pin);
+      model.hinweise.push({ nr, text, obj: pin });
+    },
+
     removeDim(id) {
       const d = model.dims.get(id);
       if (!d) throw new Error(`Schritt ${stepIndex}: removeDim("${id}") – Maß existiert nicht.`);
@@ -195,11 +215,11 @@ export function paramDefs(steps, upTo) {
   return defs;
 }
 
-export function buildModel(steps, upTo, params = {}) {
+export function buildModel(steps, upTo, params = {}, { hinweise = false } = {}) {
   const model = new Model();
   for (let i = 0; i <= upTo; i++) {
     try {
-      steps[i].build(createContext(model, i, params, steps));
+      steps[i].build(createContext(model, i, params, steps, { hinweise: hinweise && i === upTo }));
     } catch (err) {
       err.message = `Fehler in Schritt ${i} („${steps[i].titel}“): ${err.message}`;
       throw err;
