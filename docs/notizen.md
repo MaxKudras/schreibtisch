@@ -12,3 +12,4 @@ mit Zuordnung zur Aufgabe in `docs/plan.md`. Beim Start einer Aufgabe hier nachs
 | 10.12. | Untere Ebene = Bastelecke: Airbrush-/Spray-Kammer (klein), basteln, hämmern, Chemie | 11, 18, 20 | ⏳ |
 | 10.12. | Magnetschiene: nur ein Teil der Platte im „Künstler-Atelier“-Stil (Wyrmwood), nicht die ganze L-Platte | 4 | ⏳ |
 | 10.12. | Nutzer: „Ich weiß nicht, woher du … mit den Boxen hast, das habe ich nicht gesagt“ – unklar, welche Aussage gemeint ist (evtl. Diktierfehler) | 15 | ❓ |
+| 10.12. | „Metallfläche … mit Sekundenkleber arbeiten … schneiden oder hämmern … Chemie und dann auch eine Gummiplatte“ – Seite offen („auf welcher Seite oder auf beiden“) | 21 | ⏳ |

@@ -12,12 +12,16 @@ const MITTE = { x0: -450, x1: 450, z: 1200 }; // zwischen den Boxen 20 cm frei (
 const KONSOLE = 30;
 const FUSS = 30;
 const TRAVERSE_HINTEN = 1070;                 // Hinterkante Konsolen = Vorderkante Traverse (Schritt 4)
+const TRAVERSE = { y: 60, t: 50 };            // gleiches Profil wie die Traverse hinten (Schritt 4)
+const SCHLITZ_LINKS = -900;                   // 10 cm Schlitz an der linken Außenkante (X −1000…−900)
+const ZARGE = 20;
 
-// Neue Säulenpositionen: Hauptbeine 5 cm nach hinten, vorderes Bein wandert mit dem Seitenteil (−20 cm).
+// Neue Säulenpositionen: alle 5 cm nach hinten – Hauptteil Richtung Wand, Seitenteil Richtung Außenkante links
+// (die Ecksäule links beides); das Bein des Seitenteils wandert außerdem mit dem kürzeren Seitenteil (−20 cm).
 export const SAEULEN_NEU = {
-  'saeule-links': { x: -700, z: 1350, name: 'Hubsäule links' },
+  'saeule-links': { x: -750, z: 1350, name: 'Hubsäule links' },
   'saeule-rechts': { x: 700, z: 1350, name: 'Hubsäule rechts' },
-  'saeule-vorne': { x: -700, z: 2500, name: 'Hubsäule vorne (Seitenteil)' },
+  'saeule-vorne': { x: -750, z: 2500, name: 'Hubsäule vorne (Seitenteil)' },
 };
 
 export default {
@@ -25,19 +29,21 @@ export default {
   kurz: 'Seitenteil oben + unten auf 1 m; Beine 5 cm nach hinten; untere Platte nur hinten für Traverse und Kabel ausgespart.',
   beschreibung: [
     'Seitenteil (oben UND unten) nicht mehr 1,20 m, sondern 1 m lang – Vorderkante jetzt bei 2,80 m statt 3,00 m.',
-    'Die beiden Hauptbeine stehen 5 cm weiter hinten (Säulenmitte 35 cm statt 40 cm hinter der Hinterkante).',
-    'Das Bein des Seitenteils wandert mit dem kürzeren Seitenteil 20 cm nach hinten, die kleine Box ebenfalls.',
-    'Untere Platte: über den Boxen bleibt alles – nichts mehr 3/8 weg. Das Seitenteil unten ist wieder volle 60 cm breit.',
-    'Hinten über die ganze Breite ein 10 cm Schlitz: dort läuft die Traverse zwischen den Beinen vorbei.',
+    'Alle Beine 5 cm nach hinten: Hauptbeine Richtung Wand (Säulenmitte 35 cm hinter der Hinterkante), beim Seitenteil „hinten“ = Außenkante links. Die Ecksäule links wandert beides.',
+    'Das Bein des Seitenteils wandert außerdem mit dem kürzeren Seitenteil 20 cm zurück, die kleine Box ebenfalls.',
+    'Der Träger zwischen den Beinen des L sitzt jetzt wie die Traverse direkt hinter der Blende an der Außenkante links.',
+    'Untere Platte: über den Boxen bleibt alles – nichts mehr 3/8 weg.',
+    '10 cm Schlitz hinten über die ganze Breite (Traverse) und 10 cm Schlitz links an der Außenkante (Träger Seitenteil).',
     'Zwischen den beiden Boxen hinten 20 cm frei: Platz für die Kabelführung (z. B. Kabelkette) von oben nach unten.',
     'Beim Öffnen dieses Schritts fährt die obere Platte auf Max, damit man die untere sieht.',
   ],
   offeneFragen: [
-    'Vorderes Bein: nur mit dem Seitenteil mitgewandert (Säule 30 cm vor der Vorderkante wie bisher), nicht zusätzlich 5 cm – sonst ragt der 56-cm-Fuß hinten aus der 60-cm-Box. Soll es trotzdem 5 cm mehr sein (Box dann 65 cm)?',
-    'Schlitz 10 cm und Kabelbereich 20 cm × 90 cm (zwischen den Boxen) sind angenommen – Kabelweg selbst kommt in Aufgabe 3.',
+    'Rechte Hauptsäule nur Richtung Wand verschoben (nicht nach rechts) – richtig?',
+    'Träger Seitenteil im gleichen Profil wie die Traverse (60 × 50 mm) angenommen; ragt wie sie 20 mm unter die Blende.',
+    'Schlitze 10 cm und Kabelbereich 20 cm × 90 cm (zwischen den Boxen) sind angenommen – Kabelweg selbst kommt in Aufgabe 3.',
   ],
   ansicht: { parameter: { tischhoehe: 2000 } },
-  kamera: { position: [1.9, 2.5, 4.2], ziel: [-0.2, 0.55, 1.7] },
+  kamera: { position: [-2.8, 2.6, 4.6], ziel: [-0.3, 0.55, 1.7] },
 
   build(ctx) {
     const H = ctx.param('tischhoehe');
@@ -53,20 +59,23 @@ export default {
     // --- Gestell: Säulen, Konsolen, Füße an neuen Positionen
     for (const [id, p] of Object.entries(S)) ctx.replace(id, () => saeule(ctx, id, { ...p, unten: FUSS, oben: konsoleY }));
     const zV = S['saeule-vorne'].z;
-    ctx.replace('konsole-vorne', () => ctx.box('konsole-vorne', { size: [560, KONSOLE, 60], from: [-980, konsoleY, zV - 30], material: stahl, name: 'Konsole Säule vorne' }));
-    ctx.replace('traeger-seite', () => ctx.box('traeger-seite', { size: [60, KONSOLE, zV - 30 - TRAVERSE_HINTEN], from: [-730, konsoleY, TRAVERSE_HINTEN], material: stahl, name: 'Träger Seitenteil' }));
-    ctx.replace('fuss-links', () => ctx.box('fuss-links', { size: [70, FUSS, 700], from: [-735, 0, 1000], material: stahl, radius: 4, name: 'Fuß links' }));
+    const xL = S['saeule-links'].x;
+    ctx.replace('konsole-links', () => ctx.box('konsole-links', { size: [60, KONSOLE, 1750 - TRAVERSE_HINTEN], from: [xL - 30, konsoleY, TRAVERSE_HINTEN], material: stahl, name: 'Konsole Säule links' }));
+    ctx.replace('konsole-vorne', () => ctx.box('konsole-vorne', { size: [560, KONSOLE, 60], from: [-1000 + ZARGE, konsoleY, zV - 30], material: stahl, name: 'Konsole Säule vorne' }));
+    // Träger zwischen den Beinen des L: wie die Traverse hinten an die Außenkante (direkt hinter der Blende)
+    ctx.replace('traeger-seite', () => ctx.box('traeger-seite', { size: [TRAVERSE.t, TRAVERSE.y, zV - 30 - TRAVERSE_HINTEN], from: [-1000 + ZARGE, unterPlatte - TRAVERSE.y, TRAVERSE_HINTEN], material: stahl, name: 'Träger Seitenteil (Außenkante)' }));
+    ctx.replace('fuss-links', () => ctx.box('fuss-links', { size: [70, FUSS, 700], from: [xL - 35, 0, 1000], material: stahl, radius: 4, name: 'Fuß links' }));
     ctx.replace('fuss-rechts', () => ctx.box('fuss-rechts', { size: [70, FUSS, 700], from: [665, 0, 1000], material: stahl, radius: 4, name: 'Fuß rechts' }));
-    ctx.replace('fuss-vorne', () => ctx.box('fuss-vorne', { size: [70, FUSS, 560], from: [-735, 0, zV - 280], material: stahl, radius: 4, name: 'Fuß vorne (längs)' }));
+    ctx.replace('fuss-vorne', () => ctx.box('fuss-vorne', { size: [70, FUSS, 560], from: [S['saeule-vorne'].x - 35, 0, zV - 280], material: stahl, radius: 4, name: 'Fuß vorne (längs)' }));
 
     // --- Kleine Box wandert mit (bündig zur neuen Vorderkante)
     ctx.replace('box-vorne', () => ctx.box('box-vorne', { size: [500, BOX_H, 600], from: [-950, 0, SEITE_ENDE - 600], material: 'kunststoff_schwarz', name: 'Box Bein Seitenteil (kleiner)' }));
 
     // --- Untere Platte: voll über den Boxen, Schlitz hinten, Mitte 20 cm frei
     ctx.replace('unterplatte', () => baueUnterplatte(ctx, [
-      [-1000, SCHLITZ], [MITTE.x0, SCHLITZ], [MITTE.x0, MITTE.z], [MITTE.x1, MITTE.z], [MITTE.x1, SCHLITZ],
-      [1000, SCHLITZ], [1000, 1800], [-400, 1800], [-400, SEITE_ENDE], [-1000, SEITE_ENDE],
-    ], 'hinten 100 mm Schlitz, Mitte 200 mm frei', S));
+      [SCHLITZ_LINKS, SCHLITZ], [MITTE.x0, SCHLITZ], [MITTE.x0, MITTE.z], [MITTE.x1, MITTE.z], [MITTE.x1, SCHLITZ],
+      [1000, SCHLITZ], [1000, 1800], [-400, 1800], [-400, SEITE_ENDE], [SCHLITZ_LINKS, SEITE_ENDE],
+    ], 'Schlitz 100 mm hinten + links, Mitte 200 mm frei', S));
 
     // --- Maße
     ctx.removeDim('mass-ausschnitt');
@@ -78,14 +87,17 @@ export default {
     ctx.dim('mass-kabel-tiefe', { from: [-300, Y + 8, 1000], to: [-300, Y + 8, MITTE.z], label: '200 mm' });
     ctx.dim('mass-kabel-breite', { from: [MITTE.x0, Y + 8, MITTE.z + 40], to: [MITTE.x1, Y + 8, MITTE.z + 40], label: '900 mm frei für Kabel' });
     ctx.dim('mass-unten-seite', { from: [-1060, Y, 1800], to: [-1060, Y, SEITE_ENDE], label: 'unten 1000 mm' });
+    ctx.dim('mass-schlitz-links', { from: [-1000, Y + 8, 2700], to: [SCHLITZ_LINKS, Y + 8, 2700], label: '100 mm' });
+    ctx.dim('mass-saeule-aussen', { from: [-1000, Y + 8, 2400], to: [S['saeule-vorne'].x, Y + 8, 2400], label: '250 mm' });
     ctx.dim('mass-saeule-hinten', { from: [850, Y + 8, 1000], to: [850, Y + 8, S['saeule-rechts'].z], label: '350 mm' });
 
     // --- Markierungen
     ctx.hinweis('Seitenteil oben + unten jetzt 1 m lang (vorher 1,20 m).', [-700, Y, SEITE_ENDE - 60]);
-    ctx.hinweis('Vorderes Bein + kleine Box 20 cm nach hinten mitgewandert.', [-700, BOX_H / 2, SEITE_ENDE - 300]);
-    ctx.hinweis('Hauptbeine 5 cm nach hinten (Säulenmitte 35 cm hinter der Hinterkante).', [700, Y + 250, S['saeule-rechts'].z]);
+    ctx.hinweis('Bein Seitenteil: mit dem Seitenteil 20 cm zurück + 5 cm zur Außenkante links; kleine Box wandert mit.', [-750, BOX_H / 2, SEITE_ENDE - 300]);
+    ctx.hinweis('Hauptbeine 5 cm Richtung Wand; Ecksäule links zusätzlich 5 cm zur Außenkante.', [700, Y + 250, S['saeule-rechts'].z]);
     ctx.hinweis('10 cm Schlitz über die ganze Breite – Platz für die Traverse zwischen den Beinen.', [550, Y, 1050]);
     ctx.hinweis('Zwischen den Boxen 20 cm frei – Platz für die Kabelführung nach unten.', [150, Y, 1150]);
-    ctx.hinweis('Über den Boxen bleibt die Platte voll – Seitenteil unten wieder 60 cm breit.', [-700, Y, 1600]);
+    ctx.hinweis('Über den Boxen bleibt die Platte voll.', [-650, Y, 1600]);
+    ctx.hinweis('Seitenteil: 10 cm Schlitz an der Außenkante links – dort läuft jetzt der Träger zwischen den Beinen (wie die Traverse hinten).', [-950, Y, 2150]);
   },
 };

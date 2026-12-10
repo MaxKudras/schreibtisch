@@ -17,27 +17,36 @@ Antworten auf Rückfragen:
 - Beine: **„5 cm nach hinten“** (Fuß bleibt komplett in der Box).
 - Seitenteil: **„Beide Platten 1 m, Säule mitwandern“**.
 
+Nachtrag (Korrektur): „Hast du auch den Bein des höhenverstellbaren Tisches der L-Seite nach hinten geschoben? … Und auch
+bei der L-Seite soll auch noch genauso eine Auskerbung sein wie bei der der unteren Platte der Hauptseite.“
+Antworten: Richtung **„Zur außenkante links und das eck bein soll auch da hin“**; Auskerbung **„Außenkante links, 10 cm“**.
+
 ## Teile & Maße (mm)
 
 | ID | Teil | neu | vorher | Quelle |
 |---|---|---|---|---|
 | `platte-seite` | Seitenteil oben | 600 × 20 × **1000**, Z 1800…2800 | 1200 lang | „1 Meter“ |
 | `zarge` | Blende | folgt der neuen Vorderkante Z 2800 | Z 3000 | folgt |
-| `saeule-links/-rechts` | Hauptbeine | Mitte **Z 1350** | Z 1400 | „5 cm nach hinten“ |
-| `saeule-vorne` | Bein Seitenteil | Mitte **Z 2500** | Z 2700 | wandert mit Seitenteil (−20 cm) |
-| `fuss-links/-rechts` | Füße 700 lang | Z 1000…1700 | 1050…1750 | folgt Säule |
+| `saeule-links` | Ecksäule links | Mitte **X −750, Z 1350** | X −700, Z 1400 | 5 cm zur Wand + 5 cm zur Außenkante |
+| `saeule-rechts` | Hauptbein rechts | Mitte X 700, **Z 1350** | Z 1400 | „5 cm nach hinten“ |
+| `saeule-vorne` | Bein Seitenteil | Mitte **X −750, Z 2500** | X −700, Z 2700 | mit Seitenteil −20 cm, 5 cm zur Außenkante |
+| `fuss-links/-rechts` | Füße 700 lang | Z 1000…1700 (links X −785…−715) | 1050…1750 | folgt Säule |
+| `konsole-links` | Konsole | X −780…−720 | −730…−670 | folgt Säule |
 | `fuss-vorne` | Fuß 560 lang | Z 2220…2780 | 2420…2980 | folgt Säule |
-| `konsole-vorne` / `traeger-seite` | Gestell | Z 2470…2530 / Z 1070…2470 | 2670… | folgt Säule |
+| `konsole-vorne` | Konsole | X −980…−420, Z 2470…2530 | Z 2670… | folgt Säule |
+| `traeger-seite` | Träger L-Seite | 50 × 60, **X −980…−930** (hinter der Blende), Y H−80…H−20, Z 1070…2470 | Mitte unter der Säule | wie Traverse hinten |
 | `box-vorne` | kleine Box 500 × 610 × 600 | Z **2200…2800** | 2400…3000 | bündig zur Vorderkante |
-| `unterplatte` | untere Platte | voll über den Boxen; Schlitz Z 1000…1100 über ganze Breite; zwischen den Boxen (X −450…450) frei bis Z 1200; Seitenteil 600 breit, Z 1800…2800 | 3/8 gekürzt | Antworten oben |
+| `unterplatte` | untere Platte | voll über den Boxen; Schlitz Z 1000…1100 über ganze Breite; Schlitz X −1000…−900 links über die ganze Länge; zwischen den Boxen (X −450…450) frei bis Z 1200; Seitenteil 600 breit, Z 1800…2800 | 3/8 gekürzt | Antworten oben |
 | Löcher | 110 × 90 | an den neuen Säulenpositionen | | |
 
-Kontur (X, Z): (−1000,1100) → (−450,1100) → (−450,1200) → (450,1200) → (450,1100) → (1000,1100) → (1000,1800) →
-(−400,1800) → (−400,2800) → (−1000,2800).
+Kontur (X, Z): (−900,1100) → (−450,1100) → (−450,1200) → (450,1200) → (450,1100) → (1000,1100) → (1000,1800) →
+(−400,1800) → (−400,2800) → (−900,2800).
 
 ## Annahmen / offen
 
-- Vorderes Bein nur mitgewandert, nicht zusätzlich 5 cm: sonst ragt der 56-cm-Fuß hinten aus der 60-cm-Box (Box müsste 65 cm tief werden).
+- Rechte Hauptsäule nur Richtung Wand verschoben.
+- Träger L-Seite im Traversenprofil 60 × 50 angenommen.
+- Die Boxen (X ab −950) schauen 5 cm unter dem linken Schlitz hervor.
 - Kabelbereich 900 × 200 mm zwischen den Boxen; der eigentliche Kabelweg folgt in Aufgabe 3.
 
 ## Abnahme-Kriterien
