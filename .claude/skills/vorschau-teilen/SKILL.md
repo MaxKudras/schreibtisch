@@ -14,4 +14,4 @@ description: Veröffentlicht den aktuellen Stand der Schreibtisch-Seite als priv
    Slug + Version in `docs/artifact.md` notieren (Datei anlegen, committen).
    Danach: `slug` + `base_version` (aus `docs/artifact.md` bzw. `get_artifact`) und vorher `list_files`
    aufrufen; entfernte Step-Dateien in `remove` angeben.
-5. Link an den Nutzer geben (mit `#schritt=N` für einen bestimmten Schritt, falls die Artifact-URL Hashes durchreicht).
+5. Link an den Nutzer geben (mit `#schritt-N` für einen bestimmten Schritt, falls die Artifact-URL Hashes durchreicht).

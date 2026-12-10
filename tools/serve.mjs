@@ -1,5 +1,5 @@
 // Minimaler statischer Server (ES-Module funktionieren nicht über file://).
-// Aufruf: npm run dev  → http://localhost:8080/#schritt=0
+// Aufruf: npm run dev  → http://localhost:8080/#schritt-0
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, dirname } from 'node:path';

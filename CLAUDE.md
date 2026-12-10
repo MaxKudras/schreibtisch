@@ -34,7 +34,7 @@ und Agenten in `.claude/agents/` (siehe unten).
 
 | Befehl | Zweck |
 |---|---|
-| `npm run dev` | lokaler Server → http://localhost:8080/#schritt=3 (ES-Module laufen nicht über `file://`) |
+| `npm run dev` | lokaler Server → http://localhost:8080/#schritt-3 (ES-Module laufen nicht über `file://`) |
 | `npm run check` | rendert alle Schritte headless in Chromium; Fehler, doppelte IDs, Teile unter dem Boden → Exit 1 |
 | `npm run shots` | Screenshot jedes Schritts (Schritt-Kamera) nach `shots/` |
 | `npm run shots -- 3` | Schritt 3 aus allen 6 Ansichten |
@@ -110,7 +110,7 @@ hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
 
 ## Viewer-Funktionen (für Erklärungen an den Nutzer)
 
-- Timeline unten, ◀ ▶ oder Pfeiltasten; URL `#schritt=N` ist teil-/verlinkbar.
+- Timeline unten, ◀ ▶ oder Pfeiltasten; URL `#schritt-N` ist teil-/verlinkbar.
 - „Änderungen“ (D): grün = neu, orange = geändert, rot transparent = entfernt.
 - „Vorher ⇆“ gedrückt halten oder Taste **V**: zeigt den vorherigen Schritt.
 - Ansichten 1–5 (3D, vorne, oben, links, rechts), C = Kamera des Schritts.

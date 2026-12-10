@@ -41,4 +41,4 @@ Lies zuerst `CLAUDE.md` (Koordinatensystem, ctx-API), falls nicht schon im Konte
 - Commit: `Schritt NN: <Titel>` (nur die Dateien dieses Schritts + ggf. materials.js).
 - Push auf den Arbeits-Branch. Optional `/vorschau-teilen`, damit der Nutzer es in der App sieht.
 - Dem Nutzer melden: was gebaut wurde, verwendete Maße (kurz), Annahmen, offene Fragen,
-  und dass er mit `#schritt=NN-1` bzw. Taste V den Vorher-Zustand sieht.
+  und dass er mit `#schritt-NN-1` bzw. Taste V den Vorher-Zustand sieht.

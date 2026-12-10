@@ -4,7 +4,7 @@ Interaktive 3D-Planung meines (komplett over-engineerten) Schreibtischs. Jeder S
 man kann frei zwischen allen Schritten vor- und zurückspringen und sieht, was neu/geändert/entfernt ist.
 
 ```bash
-npm run dev      # http://localhost:8080/#schritt=0
+npm run dev      # http://localhost:8080/#schritt-0
 npm run check    # alle Schritte headless rendern & prüfen
 npm run shots -- 3   # Screenshots von Schritt 3 aus 6 Ansichten → shots/
 npm run masse -- 3   # gemessene Maße aller Teile in Schritt 3

@@ -202,7 +202,7 @@ function goTo(index, { fly = false } = {}) {
   applyVisibility();
   renderPanel();
   if (fly && steps[index].kamera) flyTo(steps[index].kamera);
-  if (location.hash !== `#schritt=${index}`) history.replaceState(null, '', `#schritt=${index}`);
+  if (location.hash !== `#schritt-${index}`) history.replaceState(null, '', `#schritt-${index}`);
 }
 
 // ---------- Panel ----------
@@ -334,7 +334,7 @@ window.addEventListener('hashchange', () => {
 });
 
 function readHash() {
-  const m = location.hash.match(/schritt=(\d+)/);
+  const m = location.hash.match(/schritt[-=](\d+)/);
   return m ? Number(m[1]) : null;
 }
 

@@ -12,7 +12,7 @@ const problems = [];
 page.on('console', (m) => { if (m.type() === 'error') problems.push(`Konsole: ${m.text()}`); });
 page.on('pageerror', (e) => problems.push(`Exception: ${e.message}`));
 
-await page.goto(url + '#schritt=0');
+await page.goto(url + '#schritt-0');
 await page.waitForFunction(() => window.__desk?.ready, null, { timeout: 15000 });
 const count = await page.evaluate(() => window.__desk.count);
 

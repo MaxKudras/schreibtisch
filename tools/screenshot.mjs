@@ -20,7 +20,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: Number(process.env.DPR) || 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
-await page.goto(`http://127.0.0.1:${server.address().port}/#schritt=0`);
+await page.goto(`http://127.0.0.1:${server.address().port}/#schritt-0`);
 await page.waitForFunction(() => window.__desk?.ready);
 const count = await page.evaluate(() => window.__desk.count);
 

@@ -6,7 +6,7 @@ description: Korrigiert einen bereits gebauten Schritt des Schreibtisch-Modells 
 # Schritt korrigieren / zurücksetzen
 
 ## Was will der Nutzer?
-1. **Nur anschauen** („zeig mir nochmal Schritt 3“) → nichts ändern; Link/Hinweis `#schritt=3`, Timeline, Taste V.
+1. **Nur anschauen** („zeig mir nochmal Schritt 3“) → nichts ändern; Link/Hinweis `#schritt-3`, Timeline, Taste V.
 2. **Schritt K ist falsch** → Schritt K korrigieren (unten).
 3. **Alles ab Schritt K verwerfen** → nachfragen, ob die Schritte > K wirklich gelöscht werden sollen
    (sie bleiben in der Git-Historie). Dann Step-Dateien + Specs entfernen, `index.js` anpassen,
