@@ -104,12 +104,18 @@ export default {
 };
 ```
 
+**Regler (Parameter):** Ein Schritt kann `parameter: { tischhoehe: { label, min, max, start, schritt, einheit: 'cm' } }`
+deklarieren (Werte immer in mm; `einheit: 'cm'` nur für die Anzeige). Im `build` liefert `ctx.param('tischhoehe')`
+den aktuellen Wert. Das Panel zeigt Schieberegler + Zahlenfeld; jede Änderung baut das Modell sofort neu.
+Regler gelten auch in allen späteren Schritten. `npm run check` testet jeden Regler an Minimum und Maximum.
+Alles, was von einem Regler abhängt (z. B. Säulenlänge, Maßlinien), muss aus dem Reglerwert berechnet werden.
+
 Weitere ctx-Funktionen: `ctx.group(id, meta)` (mehrere Meshes = ein Teil), `ctx.add(id, object3d, meta)`,
 `ctx.get(id)`, `ctx.has(id)`, `ctx.removeDim(id)`, `ctx.mat(name)`, `ctx.THREE`.
 `meta.hilfsobjekt: true` → wird mit dem Schalter „Hilfsobjekte“ ausgeblendet.
 Eigene Meshes in einer Gruppe: Koordinaten ebenfalls in mm.
 
-Materialien (`src/lib/materials.js`): `eiche, nussbaum, birke_multiplex, stahl_schwarz, stahl_weiss,
+Materialien (`src/lib/materials.js`): `eiche, nussbaum, walnuss, decke, birke_multiplex, stahl_schwarz, stahl_weiss,
 alu, kunststoff_schwarz, kunststoff_weiss, filz_grau, glas, bildschirm, led_warm, led_rgb, boden, wand,
 hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
 
@@ -120,7 +126,7 @@ hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
 - „Vorher ⇆“ gedrückt halten oder Taste **V**: zeigt den vorherigen Schritt.
 - Ansichten 1–5 (3D, vorne, oben, links, rechts), C = Kamera des Schritts.
 - Maße (M), Hilfsobjekte/Raster (H). Klick auf Teil oder Zeile der Stückliste → Details.
-- `window.__desk` = Test-API (`goTo`, `view`, `parts`, `bounds`, `error`) – von `tools/` benutzt.
+- `window.__desk` = Test-API (`goTo`, `view`, `parts`, `bounds`, `error`, `params`, `setParam`) – von `tools/` benutzt.
 
 ## Alte Geräte (wichtig)
 

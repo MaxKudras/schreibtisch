@@ -42,7 +42,7 @@ sun.shadow.normalBias = 0.01;
 scene.add(sun);
 
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
-camera.position.set(2.6, 2.0, 3.4);
+camera.position.set(3.2, 2.2, 5.4);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 0.7, 0.4);
 controls.enableDamping = true;
@@ -54,8 +54,8 @@ controls.maxDistance = 12;
 const grid = new THREE.Group();
 const fine = new THREE.GridHelper(4, 40, 0xc9c4bb, 0xdcd8d1);
 const coarse = new THREE.GridHelper(4, 4, 0xa59f95, 0xa59f95);
-fine.position.set(0, 0.0005, 1.5); coarse.position.set(0, 0.001, 1.5);
-fine.scale.set(1, 1, 0.75); coarse.scale.set(1, 1, 0.75);
+fine.position.set(0, 0.0005, 2.25); coarse.position.set(0, 0.001, 2.25);
+fine.scale.set(1, 1, 1.125); coarse.scale.set(1, 1, 1.125);
 grid.add(fine, coarse);
 scene.add(grid);
 
@@ -76,11 +76,11 @@ scene.add(state.overlay);
 
 // ---------- Kamera-Ansichten ----------
 const VIEWS = {
-  perspektive: { position: [2.6, 2.0, 3.4], ziel: [0, 0.7, 0.4] },
-  vorne:       { position: [0, 1.0, 3.6],   ziel: [0, 0.8, 0.4] },
-  oben:        { position: [0, 4.2, 0.45],  ziel: [0, 0.7, 0.45] },
-  links:       { position: [-3.4, 1.0, 0.5], ziel: [0, 0.8, 0.5] },
-  rechts:      { position: [3.4, 1.0, 0.5],  ziel: [0, 0.8, 0.5] },
+  perspektive: { position: [3.2, 2.2, 5.4], ziel: [0, 0.7, 1.7] },
+  vorne:       { position: [0, 1.25, 6.2],  ziel: [0, 0.8, 1.7] },
+  oben:        { position: [0, 6.2, 1.81],  ziel: [0, 0.7, 1.8] },
+  links:       { position: [-4.6, 1.2, 1.9], ziel: [0, 0.8, 1.9] },
+  rechts:      { position: [4.6, 1.2, 1.9],  ziel: [0, 0.8, 1.9] },
 };
 let camTween = null;
 function flyTo(view, instant = false) {

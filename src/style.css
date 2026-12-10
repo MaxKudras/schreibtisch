@@ -154,3 +154,10 @@ kbd {
 }
 .param .unit { color: var(--muted); font-size: 14px; }
 .param small { color: var(--muted); font-size: 12px; }
+
+/* Handy: 3D-Ansicht bleibt oben stehen, Panel (mit Regler) scrollt darunter → Live-Änderung sichtbar */
+@media (max-width: 860px) {
+  #app { grid-template-rows: auto auto; }
+  #viewport { position: -webkit-sticky; position: sticky; top: 0; z-index: 5; height: 56vh; min-height: 300px; }
+  #panel { position: relative; z-index: 1; }
+}
