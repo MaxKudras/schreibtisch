@@ -18,6 +18,7 @@ const defs = {
   filz_grau:    { color: 0x7d7f84, roughness: 0.95, metalness: 0.0 },
   glas:         { color: 0xbfd8e8, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.3 },
   bildschirm:   { color: 0x0b0d12, roughness: 0.2,  metalness: 0.1 },
+  touch_glas:   { color: 0x0a0a0c, roughness: 0.08, metalness: 0.2, emissive: 0x1a2a3a, emissiveIntensity: 0.6 },
   led_warm:     { color: 0xffd9a0, emissive: 0xffc070, emissiveIntensity: 1.5, roughness: 0.4 },
   led_rgb:      { color: 0x9fd0ff, emissive: 0x6fb0ff, emissiveIntensity: 1.5, roughness: 0.4 },
   // Raum
