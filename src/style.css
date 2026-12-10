@@ -186,3 +186,39 @@ kbd {
 }
 /* CSS2DRenderer vergibt pro Label riesige z-index-Werte → eigene Stapelebene, damit Leisten darüber bleiben */
 .label-layer { z-index: 1; }
+
+/* ---------- Leisten: oben gemeinsam ---------- */
+.toolbars {
+  position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
+  display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+}
+.toolbars .toolbar { position: static; pointer-events: auto; }
+.toolbars .toolbar-toggles { margin-left: 8px; }
+
+/* ---------- Handy: Leisten ÜBER und UNTER dem Modell statt darauf ---------- */
+@media (max-width: 860px) {
+  #viewport { display: flex; flex-direction: column; height: 78vh; min-height: 360px; }
+  .toolbars {
+    position: static; flex: none; justify-content: flex-start; flex-wrap: nowrap;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 3px 4px;
+    background: rgb(255 255 255 / .96); border-bottom: 1px solid var(--line); pointer-events: auto;
+    -webkit-box-ordinal-group: 0; order: -1;
+  }
+  .toolbars .toolbar {
+    flex: none; flex-wrap: nowrap; overflow: visible; padding: 0; gap: 0;
+    background: transparent; border: 0; border-radius: 0; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .toolbars .toolbar-toggles { margin-left: 4px; padding-left: 4px; border-left: 1px solid var(--line); }
+  .toolbar button, .toolbar label { padding: 7px 7px; font-size: 12px; white-space: nowrap; }
+  #canvas-host { position: relative; flex: 1 1 auto; min-height: 0; }
+  #timeline {
+    position: static; flex: none; border: 0; border-top: 1px solid var(--line); border-radius: 0;
+    padding: 4px 6px; background: rgb(255 255 255 / .96);
+  }
+  #timeline-dots button { min-width: 30px; height: 30px; }
+  .compare-badge, .error { top: 50px; }
+  .error { max-height: 40%; overflow: auto; }
+  .dim-label { font-size: 9px; padding: 2px 4px; }
+  .hinweis-pin { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
+}

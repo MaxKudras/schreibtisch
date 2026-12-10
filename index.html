@@ -6,6 +6,25 @@
   <title>Schreibtisch – Schritt für Schritt</title>
   <meta name="claude:search" content="Interaktiver 3D-Planer für einen Schreibtisch, Schritt für Schritt aufgebaut. Man blättert über eine Zeitleiste durch die Bauschritte, sieht neue, geänderte und entfernte Teile farbig markiert, mit Maßlinien und Stückliste. Ähnlich einem Möbel-Konfigurator oder einer Bauanleitung in 3D." />
   <link rel="stylesheet" href="src/style.css" />
+  <script>
+    // Fehler sichtbar machen (auch auf dem Handy ohne Konsole): Meldung + Datei:Zeile:Spalte
+    (function () {
+      function zeige(text) {
+        var box = document.getElementById('error');
+        if (!box) { document.addEventListener('DOMContentLoaded', function () { zeige(text); }); return; }
+        box.hidden = false;
+        box.textContent = (box.textContent && !box.hidden ? box.textContent + '\n' : '') + text;
+      }
+      window.addEventListener('error', function (e) {
+        var ort = e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ':' + e.colno + ')' : '';
+        var stack = e.error && e.error.stack ? '\n' + String(e.error.stack).split('\n').slice(0, 4).join('\n') : '';
+        zeige('Fehler: ' + (e.message || 'unbekannt') + ort + stack + (/^Script error/.test(e.message || '') ? '\n(Browser verbirgt Details – Fehler stammt vermutlich nicht aus dieser Seite)' : ''));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason; zeige('Fehler (Promise): ' + (r && r.message ? r.message : String(r)));
+      });
+    })();
+  </script>
   <script type="importmap">
     {
       "imports": {
@@ -20,6 +39,7 @@
     <section id="viewport" aria-label="3D-Ansicht">
       <div id="canvas-host"></div>
 
+      <div class="toolbars">
       <div class="toolbar toolbar-views" role="group" aria-label="Kamera">
         <button data-view="schritt" title="Kamera dieses Schritts (C)">Schritt</button>
         <button data-view="perspektive" title="Perspektive (1)">3D</button>
@@ -35,6 +55,7 @@
         <label title="Hilfsobjekte wie Größenvergleich (H)"><input type="checkbox" id="t-helpers" checked /> Hilfsobjekte</label>
         <label title="Nummerierte Markierungen: was in diesem Schritt gemacht wurde (N)"><input type="checkbox" id="t-hints" checked /> Markierungen</label>
         <button id="b-prev-hold" title="Gedrückt halten (oder Taste V): vorherigen Schritt zeigen">Vorher ⇆</button>
+      </div>
       </div>
 
       <div id="legend" class="legend">

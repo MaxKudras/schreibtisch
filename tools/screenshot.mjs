@@ -17,7 +17,11 @@ const allViews = ['schritt', 'perspektive', 'vorne', 'oben', 'links', 'rechts'];
 
 const server = await startServer(0);
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const page = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: Number(process.env.DPR) || 1 });
+// HANDY=1 → iPhone-Größe (375 × 667) zum Prüfen des Handy-Layouts
+const handy = !!process.env.HANDY;
+const page = await browser.newPage(handy
+  ? { viewport: { width: 375, height: 667 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+  : { viewport: { width: 1400, height: 900 }, deviceScaleFactor: Number(process.env.DPR) || 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/#schritt-0`);
@@ -32,7 +36,7 @@ for (let i = from; i <= to; i++) {
   for (const v of views) {
     await page.evaluate(([n, view]) => { window.__desk.goTo(n); window.__desk.view(view); }, [i, v]);
     await page.waitForTimeout(250);
-    const file = join(out, `schritt-${String(i).padStart(2, '0')}-${v}.png`);
+    const file = join(out, `schritt-${String(i).padStart(2, '0')}-${v}${handy ? '-handy' : ''}.png`);
     await page.screenshot({ path: file });
     console.log(file);
   }

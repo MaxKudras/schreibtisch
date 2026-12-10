@@ -435,7 +435,8 @@ function resize() {
   labelRenderer.setSize(w, h);
   camera.aspect = w / h;
   // Hochformat (Handy): vertikalen Bildwinkel vergrößern, damit seitlich nichts abgeschnitten wird
-  const hfovHalf = THREE.MathUtils.degToRad(27);
+  // (Handy: etwas enger, damit das Modell größer erscheint – Ränder der Bühne dürfen abgeschnitten werden)
+  const hfovHalf = THREE.MathUtils.degToRad(camera.aspect < 1 ? 21 : 27);
   camera.fov = camera.aspect >= 1.4 ? 40 : Math.min(80, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hfovHalf) / camera.aspect)));
   camera.updateProjectionMatrix();
 }
