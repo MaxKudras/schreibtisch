@@ -5,6 +5,7 @@ import decke from './01-decke.js';
 import lTisch from './02-l-tisch.js';
 import handschalter from './03-handschalter.js';
 import platteZarge from './04-platte-zarge.js';
+import unterplatte from './05-unterplatte-boxen.js';
 
 export const steps = [
   raum,
@@ -12,4 +13,5 @@ export const steps = [
   lTisch,
   handschalter,
   platteZarge,
+  unterplatte,
 ];

@@ -168,3 +168,6 @@ kbd {
   font: 600 13px/1.1 inherit; font-family: inherit; cursor: pointer;
 }
 .presets button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* Bedienelemente immer über den Maß-Beschriftungen */
+.toolbar, #timeline, .legend, .compare-badge, .error { z-index: 10; }

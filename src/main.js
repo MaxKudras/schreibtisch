@@ -230,7 +230,8 @@ function renderParams() {
   $('sec-params').hidden = defs.length === 0;
   const rows = defs.map((d) => {
     const f = d.einheit === 'cm' ? 10 : 1;
-    const val = state.params[d.name] ?? d.start;
+    // gleiche Begrenzung wie ctx.param(): ein Wert aus einem früheren Schritt kann außerhalb des neuen Bereichs liegen
+    const val = Math.min(d.max, Math.max(d.min, state.params[d.name] ?? d.start));
     const wrap = document.createElement('div');
     wrap.className = 'param';
     const label = document.createElement('label');
