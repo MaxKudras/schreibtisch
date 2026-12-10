@@ -4,10 +4,12 @@ import raum from './00-raum.js';
 import decke from './01-decke.js';
 import lTisch from './02-l-tisch.js';
 import handschalter from './03-handschalter.js';
+import platteZarge from './04-platte-zarge.js';
 
 export const steps = [
   raum,
   decke,
   lTisch,
   handschalter,
+  platteZarge,
 ];
