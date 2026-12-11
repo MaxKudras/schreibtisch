@@ -35,6 +35,7 @@ import schieneRundum from './31-magnetschiene-rundum.js';
 import organizer from './32-organizer.js';
 import klappSchubladen from './33-klapp-schubladen.js';
 import pc from './34-pc.js';
+import laufband from './35-laufband.js';
 
 export const steps = [
   raum,
@@ -72,4 +73,5 @@ export const steps = [
   organizer,
   klappSchubladen,
   pc,
+  laufband,
 ];
