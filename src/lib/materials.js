@@ -21,6 +21,12 @@ const defs = {
   touch_glas:   { color: 0x0a0a0c, roughness: 0.08, metalness: 0.2, emissive: 0x1a2a3a, emissiveIntensity: 0.6 },
   led_warm:     { color: 0xffd9a0, emissive: 0xffc070, emissiveIntensity: 1.5, roughness: 0.4 },
   led_rgb:      { color: 0x9fd0ff, emissive: 0x6fb0ff, emissiveIntensity: 1.5, roughness: 0.4 },
+  // Deko / Regal
+  gold:         { color: 0xd4a93a, roughness: 0.25, metalness: 1.0 },
+  silber:       { color: 0xd8dadd, roughness: 0.2,  metalness: 1.0 },
+  edelstein:    { color: 0x5a2d82, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8 },
+  pflanze:      { color: 0x3f7d3a, roughness: 0.8,  metalness: 0.0 },
+  ton:          { color: 0xb86b45, roughness: 0.9,  metalness: 0.0 },
   // Raum
   boden:        { color: 0xd9d4cc, roughness: 0.9,  metalness: 0.0 },
   wand:         { color: 0xf4f2ee, roughness: 0.95, metalness: 0.0 },
