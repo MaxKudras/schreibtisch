@@ -1,3 +1,5 @@
+import { lcdTaste } from './_tasten.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 // Schritt 15 (Aufgabe 10) – Smart-Home-Kontrollzentrum auf dem festen Stück des Seitenteils.
 // Spezifikation: docs/schritte/15-kontrollzentrum.md
 export const P = { x0: -980, x1: -420, z0: 1820, z1: 1980 };
@@ -19,7 +21,9 @@ export function bauePult(ctx, pos, dreh = 0, aufbau = false) {
   const Z = (r, h) => new THREE.CylinderGeometry(r, r, h, 24);
   const W = P.x1 - P.x0, T = P.z1 - P.z0, z = (abs) => abs - P.z0;
   const y = aufbau ? 15 : 0;                    // aufgesetzt (15 mm Pult) oder bündig eingelassen
-  add(B(W, aufbau ? 15 : 4, T), 'stahl_schwarz', W / 2, aufbau ? 7.5 : -1, T / 2);
+  if (aufbau) add(new RoundedBoxGeometry(W, 15, T, 2, 5), 'stahl_schwarz', W / 2, 7.5, T / 2);
+  else add(B(W, 4, T), 'stahl_schwarz', W / 2, -1, T / 2);
+  add(B(W - 12, 0.8, T - 12), 'alu', W / 2, y + 0.4, T / 2);                       // gebürstete Deckplatte
 
   let x = 30;
   const schieber = [['Licht', 'monitorlicht'], ['Musik'], ['Temperatur'], ['Lüftung', 'absaugung']];
@@ -37,8 +41,10 @@ export function bauePult(ctx, pos, dreh = 0, aufbau = false) {
   });
   x += 10;
   for (let i = 0; i < 2; i++) {
-    add(Z(16, 18), 'alu', x + 10, y + 9, z(1865), null, { label: i ? 'Drehregler Monitorlicht' : 'Drehregler Tischhöhe', umschalten: i ? 'monitorlicht' : 'tischhoehe', werte: i ? [0, 50, 100] : [750, 1100, 2000] });
-    add(Z(16, 18), 'alu', x + 10, y + 9, z(1912));
+    add(Z(16, 18), 'stahl_schwarz', x + 10, y + 9, z(1865), null, { label: i ? 'Drehregler Monitorlicht' : 'Drehregler Tischhöhe', umschalten: i ? 'monitorlicht' : 'tischhoehe', werte: i ? [0, 50, 100] : [750, 1100, 2000] });
+    add(B(2.5, 1, 12), 'led_warm', x + 10, y + 18.6, z(1865) - 6);                   // Markierung
+    add(Z(16, 18), 'stahl_schwarz', x + 10, y + 9, z(1912));
+    add(B(2.5, 1, 12), 'led_rgb', x + 10, y + 18.6, z(1912) - 6);
     x += 40;
   }
   // Hebel: Tisch hoch/runter
@@ -53,8 +59,11 @@ export function bauePult(ctx, pos, dreh = 0, aufbau = false) {
   const rot = new THREE.MeshStandardMaterial({ color: 0xd62828, roughness: 0.4, emissive: 0x400000 });
   add(Z(30, 10), 'stahl_schwarz', x, y + 5, z(1900));
   add(Z(24, 18), rot, x, y + 14, z(1900), null, { label: 'ALLES AUS', setze: { licht: 0, monitorlicht: 0, absaugung: 0 } });
-  const szenen = [['led_rgb', 'Gaming', { licht: 2, tischhoehe: 750 }], ['led_warm', 'Lesen', { licht: 3 }], ['touch_glas', 'TV', { licht: 4, monitorlicht: 0 }], ['led_rgb', 'Arbeit', { licht: 1, monitorlicht: 100 }]];
-  szenen.forEach(([m, label, setze], i) => add(B(46, 8, 22), m, 330 + i * 52, y + 4, z(1962), null, { label: `Szene ${label}`, setze }));
+  const szenen = [['#7b3fe4', 'Gaming', { licht: 2, tischhoehe: 750 }], ['#d9922e', 'Lesen', { licht: 3 }], ['#2f4cff', 'TV', { licht: 4, monitorlicht: 0 }], ['#3a8f5a', 'Arbeit', { licht: 1, monitorlicht: 100 }]];
+  szenen.forEach(([farbe, label, setze], i) => {
+    add(B(50, 4, 26), 'kunststoff_schwarz', 330 + i * 52, y + 2, z(1962));
+    add(B(46, 8, 22), lcdTaste(label, farbe), 330 + i * 52, y + 4, z(1962), null, { label: `Szene ${label}`, setze });
+  });
   return { gruppe: g, rechts: x };
 }
 

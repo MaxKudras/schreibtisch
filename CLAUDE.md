@@ -162,7 +162,11 @@ Eigene Meshes in einer Gruppe: Koordinaten ebenfalls in mm.
 
 Materialien (`src/lib/materials.js`): `eiche, nussbaum, walnuss, decke, birke_multiplex, stahl_schwarz, stahl_weiss,
 alu, kunststoff_schwarz, kunststoff_weiss, filz_grau, glas, bildschirm, led_warm, led_rgb, boden, wand,
-hilfsobjekt, platzhalter`. Neue Materialien dort ergänzen, nicht im Schritt.
+hilfsobjekt, platzhalter` u. v. m. (Liste in der Datei). Neue Materialien dort ergänzen, nicht im Schritt.
+Holz/Boden/Wand/Alu haben prozedurale Texturen in Weltkoordinaten (`src/lib/texturen.js`). Bildinhalte (Monitore,
+Tasten, Gerätefronten, Whiteboard) liegen als Canvas-Zeichnungen in `src/steps/_bildschirme.js`, `_tasten.js`, `_fronten.js`.
+`userData.anim = { pendel | dreh | pulsieren }` an einem Objekt → der Viewer bewegt es (z. B. Druckkopf).
+Werkzeuge: `node tools/nah.mjs <schritt> "[x,y,z]" "[zx,zy,zz]"` (Nahaufnahme), `node tools/tempo.mjs` (Neuaufbau-Zeit).
 
 ## Viewer-Funktionen (für Erklärungen an den Nutzer)
 

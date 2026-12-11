@@ -47,6 +47,9 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 24 | **Stream Deck + Kontrollzentrum am Rechner perfekt nutzbar** (11.12.) | 9, 10 | ✅ gebaut (Schritt 28) |
 | 25 | **Airbrush-/Spray-Kammer** (10.12., noch offen gewesen) | 1 | ✅ gebaut (Schritt 29) – faltbar angenommen |
 | 26 | **Alles interaktiv** – Bewegliches antippbar, Knöpfe funktionieren (nicht übertrieben) (11.12.) | alle | ✅ gebaut (Schritt 30) |
+| 27 | **Magnetschiene rundum** an beiden Tischen + Module (Getränk, Snacks, Headset-Halter) (11.12.) | 4 | ✅ gebaut (Schritt 31) – Module/Lage angenommen |
+| 28 | **Schreibtisch-Bereich oben**: Kugelschreiber, Notizblöcke, Post-its, USB-Sticks (11.12.) | 24 | ✅ gebaut (Schritt 32) – Tablett rechts angenommen |
+| 29 | **Alles verfeinern, 10 Runden** – detaillierter, schöneres Licht (11.12.) | alle | ✅ Verfeinerung 1–10 (Commits „Verfeinerung N/10“) |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
