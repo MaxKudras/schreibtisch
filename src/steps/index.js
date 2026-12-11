@@ -37,6 +37,7 @@ import klappSchubladen from './33-klapp-schubladen.js';
 import pc from './34-pc.js';
 import laufband from './35-laufband.js';
 import fussstuetze from './36-fussstuetze.js';
+import schreibtischmatte from './37-schreibtischmatte.js';
 
 export const steps = [
   raum,
@@ -76,4 +77,5 @@ export const steps = [
   pc,
   laufband,
   fussstuetze,
+  schreibtischmatte,
 ];

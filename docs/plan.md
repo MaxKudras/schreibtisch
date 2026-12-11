@@ -51,6 +51,10 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 28 | **Schreibtisch-Bereich oben**: Kugelschreiber, Notizblöcke, Post-its, USB-Sticks (11.12.) | 24 | ✅ gebaut (Schritt 32) – Tablett rechts angenommen |
 | 29 | **Alles verfeinern, 10 Runden** – detaillierter, schöneres Licht (11.12.) | alle | ✅ Verfeinerung 1–10 (Commits „Verfeinerung N/10“) |
 | 30 | **Klapp-Schubladen unter der oberen Seitenplatte** (fallen etwas runter, hängen 45°, hochklappen = zu) – nicht beim Zeichenbrett/Modulen (11.12.) | 5, 6 | ✅ gebaut (Schritt 33) – 2 Stück, Teilung angenommen |
+| 31 | **PC** (normaler Tower) unten auf dem Boden oder an der unteren Platte – nicht oben (11.12.) | 3, 18 | ✅ gebaut (Schritt 34) – hinten rechts im Beinraum, Gehäuse angenommen |
+| 32 | **Laufband** (Walking Pad) unter dem Schreibtisch (11.12.) | 1 | ✅ gebaut (Schritt 35) – Größe + Verstau-Ort angenommen |
+| 33 | **Fußstütze** (11.12., aus Checkliste) | 1 | ✅ gebaut (Schritt 36) – kippbar 0–20° |
+| 34 | **Matte für Maus und Tastatur** (11.12.) | 24 | ✅ gebaut (Schritt 37) – Filz 61 × 23,5 cm |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)

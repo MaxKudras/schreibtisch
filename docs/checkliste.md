@@ -25,7 +25,7 @@ Zum Abhaken: ✅ = will ich / ❌ = brauche ich nicht / ❓ = später.
 12. **Augenhöhe zu den Monitoren** je Modus (Sitzen, Stehen): Oberkante Ultrawide etwa auf Augenhöhe? Der obere Monitor erzwingt starkes Hochschauen.
 13. **Ellbogenhöhe zur Tastatur** im Stehen (110 cm passt für ca. 1,80 m Körpergröße). Wie groß bist du?
 14. **Stehhocker / Anti-Ermüdungsmatte** für den Stehmodus.
-15. **Fußstütze** im Sitzen.
+15. **Fußstütze** im Sitzen. ✅ Schritt 36.
 16. **Reichweiten:** Kommst du vom Sitzplatz an Seitenteil, Zeichenbrett und Klappfächer, ohne aufzustehen?
 17. **Arbeiten an der unteren Platte:** Stehst oder sitzt du dort? Mit welchem Stuhl oder Hocker? Ist dort Platz für die Beine?
 
@@ -41,7 +41,7 @@ Zum Abhaken: ✅ = will ich / ❌ = brauche ich nicht / ❓ = später.
 
 ## D. Strom, Kabel, Netzwerk
 
-25. **Wo steht der PC?** Der Rechner selbst fehlt im Modell komplett. Optionen: Box links, unter der Platte hängend, im Homelab.
+25. **Wo steht der PC?** ✅ Schritt 34 (Boden, hinten rechts im Beinraum). Der Rechner selbst fehlt im Modell komplett. Optionen: Box links, unter der Platte hängend, im Homelab.
 26. **Strombudget:** PC, Monitore, Drucker (bis ca. 1000 W beim Aufheizen), Homelab, Säulen, Licht. Ein Stromkreis? Sicherung 16 A?
 27. **Kabelkette an einer Säule** (Energiekette), damit alles 125 cm Hub sauber mitfährt.
 28. **Kabellängen bei 200 cm:** DisplayPort/HDMI meist max. 2–3 m. Reicht das vom PC bis zu den Monitoren?
