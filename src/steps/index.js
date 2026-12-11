@@ -44,6 +44,7 @@ import ladestation from './40-ladestation.js';
 import handyhalterung from './41-handyhalterung.js';
 import totenkopfBrille from './42-totenkopf-brille.js';
 import headsetStaender from './43-headset-staender.js';
+import controllerHalter from './44-controller-halter.js';
 
 export const steps = [
   raum,
@@ -90,4 +91,5 @@ export const steps = [
   handyhalterung,
   totenkopfBrille,
   headsetStaender,
+  controllerHalter,
 ];
