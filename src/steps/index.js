@@ -16,6 +16,7 @@ import muell from './12-muell.js';
 import monitore from './13-monitore.js';
 import streamdeck from './14-streamdeck.js';
 import kontrollzentrum from './15-kontrollzentrum.js';
+import licht from './16-licht.js';
 
 export const steps = [
   raum,
@@ -34,4 +35,5 @@ export const steps = [
   monitore,
   streamdeck,
   kontrollzentrum,
+  licht,
 ];
