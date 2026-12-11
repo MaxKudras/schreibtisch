@@ -71,6 +71,7 @@ import kunstFarben from './67-kunst-farben.js';
 import kabelhalter from './68-kabelhalter.js';
 import kvm from './69-kvm.js';
 import stauraumPlan from './70-stauraum-plan.js';
+import regalHintenWeg from './71-regal-hinten-weg.js';
 
 export const steps = [
   raum,
@@ -144,4 +145,5 @@ export const steps = [
   kabelhalter,
   kvm,
   stauraumPlan,
-];
+  regalHintenWeg,
+  ];
