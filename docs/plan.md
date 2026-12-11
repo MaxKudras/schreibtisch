@@ -55,6 +55,23 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 32 | **Laufband** (Walking Pad) unter dem Schreibtisch (11.12.) | 1 | ✅ gebaut (Schritt 35) – Größe + Verstau-Ort angenommen |
 | 33 | **Fußstütze** (11.12., aus Checkliste) | 1 | ✅ gebaut (Schritt 36) – kippbar 0–20° |
 | 34 | **Matte für Maus und Tastatur** (11.12.) | 24 | ✅ gebaut (Schritt 37) – Filz 61 × 23,5 cm |
+| 35 | **USB-Hub** (11.12.) | – | ✅ gebaut (Schritt 38) – Lage/Modell angenommen |
+| 36 | **Dockingstation** (11.12.) | – | ✅ gebaut (Schritt 39) – Lage/Modell angenommen |
+| 37 | **Ladestation für alle Geräte/Handy** (11.12.) | – | ✅ gebaut (Schritt 40) – Lage/Modell angenommen |
+| 38 | **Handyhalterung** (11.12.) | – | ✅ gebaut (Schritt 41) – Lage/Modell angenommen |
+| 39 | **Platz für die Bildschirmbrille – Totenkopf trägt sie** (11.12.) | – | ✅ gebaut (Schritt 42) – Lage/Modell angenommen |
+| 40 | **Headset-Halter auf dem Tisch** (11.12.) | – | ✅ gebaut (Schritt 43) – Lage/Modell angenommen |
+| 41 | **Controller-Halter auf dem Tisch** (11.12.) | – | ✅ gebaut (Schritt 44) – Lage/Modell angenommen |
+| 42 | **USV** (11.12.) | – | ✅ gebaut (Schritt 45) – Lage/Modell angenommen |
+| 43 | **Lautsprecher 3.1** (11.12.) | – | ✅ gebaut (Schritt 46) – Lage/Modell angenommen |
+| 44 | **Mikrofon** (11.12.) | – | ✅ gebaut (Schritt 47) – Lage/Modell angenommen |
+| 45 | **Webcam** (11.12.) | – | ✅ gebaut (Schritt 48) – Lage/Modell angenommen |
+| 46 | **Kameralicht** (11.12.) | – | ✅ gebaut (Schritt 49) – Lage/Modell angenommen |
+| 47 | **Coole/atmosphärische Lichter** (11.12.) | – | ✅ gebaut (Schritt 50) – Lage/Modell angenommen |
+| 48 | **Pflanzen und Deko** (11.12.) | – | ✅ gebaut (Schritt 51) – Lage/Modell angenommen |
+| 49 | **Farbechtes Licht für die Künstlerecke** (11.12.) | – | ✅ gebaut (Schritt 52) – Lage/Modell angenommen |
+| 50 | **Licht in den Schränken** (11.12.) | – | ✅ gebaut (Schritt 53) – Lage/Modell angenommen |
+| 51 | **Bereich für Wasserkaraffe, Gläser, Sirupe** (11.12.) | – | ✅ gebaut (Schritt 54) – Lage/Modell angenommen |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)

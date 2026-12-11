@@ -45,19 +45,19 @@ Zum Abhaken: ✅ = will ich / ❌ = brauche ich nicht / ❓ = später.
 26. **Strombudget:** PC, Monitore, Drucker (bis ca. 1000 W beim Aufheizen), Homelab, Säulen, Licht. Ein Stromkreis? Sicherung 16 A?
 27. **Kabelkette an einer Säule** (Energiekette), damit alles 125 cm Hub sauber mitfährt.
 28. **Kabellängen bei 200 cm:** DisplayPort/HDMI meist max. 2–3 m. Reicht das vom PC bis zu den Monitoren?
-29. **USB-Hub / Docking oben** (Kartenleser, USB-C, Laptop-Anschluss).
-30. **Ladestation:** Handy, Kopfhörer, Controller. Kabellos (Qi) in die Platte eingelassen?
+29. **USB-Hub / Docking oben** (Kartenleser, USB-C, Laptop-Anschluss). ✅ Schritte 38, 39.
+30. **Ladestation:** Handy, Kopfhörer, Controller. Kabellos (Qi) in die Platte eingelassen? ✅ Schritt 40.
 31. **USB-C-Ladeleiste vorne an der unteren Platte** (zum Basteln: Lötkolben, Akkus).
 32. **Netzwerk:** LAN vom Router zum Homelab? WLAN-Access-Point? Wie kommt das Internet zum Tisch?
-33. **USV:** Was soll sie abdecken (nur Homelab, oder auch PC und Drucker)?
+33. **USV:** Was soll sie abdecken (nur Homelab, oder auch PC und Drucker)? ✅ Schritt 45.
 34. **Kabel beschriften / Farbcodes**, Kabelplan als Dokument.
 35. **Überspannungsschutz.**
 
 ## E. Geräte, die noch fehlen
 
 36. **PC-Gehäuse** (siehe 25).
-37. **Lautsprecher / Soundsystem**, eventuell Subwoofer unter der Platte.
-38. **Mikrofon mit Arm, Webcam, Kameralicht:** Stream Deck und OBS-Tasten deuten auf Streaming hin.
+37. **Lautsprecher / Soundsystem**, eventuell Subwoofer unter der Platte. ✅ Schritt 46.
+38. **Mikrofon mit Arm, Webcam, Kameralicht:** Stream Deck und OBS-Tasten deuten auf Streaming hin. ✅ Schritte 47–49.
 39. **Audio-Interface / Kopfhörerverstärker.**
 40. **Laptop-Platz** (Ständer, Dock).
 41. **Konsolen und Controller-Halter.**
@@ -78,9 +78,9 @@ Zum Abhaken: ✅ = will ich / ❌ = brauche ich nicht / ❓ = später.
 53. **Deckenlicht / Raumlicht:** was es gibt, ob dimmbar und ob es ins Kontrollzentrum soll.
 54. **Tageslicht:** Wo ist das Fenster? Blendung auf den Monitoren?
 55. **Farbtreue (CRI > 95)** in der Künstler- und Airbrush-Ecke (Farben richtig sehen).
-56. **Licht in Schränken und Schubladen** (Bewegungssensor).
+56. **Licht in Schränken und Schubladen** (Bewegungssensor). ✅ Schritt 53.
 57. **Licht unter der unteren Platte** (Fußraum, Drucker, Homelab).
-58. **Kameralicht** fürs Streaming / Videocalls.
+58. **Kameralicht** fürs Streaming / Videocalls. ✅ Schritt 49.
 59. **Bias-Licht hinter den Monitoren** (im Modell als Schein angedeutet). Echt einbauen?
 
 ## G. Raum
@@ -102,7 +102,7 @@ Zum Abhaken: ✅ = will ich / ❌ = brauche ich nicht / ❓ = später.
 71. **Bücher / Ordner / Dokumente.**
 72. **Tasche, Rucksack, Jacke:** Haken am Tisch?
 73. **Inventar:** QR-Codes an den Schubladen, Liste „was liegt wo“ (zum Ordnungsplan).
-74. **Pflanzen:** Bewässerung (Tropfsystem) und Pflanzenlicht.
+74. **Pflanzen:** Bewässerung (Tropfsystem) und Pflanzenlicht. ✅ Schritt 51 (Pflanzen; Bewässerung offen).
 75. **Trockengestell** für frisch gemalte / airbrushte Teile.
 76. **Pinsel waschen:** Wasser in der Nähe? Waschbecken?
 77. **Ersatzteile 3D-Drucker** (Düsen, Platte): fester Platz.
