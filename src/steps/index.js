@@ -21,6 +21,7 @@ import regal from './17-regal.js';
 import skadis from './18-skadis.js';
 import kuenstlerecke from './19-kuenstlerecke.js';
 import schraenke from './20-schraenke.js';
+import drucker from './21-3d-drucker.js';
 
 export const steps = [
   raum,
@@ -44,4 +45,5 @@ export const steps = [
   skadis,
   kuenstlerecke,
   schraenke,
+  drucker,
 ];

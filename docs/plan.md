@@ -37,7 +37,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 13 | **SKÅDIS-Lochwand an der oberen Platte** (fährt mit; frei, sobald die untere Platte genutzt wird): Werkzeug, Keyboards, Mäuse, Headsets | 1 (hängt hinter der unteren Platte runter) | ✅ gebaut (Schritt 18) – Größe angenommen |
 | 14 | **Künstlerecke unten am Seitenteil**: magnetisches Whiteboard + SKÅDIS, Stifte, Pinsel | 1, 13 | ✅ gebaut (Schritt 19) – Lage im Ausschnitt angenommen |
 | 15 | **Boxen → Schränke/Regale mit (Custom-)Schubladen** | – | ✅ gebaut (Schritt 20) – Aufteilung angenommen |
-| 16 | **3D-Drucker Bambu Lab P1S** neben der Eck-Box, Box dafür ausgeschnitten, Drucker herausziehbar | 15 | ⏳ |
+| 16 | **3D-Drucker Bambu Lab P1S** neben der Eck-Box, Box dafür ausgeschnitten, Drucker herausziehbar | 15 | ✅ gebaut (Schritt 21) – 15 cm Schnitt angenommen |
 | 17 | **Homelab**: Custom-Mini-Rack in der Box unter dem Seitenteil, Glasfront, schallgedämmt | 15 | ⏳ |
 | 18 | **Auszüge unter der unteren Platte** (vorne bei den Beinen schmal, nach hinten immer breiter), Hauptteil + Seitenteil | 1, 15 | ⏳ |
 | 19 | **Ordnungsplan**: wo Notizblöcke, USB-Sticks, Stifte (oft/selten), PLA, Kunstmaterial, IT-Teile (HDD, RAM …) hinkommen | alle Stauräume | ⏳ |
