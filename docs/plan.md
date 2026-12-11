@@ -54,6 +54,8 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 
 ## Vorschläge (noch nicht eingeplant)
 
+> Ausführliche Checkliste mit 100 Punkten (Fehlendes, Ergonomie, Sicherheit, Strom, Geräte, Licht, Raum, Stauraum, Smart Home, Bau, Viewer): `docs/checkliste.md` – wartet auf Auswahl durch den Nutzer.
+
 - Kabelkette (Energiekette) an einer Säule – Kabel fahren sauber mit bis 200 cm Hub.
 - Kollisionsschutz: Sensor/Endschalter, damit die obere Platte nie auf Gegenstände der unteren fährt (Modus „Max“ wichtig).
 - Absaugung/Abluft für die Airbrush-/Spray-Kammer unter der Platte (Aktivkohle, Abluftschlauch) – Brandschutz/Gesundheit.
