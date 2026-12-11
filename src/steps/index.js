@@ -86,6 +86,7 @@ import lautsprecherNeu from './82-lautsprecher-neu.js';
 import eckRegalL from './83-eck-regal-l.js';
 import pultBruecke from './84-pult-bruecke.js';
 import monitorlichtRegler from './85-monitorlicht-regler.js';
+import stromSmart from './86-strom-smart.js';
 
 export const steps = [
   raum,
@@ -174,4 +175,5 @@ export const steps = [
   eckRegalL,
   pultBruecke,
   monitorlichtRegler,
+  stromSmart,
 ];
