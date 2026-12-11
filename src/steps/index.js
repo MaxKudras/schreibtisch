@@ -87,6 +87,7 @@ import eckRegalL from './83-eck-regal-l.js';
 import pultBruecke from './84-pult-bruecke.js';
 import monitorlichtRegler from './85-monitorlicht-regler.js';
 import stromSmart from './86-strom-smart.js';
+import ablageKleinkram from './87-ablage-kleinkram.js';
 
 export const steps = [
   raum,
@@ -176,4 +177,5 @@ export const steps = [
   pultBruecke,
   monitorlichtRegler,
   stromSmart,
+  ablageKleinkram,
 ];
