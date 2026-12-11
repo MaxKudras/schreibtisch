@@ -1,5 +1,6 @@
 // Schritt 51 (Aufgabe 48) – Mehr Pflanzen und Deko: große Bodenpflanze, Hängepflanze, Mooswand, Lavalampe.
 // Spezifikation: docs/schritte/51-pflanzen-deko.md
+import { BOEDEN } from './17-regal.js';
 import { teil } from './_teile.js';
 
 export default {
@@ -39,8 +40,8 @@ export default {
 
     // --- Efeutute hängt unter dem linken Regalende
     const e = teil(ctx, 'pflanze-haengend', { name: 'Efeutute (Hängepflanze)', masse: 'Topf Ø 140, Ranken bis 70 cm', material: 'Pflanze' });
-    const E = { x: -900, y: H + 350 - 160, z: 880 };
-    [-1, 1].forEach((a) => [-1, 1].forEach((b) => e.kabel([E.x + a * 55, E.y + 70, E.z + b * 55], [E.x, H + 341, E.z], 1, 'stahl_schwarz')));
+    const E = { x: -900, y: H + BOEDEN[0] - 160, z: 880 };
+    [-1, 1].forEach((a) => [-1, 1].forEach((b) => e.kabel([E.x + a * 55, E.y + 70, E.z + b * 55], [E.x, H + BOEDEN[0] - 9, E.z], 1, 'stahl_schwarz')));
     e.zyl(70, 90, 'kunststoff_weiss', E.x, E.y + 25, E.z, null, 55, 24);
     for (let r = 0; r < 7; r++) {
       const a = r * 0.9, x = E.x + Math.cos(a) * 60, z = E.z + Math.sin(a) * 50, laenge = 300 + (r % 3) * 180;

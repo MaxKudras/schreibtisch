@@ -23,3 +23,15 @@ Regal fährt mit der Platte (Stäbe auf der Leiste). Folge: Kabelklappe nur noch
 
 - Oberkante Regal = H + 1000 → wie die Monitore: über ca. 150 cm Tischhöhe stößt es an die Decke.
 - Breite, Tiefe, Anzahl Böden angenommen.
+
+## Korrektur 11.12. (Nutzer)
+
+> „… die Regale, die dahinter sind, sollen kleinere Höhenabstände haben und es soll noch eine extra Ebene kommen. Aber machst die Höhenabstände nur ein bisschen kleiner. Und wir machen eine extra Ebene hinzu.“
+
+| Was | Vorher | Jetzt |
+|---|---|---|
+| Böden (über der Platte) | 350 / 650 / 950 | 170 / 430 / 690 / 950 |
+| Abstand | 300 mm | 260 mm |
+| Oberster Boden | H + 950 | unverändert (Decke wie vorher) |
+| Neuer Boden (unten) | – | Fachbücher, Laborjournale, 2 Schachteln (Annahme) |
+| Efeutute (Schritt 51) | unter Boden 350 | hängt unter dem untersten Boden |
