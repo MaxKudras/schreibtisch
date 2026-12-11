@@ -77,6 +77,7 @@ import kabeldurchlass from './73-kabeldurchlass.js';
 import monitoreUnten from './76-monitore-unten.js';
 import kameraUnten from './75-kamera-unten.js';
 import aufraeumen from './74-aufraeumen.js';
+import geraeteStapel from './77-geraete-stapel.js';
 
 export const steps = [
   raum,
@@ -156,4 +157,5 @@ export const steps = [
   aufraeumen,
   kameraUnten,
   monitoreUnten,
+  geraeteStapel,
 ];
