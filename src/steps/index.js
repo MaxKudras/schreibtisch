@@ -61,6 +61,7 @@ import arbeitsleuchte from './57-arbeitsleuchte.js';
 import smarthomePanel from './58-smarthome-panel.js';
 import ethernetSwitch from './59-ethernet-switch.js';
 import ladeflaeche from './60-ladeflaeche.js';
+import dokumentenhalter from './61-dokumentenhalter.js';
 
 export const steps = [
   raum,
@@ -124,4 +125,5 @@ export const steps = [
   smarthomePanel,
   ethernetSwitch,
   ladeflaeche,
+  dokumentenhalter,
 ];
