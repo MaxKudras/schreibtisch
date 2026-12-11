@@ -111,7 +111,7 @@ Zum Abhaken: ✅ = will ich / ❌ = brauche ich nicht / ❓ = später.
 
 78. **Womit wird gesteuert?** Home Assistant, ESP32 / Arduino im Kontrollzentrum, Stream-Deck-Plugin?
 79. **Tischhöhen-Memory** (Sitzen/Stehen/Max auf Knopfdruck) – eventuell mit Kollisionsschutz kombiniert.
-80. **Sensoren:** Temperatur im Homelab, Luftfeuchte in der PLA-Box, Rauch, Feinstaub/VOC bei der Airbrush-Ecke.
+80. **Sensoren:** Temperatur im Homelab, Luftfeuchte in der PLA-Box, Rauch, Feinstaub/VOC bei der Airbrush-Ecke. ✅ teilweise: Luftsensor + Luftreiniger (Schritt 63).
 81. **Automationen:** Drucker fertig → Licht blinkt; Szene Gaming → Tisch runter + Licht; Abwesend → alles aus.
 82. **Fingerabdruck- und Schlüsselschalter:** Was sollen sie wirklich tun (z. B. PC/Homelab freischalten, Werkstatt-Strom)?
 83. **Präsenzsensor:** Licht/Monitore aus, wenn du weg bist.
