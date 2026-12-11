@@ -2,6 +2,7 @@
 // links daneben, zur Person gedreht. Spezifikation: docs/schritte/28-arbeitsplatz.md
 import { bauePult, P } from './15-kontrollzentrum.js';
 import { baueStreamdeck } from './14-streamdeck.js';
+import { baueTastatur } from './_tasten.js';
 
 const PULT = { mitte: [-520, 1600], dreh: 25 };
 const SD = { x: 0, z: 1470 };
@@ -26,13 +27,18 @@ export default {
     // Tastatur
     const t = ctx.group('tastatur', { name: 'Tastatur (Full-Size)', masse: '440 × 140 × 30', material: 'kunststoff_schwarz' });
     const m = (g, id, geo, mat, x, y, z, rot) => { const k = new THREE.Mesh(geo, ctx.mat(mat)); k.position.set(x, y, z); if (rot) k.rotation.set(...rot); k.castShadow = true; k.userData.partId = id; g.add(k); };
-    m(t, 'tastatur', new THREE.BoxGeometry(TAST.x1 - TAST.x0, 22, TAST.z1 - TAST.z0), 'kunststoff_schwarz', 0, H + 11, (TAST.z0 + TAST.z1) / 2, [0.06, 0, 0]);
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 18; c++) m(t, 'tastatur', new THREE.BoxGeometry(18, 6, 18), r === 0 && c > 5 && c < 12 ? 'alu' : 'kunststoff_weiss', TAST.x0 + 22 + c * 22.5, H + 24 + r * 1.3, TAST.z1 - 20 - r * 24);
-    // Maus + Pad
+    baueTastatur(ctx, t, 'tastatur', H, TAST, 0x7f5cff);
+    // Maus: ergonomische Form (gestauchte Kugel), Tasten mit Trennfuge, Mausrad, Daumentasten, leuchtendes Logo
     const ms = ctx.group('maus', { name: 'Maus + Mauspad', masse: 'Pad 150 × 190', material: 'kunststoff_schwarz' });
     m(ms, 'maus', new THREE.BoxGeometry(150, 3, 190), 'filz_grau', 315, H + 1.5, 1695);
-    m(ms, 'maus', new THREE.SphereGeometry(32, 20, 12), 'kunststoff_schwarz', 320, H + 6, 1710, null);
-    ms.children[1].scale.set(1, 0.55, 1.8);
+    const koerper = new THREE.Mesh(new THREE.SphereGeometry(32, 32, 20), ctx.mat('kunststoff_schwarz'));
+    koerper.scale.set(1, 0.62, 1.9); koerper.position.set(320, H + 3, 1710); koerper.castShadow = true; koerper.userData.partId = 'maus'; ms.add(koerper);
+    m(ms, 'maus', new THREE.BoxGeometry(1.2, 6, 34), 'stahl_schwarz', 320, H + 21, 1672);                                   // Fuge L/R
+    m(ms, 'maus', new THREE.CylinderGeometry(6, 6, 6, 16), 'tastenkappe_grau', 320, H + 22, 1668, [0, 0, Math.PI / 2]);       // Rad
+    m(ms, 'maus', new THREE.BoxGeometry(3, 6, 14), 'tastenkappe_grau', 288, H + 12, 1700, [0, 0, -0.3]);
+    m(ms, 'maus', new THREE.BoxGeometry(3, 6, 14), 'tastenkappe_grau', 288, H + 12, 1718, [0, 0, -0.3]);
+    m(ms, 'maus', new THREE.CircleGeometry(6, 16), 'led_gaming', 320, H + 21.5, 1738, [-1.25, 0, 0]);
+    m(ms, 'maus', new THREE.BoxGeometry(146, 0.6, 186), 'kunststoff_schwarz', 315, H + 0.2, 1695);                       // Pad-Kante (genäht)
 
     // Stream Deck mittig hinter die Tastatur
     ctx.replace('streamdeck', () => ctx.add('streamdeck', baueStreamdeck(ctx, [SD.x, H, SD.z]), { name: 'Stream Deck XL (mittig hinter der Tastatur)', masse: '183 × 114 mm', material: 'kunststoff_schwarz' }));

@@ -40,6 +40,8 @@ const defs = {
   keramik:      { color: 0x2f3a40, roughness: 0.35, metalness: 0.0 },
   kaffee:       { color: 0x3b2316, roughness: 0.15, metalness: 0.0 },
   snack:        { color: 0xc58b4a, roughness: 0.7,  metalness: 0.0 },
+  tastenkappe_grau: { color: 0x8c929b, roughness: 0.55, metalness: 0.0 },
+  akzent_orange: { color: 0xe8743b, roughness: 0.5, metalness: 0.0 },
   rot:          { color: 0xc4302b, roughness: 0.4,  metalness: 0.2 },
   blau:         { color: 0x2f5fb3, roughness: 0.4,  metalness: 0.2 },
   // Raum
