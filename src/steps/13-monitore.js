@@ -2,10 +2,10 @@
 // schmaler Leisten-Monitor darunter; Stange an der festen Leiste. Spezifikation: docs/schritte/13-monitore.md
 
 const DECKE = 2500;
-const UW = { b: 1195, h: 362, R: 1800, z: 1200, unten: 170 };     // Samsung Odyssey 49″ (Gehäuse), 1800R
-const OBEN = { b: 712, h: 400, abstand: 28 };
-const LEISTE = { b: 700, h: 130, unten: 25 };
-const VERT = { b: 340, h: 600, x: 810, z: 1300, dreh: -25 };
+export const UW = { b: 1195, h: 362, R: 1800, z: 1200, unten: 170 };     // Samsung Odyssey 49″ (Gehäuse), 1800R
+export const OBEN = { b: 712, h: 400, abstand: 28 };
+export const LEISTE = { b: 700, h: 130, unten: 25 };
+export const VERT = { b: 340, h: 600, x: 810, z: 1300, dreh: -25 };
 const STANGE = { x: 0, z0: 1005, z1: 1045, b: 50, h: 1000 };
 
 export default {

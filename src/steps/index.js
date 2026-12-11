@@ -27,6 +27,7 @@ import keilAuszuege from './23-keil-auszuege.js';
 import werkflaechen from './24-werkflaechen.js';
 import ordnungsplan from './25-ordnungsplan.js';
 import skadisGross from './26-skadis-gross.js';
+import monitoreEcht from './27-monitore-echt.js';
 
 export const steps = [
   raum,
@@ -56,4 +57,5 @@ export const steps = [
   werkflaechen,
   ordnungsplan,
   skadisGross,
+  monitoreEcht,
 ];
