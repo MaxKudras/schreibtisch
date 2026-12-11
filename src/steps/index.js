@@ -14,6 +14,8 @@ import zeichenbrett from './10-zeichenbrett.js';
 import klappfaecher from './11-klappfaecher.js';
 import muell from './12-muell.js';
 import monitore from './13-monitore.js';
+import streamdeck from './14-streamdeck.js';
+import kontrollzentrum from './15-kontrollzentrum.js';
 
 export const steps = [
   raum,
@@ -30,4 +32,6 @@ export const steps = [
   klappfaecher,
   muell,
   monitore,
+  streamdeck,
+  kontrollzentrum,
 ];

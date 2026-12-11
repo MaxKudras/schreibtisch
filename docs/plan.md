@@ -30,8 +30,8 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 6 | **Klappfächer im Hohlraum der oberen Platte** (vorne runterklappbar, beide Seiten, nicht im Hochklapp-Bereich) | 4, 5 (Hohlraum evtl. höher als 4 cm) | ✅ gebaut (Schritt 11) – Seitenteil: Stirnseite angenommen |
 | 7 | **Müll-System**: Einwurfloch in der oberen Platte → Röhre (passt bei jeder Höhe, z. B. teleskopisch) → durch die untere Platte → Mülleimer; zusätzlich Einwurfloch in der unteren Platte | 1, 6 | ✅ gebaut (Schritt 12) – Lage rechts hinten + Eimer in rechter Box angenommen |
 | 8 | **Monitore**: Samsung Odyssey 49″ (Ultrawide, Hauptmonitor) · darüber zweiter großer Monitor (Modell offen → Platzhalter) · vertikaler Seitenmonitor · schmaler Leisten-Monitor unter dem Ultrawide | 2 (Halterung an der festen Leiste) | ✅ gebaut (Schritt 13) – ⚠ Decke: Monitore passen nur bis ~154 cm Tischhöhe |
-| 9 | **Stream Deck** (großes, z. B. XL) | 8 | ⏳ |
-| 10 | **Kontrollzentrum Smart Home**: Schieber, Schalter, Dreh-/Schieberegler, Hebel, Fingerabdruck- und Schlüsselschalter, großer Alles-Aus-Knopf, Szenen-Knöpfe (Gaming, Lesen, Fernsehen …) | 8, 9 (Platz auf der Platte) | ⏳ ❓ Position + Größe |
+| 9 | **Stream Deck** (großes, z. B. XL) | 8 | ✅ gebaut (Schritt 14) – XL + Lage angenommen |
+| 10 | **Kontrollzentrum Smart Home**: Schieber, Schalter, Dreh-/Schieberegler, Hebel, Fingerabdruck- und Schlüsselschalter, großer Alles-Aus-Knopf, Szenen-Knöpfe (Gaming, Lesen, Fernsehen …) | 8, 9 (Platz auf der Platte) | ✅ gebaut (Schritt 15) – Lage/Elemente angenommen |
 | 11 | **Licht**: frei platzierbare Leuchte oben, Monitorlicht + separater Drehregler (Helligkeit/Farbtemperatur), untere Ebene komplett ausgeleuchtet (Bastelecke) | 3 (Strom), 8 | ⏳ |
 | 12 | **Regal an der festen Leiste**: Stäbe + Wandregal mit mehreren Ebenen (Edelsteine, Edelmetalle, Wissenschaft, Pflanzen) + Pflanzen auf dem Tisch | 2, 8 | ⏳ |
 | 13 | **SKÅDIS-Lochwand an der oberen Platte** (fährt mit; frei, sobald die untere Platte genutzt wird): Werkzeug, Keyboards, Mäuse, Headsets | 1 (hängt hinter der unteren Platte runter) | ⏳ ❓ genaue Lage |
