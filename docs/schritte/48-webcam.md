@@ -27,3 +27,9 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details); Maßlinien: 
 ## Offene Fragen / Annahmen
 
 - Modell (4K, 9 cm breit) angenommen. Lieber eine Spiegelreflex-/Systemkamera am Arm?
+
+## Korrektur 11.12. (Nutzer)
+
+> „die Kamera muss sich umpositionieren. Vielleicht ganz recht an den Rand. Meines Main-Monitors vom Samsung Odyssey … der obere Monitor etwas tiefer runter könnte.“
+
+- Webcam sitzt jetzt auf der Oberkante des Ultrawide ganz am rechten Rand (70 mm vom Rand, der Krümmung folgend gedreht) – nicht mehr zwischen den Monitoren in der Mitte.

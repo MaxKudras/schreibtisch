@@ -17,23 +17,28 @@ export default {
       presets: [{ label: 'Offen', wert: 0 }, { label: 'Zu', wert: 1 }] },
   },
   ansicht: { parameter: { tischhoehe: 1100 } },
-  kamera: { position: [0.12, 1.66, 1.62], ziel: [0.0, 1.64, 1.22] },
+  kamera: { position: [0.62, 1.66, 1.75], ziel: [0.52, 1.6, 1.28] },
 
   build(ctx) {
     const H = ctx.param('tischhoehe');
-    const t = teil(ctx, 'webcam', { name: 'Webcam 4K', masse: '90 × 22 × 30 mm', material: 'kunststoff_schwarz' });
-    const oben = H + UW.unten + UW.h, z = UW.z + 2;
-    t.box(90, 22, 30, 'kunststoff_schwarz', 0, oben + 12, z + 18, null);
-    t.box(30, 30, 5, 'kunststoff_schwarz', 0, oben - 13, z + 4);               // Klemme vorne
-    t.box(30, 4, 28, 'kunststoff_schwarz', 0, oben + 1.5, z + 12);
-    t.zyl(8, 2, 'glas', 0, oben + 12, z + 34, [Math.PI / 2, 0, 0]);
-    t.zyl(9, 1, 'stahl_schwarz', 0, oben + 12, z + 33.5, [Math.PI / 2, 0, 0]);
-    t.box(3, 3, 1, 'led_rgb', 28, oben + 12, z + 33.6);
-    if (ctx.param('webcam') >= 0.5) t.box(24, 20, 1.5, 'kunststoff_schwarz', 0, oben + 12, z + 35);   // Sichtschutz zu
-    t.kabel([0, oben + 12, z + 3], [0, oben - 120, z - 40], 2);
-    ctx.dim('mass-webcam', { from: [60, H, z + 40], to: [60, oben + 12, z + 40], label: `${Math.round((oben + 12 - H) / 10)} cm über der Platte` });
-    ctx.hinweis('Webcam zwischen den Monitoren – auf Augenhöhe.', [0, oben + 60, z + 30], {
-      masse: ['mass-webcam'], details: ['Mittig auf dem Ultrawide, 3 mm unter dem oberen Monitor.', 'Antippen: Sichtschutz auf/zu.'],
+    const { THREE } = ctx;
+    // Korrektur 11.12.: an den rechten Rand des Ultrawide (stört den oberen Monitor nicht mehr → der kann tiefer)
+    const XS = UW.b / 2 - 70, w = Math.asin(XS / UW.R);
+    const oben = H + UW.unten + UW.h, zs = UW.z + UW.R - Math.sqrt(UW.R * UW.R - XS * XS);
+    const g = ctx.group('webcam', { name: 'Webcam 4K (rechter Rand Ultrawide)', masse: '90 × 22 × 30 mm', material: 'kunststoff_schwarz' });
+    const kopf = new THREE.Group(); kopf.position.set(XS, oben, zs); kopf.rotation.y = -w; g.add(kopf);
+    const t = teil(ctx, 'webcam', null, kopf);
+    t.box(90, 22, 30, 'kunststoff_schwarz', 0, 12, 18, null);
+    t.box(30, 30, 5, 'kunststoff_schwarz', 0, -13, 4);               // Klemme vorne
+    t.box(30, 4, 28, 'kunststoff_schwarz', 0, 1.5, 12);
+    t.zyl(8, 2, 'glas', 0, 12, 34, [Math.PI / 2, 0, 0]);
+    t.zyl(9, 1, 'stahl_schwarz', 0, 12, 33.5, [Math.PI / 2, 0, 0]);
+    t.box(3, 3, 1, 'led_rgb', 28, 12, 33.6);
+    if (ctx.param('webcam') >= 0.5) t.box(24, 20, 1.5, 'kunststoff_schwarz', 0, 12, 35);   // Sichtschutz zu
+    t.kabel([0, 12, 3], [0, -120, -40], 2);
+    ctx.dim('mass-webcam', { from: [XS + 70, H, zs + 40], to: [XS + 70, oben + 12, zs + 40], label: `${Math.round((oben + 12 - H) / 10)} cm über der Platte` });
+    ctx.hinweis('Webcam am rechten Rand des Ultrawide.', [XS, oben + 60, zs + 30], {
+      masse: ['mass-webcam'], details: ['Korrektur 11.12.: vorher mittig – jetzt rechts außen, zur Person gedreht.', 'So kann der obere Monitor direkt (12 mm) auf den Ultrawide rücken.', 'Antippen: Sichtschutz auf/zu.'],
     });
   },
 };
