@@ -74,6 +74,7 @@ import stauraumPlan from './70-stauraum-plan.js';
 import regalHintenWeg from './71-regal-hinten-weg.js';
 import seitenTurm from './72-seiten-turm.js';
 import kabeldurchlass from './73-kabeldurchlass.js';
+import aufraeumen from './74-aufraeumen.js';
 
 export const steps = [
   raum,
@@ -150,4 +151,5 @@ export const steps = [
   regalHintenWeg,
   seitenTurm,
   kabeldurchlass,
-  ];
+  aufraeumen,
+];
