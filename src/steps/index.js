@@ -80,6 +80,7 @@ import aufraeumen from './74-aufraeumen.js';
 import geraeteStapel from './77-geraete-stapel.js';
 import kontrollzentrum2 from './78-kontrollzentrum-2.js';
 import handyTutorial from './79-handy-tutorial.js';
+import neonWeg from './80-neon-weg.js';
 
 export const steps = [
   raum,
@@ -162,4 +163,5 @@ export const steps = [
   geraeteStapel,
   kontrollzentrum2,
   handyTutorial,
+  neonWeg,
 ];
