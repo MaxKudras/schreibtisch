@@ -39,6 +39,7 @@ import laufband from './35-laufband.js';
 import fussstuetze from './36-fussstuetze.js';
 import schreibtischmatte from './37-schreibtischmatte.js';
 import usbHub from './38-usb-hub.js';
+import dockingstation from './39-dockingstation.js';
 
 export const steps = [
   raum,
@@ -80,4 +81,5 @@ export const steps = [
   fussstuetze,
   schreibtischmatte,
   usbHub,
+  dockingstation,
 ];
