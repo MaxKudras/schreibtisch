@@ -47,6 +47,7 @@ import headsetStaender from './43-headset-staender.js';
 import controllerHalter from './44-controller-halter.js';
 import usv from './45-usv.js';
 import lautsprecher from './46-lautsprecher.js';
+import mikrofon from './47-mikrofon.js';
 
 export const steps = [
   raum,
@@ -96,4 +97,5 @@ export const steps = [
   controllerHalter,
   usv,
   lautsprecher,
+  mikrofon,
 ];
