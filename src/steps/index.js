@@ -89,6 +89,7 @@ import monitorlichtRegler from './85-monitorlicht-regler.js';
 import stromSmart from './86-strom-smart.js';
 import ablageKleinkram from './87-ablage-kleinkram.js';
 import projektlager from './88-projektlager.js';
+import luftfeuchte from './89-luftfeuchte.js';
 
 export const steps = [
   raum,
@@ -180,4 +181,5 @@ export const steps = [
   stromSmart,
   ablageKleinkram,
   projektlager,
+  luftfeuchte,
 ];

@@ -41,6 +41,7 @@ const defs = {
   rubin:        { color: 0xd0213f, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.85, emissive: 0x4a0612, emissiveIntensity: 0.4 },
   geode_stein:  { color: 0x8a8378, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide },
   wasser:       { color: 0xcfe8ff, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.45 },
+  nebel:        { color: 0xf4f8ff, roughness: 1.0, metalness: 0.0, transparent: true, opacity: 0.18, depthWrite: false },
   sirup_rot:    { color: 0xb0122a, roughness: 0.1, metalness: 0.0, transparent: true, opacity: 0.85 },
   sirup_orange: { color: 0xff7a1a, roughness: 0.1, metalness: 0.0, transparent: true, opacity: 0.85 },
   sirup_gruen:  { color: 0x5fae2e, roughness: 0.1, metalness: 0.0, transparent: true, opacity: 0.85 },
