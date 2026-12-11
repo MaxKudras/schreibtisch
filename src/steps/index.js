@@ -68,6 +68,7 @@ import fussHaengematte from './64-fuss-haengematte.js';
 import skadisErgaenzung from './65-skadis-ergaenzung.js';
 import werkstattSet from './66-werkstatt-set.js';
 import kunstFarben from './67-kunst-farben.js';
+import kabelhalter from './68-kabelhalter.js';
 
 export const steps = [
   raum,
@@ -138,4 +139,5 @@ export const steps = [
   skadisErgaenzung,
   werkstattSet,
   kunstFarben,
+  kabelhalter,
 ];
