@@ -40,7 +40,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 16 | **3D-Drucker Bambu Lab P1S** neben der Eck-Box, Box dafür ausgeschnitten, Drucker herausziehbar | 15 | ✅ gebaut (Schritt 21) – 15 cm Schnitt angenommen |
 | 17 | **Homelab**: Custom-Mini-Rack in der Box unter dem Seitenteil, Glasfront, schallgedämmt | 15 | ✅ gebaut (Schritt 22) – 10"-Rack angenommen |
 | 18 | **Auszüge unter der unteren Platte** (vorne bei den Beinen schmal, nach hinten immer breiter), Hauptteil + Seitenteil | 1, 15 | ✅ gebaut (Schritt 23) – Höhen 4→12 cm angenommen |
-| 19 | **Ordnungsplan**: wo Notizblöcke, USB-Sticks, Stifte (oft/selten), PLA, Kunstmaterial, IT-Teile (HDD, RAM …) hinkommen | alle Stauräume | ⏳ |
+| 19 | **Ordnungsplan**: wo Notizblöcke, USB-Sticks, Stifte (oft/selten), PLA, Kunstmaterial, IT-Teile (HDD, RAM …) hinkommen | alle Stauräume | ✅ gebaut (Schritt 25) – Plan als Vorschlag |
 | 21 | **Arbeitsflächen-Einlagen**: Metallplatte (Sekundenkleber, schneiden, hämmern, Chemie) + Gummi-/Schneidmatte zum Basteln – Seite offen (eine oder beide) | 1, 4 | ✅ gebaut (Schritt 24) – Hauptteil unten, aufgelegt angenommen |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 

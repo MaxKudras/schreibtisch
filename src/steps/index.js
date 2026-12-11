@@ -25,6 +25,7 @@ import drucker from './21-3d-drucker.js';
 import homelab from './22-homelab.js';
 import keilAuszuege from './23-keil-auszuege.js';
 import werkflaechen from './24-werkflaechen.js';
+import ordnungsplan from './25-ordnungsplan.js';
 
 export const steps = [
   raum,
@@ -52,4 +53,5 @@ export const steps = [
   homelab,
   keilAuszuege,
   werkflaechen,
+  ordnungsplan,
 ];
