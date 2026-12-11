@@ -23,3 +23,10 @@ Regler `laufband` 0 % = verstaut, 100 % = ausgelegt (Antippen schaltet um).
 - Größe eines typischen Walking Pads angenommen (140 × 55 × 13 cm).
 - Verstauen hochkant links neben dem Tisch angenommen – ist dort im Zimmer Platz (Tür, Fenster)?
 - Zum Sitzen wird es weggeräumt (sonst stünde der Stuhl drauf).
+
+## Korrektur 11.12. (Nutzer)
+
+> „das mit der Laufmaschine … Das ist eine schlechte Position, weil da komme ich schlecht dran. Deswegen will ich es nicht dafür nutzen.“
+
+- Verstaut-Position links aufgegeben (die Fläche wird in Schritt 72 zum Seiten-Turm).
+- Annahme: Laufband wird hochkant rechts neben dem Tisch verstaut (X 1015..1145, Z 2025..2575).

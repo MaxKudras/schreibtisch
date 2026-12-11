@@ -3,20 +3,20 @@
 
 const L = 1400, B = 550, H = 130;
 const AUSGELEGT = { x: 85, z: 1830 };
-const VERSTAUT = { x: -1150, z: 1525 };
+const VERSTAUT = { x: 1015, z: 2300 };   // Korrektur 11.12.: rechts neben dem Tisch (links kam man schlecht dran)
 
 export default {
   titel: 'Laufband unter dem Schreibtisch',
-  kurz: 'Ein flaches Walking Pad vor dem Tisch – zum Gehen beim Stehen, hochkant links verstaut beim Sitzen.',
+  kurz: 'Ein flaches Walking Pad vor dem Tisch – zum Gehen beim Stehen, hochkant rechts neben dem Tisch verstaut beim Sitzen.',
   beschreibung: [
     'Walking Pad 140 × 55 × 13 cm, Motorhaube mit Anzeige zum Tisch, Rollen vorne.',
     'Ausgelegt liegt es mittig vor der Tastatur (zwischen Tastatur und Maus), direkt vor der Tischkante.',
     'Es weicht dem Drucker-Auszug (links) und den Schubladen (rechts) aus.',
-    'Zum Sitzen: auf den Rollen links neben den Tisch schieben und hochkant hinstellen.',
+    'Zum Sitzen: auf den Rollen rechts neben den Tisch schieben und hochkant hinstellen (Korrektur 11.12.: links kam man schlecht dran – dort ist jetzt der Seiten-Turm).',
   ],
   offeneFragen: [
     'Größe eines typischen Walking Pads angenommen (140 × 55 × 13 cm). Hast du ein Modell im Blick?',
-    'Verstauen hochkant links neben dem Tisch angenommen – ist dort im Zimmer Platz?',
+    'Verstauen hochkant rechts neben dem Tisch (vor dem Luftreiniger) angenommen – ist dort im Zimmer Platz?',
   ],
   parameter: {
     laufband: { label: 'Laufband', min: 0, max: 100, start: 0, schritt: 100, einheit: '%', klick: ['laufband'],
@@ -71,9 +71,9 @@ export default {
         details: ['X −190…360, Z 1830…3230, 13 cm hoch.', 'Links fährt der Drucker bis X −200 raus, rechts die Schubladen ab X 455 – beides frei.', 'Antippen: verstauen.'],
       });
     } else {
-      ctx.dim('mass-laufband-hoch', { from: [-1180, 0, 1250], to: [-1180, L, 1250], label: '140 cm hoch' });
-      ctx.hinweis('Laufband verstaut: hochkant links neben dem Tisch.', [-1085, 900, 1525], {
-        masse: ['mass-laufband-hoch'], details: ['Auf den Rollen hinschieben, aufstellen.', 'Antippen: auslegen.'],
+      ctx.dim('mass-laufband-hoch', { from: [1180, 0, VERSTAUT.z - B / 2], to: [1180, L, VERSTAUT.z - B / 2], label: '140 cm hoch' });
+      ctx.hinweis('Laufband verstaut: hochkant rechts neben dem Tisch.', [VERSTAUT.x + 70, 900, VERSTAUT.z], {
+        masse: ['mass-laufband-hoch'], details: ['X 1015…1145, Z 2025…2575 – frei zugänglich, vorne rechts.', 'Auf den Rollen hinschieben, aufstellen.', 'Antippen: auslegen.'],
       });
     }
   },
