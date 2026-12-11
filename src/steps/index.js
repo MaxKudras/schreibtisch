@@ -9,6 +9,7 @@ import unterplatte from './05-unterplatte-boxen.js';
 import unterplatteKuerzen from './06-unterplatte-kuerzen.js';
 import kabelklappe from './07-kabelklappe.js';
 import kabelweg from './08-kabelweg.js';
+import magnetschiene from './09-magnetschiene.js';
 
 export const steps = [
   raum,
@@ -20,4 +21,5 @@ export const steps = [
   unterplatteKuerzen,
   kabelklappe,
   kabelweg,
+  magnetschiene,
 ];
