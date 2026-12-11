@@ -48,6 +48,7 @@ import controllerHalter from './44-controller-halter.js';
 import usv from './45-usv.js';
 import lautsprecher from './46-lautsprecher.js';
 import mikrofon from './47-mikrofon.js';
+import webcam from './48-webcam.js';
 
 export const steps = [
   raum,
@@ -98,4 +99,5 @@ export const steps = [
   usv,
   lautsprecher,
   mikrofon,
+  webcam,
 ];
