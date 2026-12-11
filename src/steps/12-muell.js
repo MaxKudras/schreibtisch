@@ -4,8 +4,8 @@ import { PLATTE } from './04-platte-zarge.js';
 import { baueUnterplatte, UNTERPLATTE } from './05-unterplatte-boxen.js';
 import { SAEULEN_NEU, UNTERPLATTE_KONTUR, UNTERPLATTE_NOTIZ } from './06-unterplatte-kuerzen.js';
 
-const OBEN = { x: 850, z: 1500, r: 55 };
-const UNTEN = { x: 850, z: 1280, r: 50 };
+export const OBEN = { x: 850, z: 1500, r: 55 };
+export const UNTEN = { x: 850, z: 1280, r: 50 };
 const EIMER = { x0: 770, x1: 940, y0: 30, y1: 410, z0: 1220, z1: 1600 };
 
 export default {
