@@ -27,6 +27,10 @@ page.on('pageerror', (e) => errors.push(e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/#schritt-0`);
 await page.waitForFunction(() => window.__desk?.ready);
 const count = await page.evaluate(() => window.__desk.count);
+// RAUMLICHT=nacht|abend → Umgebung dunkler; PARAMS="licht=2,tischhoehe=1500" → Regler nach dem Schrittwechsel setzen
+const raum = process.env.RAUMLICHT || '';
+if (raum) await page.evaluate((r) => window.__desk.raumlicht(r), raum);
+const extra = (process.env.PARAMS || '').split(',').filter(Boolean).map((kv) => kv.split('=')).map(([k, v]) => [k, Number(v)]);
 
 let from = 0, to = count - 1;
 if (range) { const [a, b] = range.split('-').map(Number); from = a; to = Number.isFinite(b) ? b : a; }
@@ -34,9 +38,9 @@ const views = viewArgs.length ? viewArgs : range && !range.includes('-') ? allVi
 
 for (let i = from; i <= to; i++) {
   for (const v of views) {
-    await page.evaluate(([n, view]) => { window.__desk.goTo(n); window.__desk.view(view); }, [i, v]);
+    await page.evaluate(([n, view, ex]) => { window.__desk.goTo(n); for (const [k, w] of ex) window.__desk.setParam(k, w); window.__desk.view(view); }, [i, v, extra]);
     await page.waitForTimeout(250);
-    const file = join(out, `schritt-${String(i).padStart(2, '0')}-${v}${handy ? '-handy' : ''}.png`);
+    const file = join(out, `schritt-${String(i).padStart(2, '0')}-${v}${handy ? '-handy' : ''}${raum ? `-${raum}` : ''}.png`);
     await page.screenshot({ path: file });
     console.log(file);
   }

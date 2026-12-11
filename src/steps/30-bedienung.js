@@ -42,20 +42,33 @@ export default {
     const sz = ctx.param('licht'), [ledMat, ledI, farbe, lampeAn, lampeI] = LICHT[sz];
     const ml = ctx.param('monitorlicht');
     const add = (g, id, geo, mat, x, y, z, rot) => { const m = new THREE.Mesh(geo, ctx.mat(mat)); m.position.set(x, y, z); if (rot) m.rotation.set(...rot); m.castShadow = true; m.userData.partId = id; g.add(m); return m; };
-    const punkt = (g, x, y, z, I, f) => { const l = new THREE.PointLight(f, I, 0, 2); l.position.set(x, y, z); g.add(l); };
+    const punkt = (g, x, y, z, I, f, weite = 0) => { const l = new THREE.PointLight(f, I, weite, 2); l.position.set(x, y, z); g.add(l); };
 
     // LED-Leisten unten: Farbe je Szene + echtes Licht
     const tUnten = H - 20 - 60;
+    // Lichtfleck auf der unteren Platte: je weiter weg, desto größer + schwächer (wie echtes Licht)
+    const abst = Math.max(60, tUnten - 650), fleckK = Math.min(1, 260 / abst);
     ctx.replace('led-unten-haupt', () => {
       const g = ctx.group('led-unten-haupt', { name: `LED-Leiste unten (Hauptteil) – ${SZENEN[sz]}`, material: ledMat });
       add(g, 'led-unten-haupt', new THREE.BoxGeometry(1880, 6, 30), ledMat, 0, tUnten - 3, 1045);
-      [-550, 550].forEach((x) => punkt(g, x, tUnten - 30, 1200, ledI, farbe));
+      add(g, 'led-unten-haupt', new THREE.BoxGeometry(1890, 10, 4), 'alu', 0, tUnten - 1, 1028);      // Alu-Profil hinten
+      [-550, 550].forEach((x) => punkt(g, x, tUnten - 30, 1200, ledI, farbe, (abst + 450) / 1000));   // Reichweite: nicht durch die untere Platte auf den Boden
+      if (ledI > 0) {
+        ctx.leistenGlow(g, [0, tUnten - 7, 1045], 1900, 110, 'x', farbe, 0.9);
+        for (let x = -800; x <= 800; x += 400) ctx.glow(g, [x, tUnten - 12, 1050], 220, farbe, 0.5);
+        ctx.lichtfleck(g, [0, 650, 1150 + Math.min(500, abst * 0.6)], 1900, 400 + abst * 1.2, farbe, 0.55 * fleckK * ledI);
+      }
       return g;
     });
     ctx.replace('led-unten-seite', () => {
       const g = ctx.group('led-unten-seite', { name: `LED-Leiste unten (Seitenteil) – ${SZENEN[sz]}`, material: ledMat });
       add(g, 'led-unten-seite', new THREE.BoxGeometry(30, 6, 1380), ledMat, -955, tUnten - 3, 1770);
-      punkt(g, -800, tUnten - 30, 2100, ledI * 0.8, farbe);
+      add(g, 'led-unten-seite', new THREE.BoxGeometry(4, 10, 1390), 'alu', -972, tUnten - 1, 1770);
+      punkt(g, -800, tUnten - 30, 2100, ledI * 0.8, farbe, (abst + 450) / 1000);
+      if (ledI > 0) {
+        ctx.leistenGlow(g, [-955, tUnten - 7, 1770], 1400, 110, 'z', farbe, 0.9);
+        ctx.lichtfleck(g, [-700, 650, 2150], 520 + abst * 0.6, 900, farbe, 0.45 * fleckK * ledI);
+      }
       return g;
     });
     // Leuchte: frei verschiebbar, an/aus je Szene
@@ -71,6 +84,13 @@ export default {
       const sp = new THREE.SpotLight(0xffd6a0, lampeI, 0, 0.7, 0.6, 2);
       sp.position.set(lx + 320, H + 570, lz + 140);
       const ziel = new THREE.Object3D(); ziel.position.set(lx + 320, H, lz + 220); g.add(ziel); sp.target = ziel; g.add(sp);
+      if (lampeAn) {
+        sp.castShadow = true; sp.shadow.mapSize.set(512, 512); sp.shadow.bias = -0.0008; sp.shadow.radius = 4;
+        const k = lampeI / 5;
+        ctx.glow(g, [lx + 320, H + 572, lz + 145], 260, 0xffd6a0, 0.6 + 0.4 * k);
+        ctx.lichtkegel(g, [lx + 320, H + 574, lz + 140], [lx + 320, H + 2, lz + 225], 330, 0xffd6a0, 0.6 + 0.6 * k);
+        ctx.lichtfleck(g, [lx + 320, H, lz + 225], 760, 760, 0xffd6a0, 0.35 + 0.35 * k);
+      }
       return g;
     });
     // Monitorlicht dimmbar
@@ -82,6 +102,12 @@ export default {
       const sp = new THREE.SpotLight(0xffe2b8, 2.5 * ml / 100, 0, 0.9, 0.7, 2);
       sp.position.set(0, H + MON_OBEN - 10, 1240);
       const ziel = new THREE.Object3D(); ziel.position.set(0, H, 1650); g.add(ziel); sp.target = ziel; g.add(sp);
+      if (ml > 0) {
+        const k = ml / 100;
+        ctx.leistenGlow(g, [0, H + MON_OBEN - 1, 1225], 520, 60, 'x', 0xffe2b8, k);
+        ctx.glow(g, [0, H + MON_OBEN - 4, 1228], 300, 0xffe2b8, 0.35 * k);
+        ctx.lichtfleck(g, [0, H + 30, 1560], 1100, 560, 0xffe2b8, 0.25 * k);
+      }
       return g;
     });
 

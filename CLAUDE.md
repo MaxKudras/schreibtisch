@@ -148,6 +148,13 @@ Neue bewegliche Teile deshalb immer mit `klick` an ihren Regler hängen.
 `ctx.hinweis(text, [x, y, z], { masse, details })` setzt eine nummerierte, antippbare Markierung (nur im gerade angezeigten
 Schritt sichtbar); `masse` = IDs der zugehörigen Maßlinien, `details` = Zeilen für die Info-Karte.
 
+**Licht-Effekte** (ohne Post-Processing, WebGL1-tauglich, `src/lib/effekte.js`): `ctx.glow(gruppe, [x,y,z], durchmesser, farbe, stärke)`
+(Halo), `ctx.lichtkegel(gruppe, von, nach, radius, farbe, stärke)`, `ctx.lichtfleck(gruppe, mitte, breite, tiefe, farbe, stärke)`,
+`ctx.leistenGlow(gruppe, mitte, länge, breite, 'x'|'z', farbe, stärke)`. Effekte sind additiv, werfen keinen Schatten, sind nicht
+antippbar und zählen nicht zu Bounding-Boxen. Echte Lichter (`PointLight`/`SpotLight`) immer mit Reichweite, damit sie nicht durch
+Platten auf den Boden scheinen. Viewer: Schalter **Raumlicht** (Taste L: Tag / Abend / Nacht) – Screenshots mit `RAUMLICHT=nacht`,
+Regler mit `PARAMS="licht=2,tischhoehe=1500"`.
+
 Weitere ctx-Funktionen: `ctx.group(id, meta)` (mehrere Meshes = ein Teil), `ctx.add(id, object3d, meta)`,
 `ctx.get(id)`, `ctx.has(id)`, `ctx.removeDim(id)`, `ctx.mat(name)`, `ctx.THREE`.
 `meta.hilfsobjekt: true` → wird mit dem Schalter „Hilfsobjekte“ ausgeblendet.

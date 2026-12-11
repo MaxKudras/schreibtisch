@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { getMaterial } from './materials.js';
+import * as effekte from './effekte.js';
 
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
@@ -37,7 +38,7 @@ export function createContext(model, stepIndex, params = {}, steps = [], { hinwe
     obj.name = id;
     obj.userData.partId = id;
     obj.traverse((o) => {
-      if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.partId = id; }
+      if (o.isMesh && !o.userData.effekt) { o.castShadow = true; o.receiveShadow = true; o.userData.partId = id; }
     });
     model.root.add(obj);
     model.parts.set(id, { obj, meta: { ...meta }, addedIn: stepIndex, changedIn: stepIndex });
@@ -104,6 +105,12 @@ export function createContext(model, stepIndex, params = {}, steps = [], { hinwe
     add(id, object3d, meta = {}) {
       return register(id, object3d, { name: meta.name ?? id, ...meta });
     },
+
+    /** Licht-Effekte (additiv, ohne Schatten, nicht antippbar) – siehe src/lib/effekte.js. */
+    glow: effekte.glow,
+    lichtkegel: effekte.lichtkegel,
+    lichtfleck: effekte.lichtfleck,
+    leistenGlow: effekte.leistenGlow,
 
     /** Leere Gruppe, in die man mehrere Meshes hängt; zählt als EIN Teil. */
     group(id, meta = {}) {

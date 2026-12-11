@@ -44,21 +44,33 @@ const defs = {
   // Raum
   boden:        { color: 0xd9d4cc, roughness: 0.9,  metalness: 0.0 },
   wand:         { color: 0xf4f2ee, roughness: 0.95, metalness: 0.0 },
-  decke:        { color: 0xfbfaf7, roughness: 0.95, metalness: 0.0, emissive: 0xdedad3, emissiveIntensity: 0.75 }, // Licht kommt von oben → selbstleuchtend, sonst schwarz
+  decke:        { color: 0xfbfaf7, roughness: 0.95, metalness: 0.0, emissive: 0xdedad3, emissiveIntensity: 0.75, raum: true }, // Licht kommt von oben → selbstleuchtend, sonst schwarz
   hilfsobjekt:  { color: 0x9aa3ad, roughness: 0.9, metalness: 0.0, transparent: true, opacity: 0.45 },
   // Platzhalter (für noch nicht genau definierte Teile)
   platzhalter:  { color: 0xff8fb1, roughness: 0.8, metalness: 0.0, transparent: true, opacity: 0.6 },
 };
 
 const cache = new Map();
+let umgebung = 1;   // Raumlicht-Faktor (Tag 1 … Nacht ~0): Spiegelungen der Umgebung + selbstleuchtende Decke
+
+function wendeUmgebungAn(m) {
+  m.envMapIntensity = (m.userData.env ?? 0.55) * umgebung;
+  if (m.userData.raumEmissiv !== undefined) m.emissiveIntensity = m.userData.raumEmissiv * umgebung;
+}
+/** Raumlicht setzen (vom Viewer). Wirkt auf alle Materialien, auch später erzeugte. */
+export function setUmgebung(k) { umgebung = k; for (const m of cache.values()) wendeUmgebungAn(m); }
 
 export function getMaterial(name) {
   if (typeof name !== 'string') return name; // erlaubt eigenes THREE.Material
   if (cache.has(name)) return cache.get(name);
   const def = defs[name];
   if (!def) throw new Error(`Unbekanntes Material "${name}". Verfügbar: ${Object.keys(defs).join(', ')}`);
-  const m = new THREE.MeshStandardMaterial({ envMapIntensity: 0.55, ...def });
+  const { raum, ...rest } = def;
+  const m = new THREE.MeshStandardMaterial({ envMapIntensity: 0.55, ...rest });
   m.name = name;
+  m.userData.env = m.envMapIntensity;
+  if (raum) m.userData.raumEmissiv = def.emissiveIntensity;
+  wendeUmgebungAn(m);
   cache.set(name, m);
   return m;
 }

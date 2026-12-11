@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { steps } from './steps/index.js';
 import { buildModel, disposeModel, paramDefs } from './lib/builder.js';
+import { setUmgebung } from './lib/materials.js';
 
 const COLORS = { neu: 0x2fbf71, geaendert: 0xf5a623, entfernt: 0xe5484d };
 
@@ -40,6 +41,25 @@ sun.shadow.camera.top = 3; sun.shadow.camera.bottom = -3;
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.01;
 scene.add(sun);
+
+// ---------- Raumlicht: Tag / Abend / Nacht (nur die Umgebung – die Lampen im Modell leuchten immer selbst) ----------
+const RAUMLICHT = {
+  tag:   { label: '☀ Tag',   hemi: 0.6,  sun: 2.2,  sunFarbe: 0xffffff, bg: 0xeceae6, env: 1,    exp: 1.0 },
+  abend: { label: '◐ Abend', hemi: 0.16, sun: 0.45, sunFarbe: 0xffa860, bg: 0x2e2824, env: 0.3,  exp: 1.15 },
+  nacht: { label: '☾ Nacht', hemi: 0.025, sun: 0,   sunFarbe: 0xffffff, bg: 0x0b0d12, env: 0.05, exp: 1.3 },
+};
+let raumlicht = 'tag';
+function setRaumlicht(name) {
+  const r = RAUMLICHT[name] ?? RAUMLICHT.tag;
+  raumlicht = RAUMLICHT[name] ? name : 'tag';
+  hemi.intensity = r.hemi; sun.intensity = r.sun; sun.color.setHex(r.sunFarbe); sun.visible = r.sun > 0;
+  scene.background.setHex(r.bg);
+  renderer.toneMappingExposure = r.exp;
+  setUmgebung(r.env);
+  for (const gh of grid.children) { gh.material.transparent = true; gh.material.opacity = name === 'tag' ? 1 : name === 'abend' ? 0.35 : 0.12; }
+  const b = document.getElementById('b-raumlicht'); if (b) b.textContent = r.label;
+}
+function naechstesRaumlicht() { const k = Object.keys(RAUMLICHT); setRaumlicht(k[(k.indexOf(raumlicht) + 1) % k.length]); }
 
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
 camera.position.set(3.2, 2.2, 5.4);
@@ -108,7 +128,7 @@ function edgesFor(obj, color) {
   const g = new THREE.Group();
   obj.updateWorldMatrix(true, true);
   obj.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!o.isMesh || o.userData.effekt) return;
     const e = new THREE.LineSegments(
       new THREE.EdgesGeometry(o.geometry, 25),
       new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95, depthTest: true })
@@ -125,7 +145,7 @@ function ghostFor(obj) {
   const g = new THREE.Group();
   obj.updateWorldMatrix(true, true);
   obj.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!o.isMesh || o.userData.effekt) return;
     const m = new THREE.Mesh(o.geometry.clone(), new THREE.MeshBasicMaterial({
       color: COLORS.entfernt, transparent: true, opacity: 0.25, depthWrite: false,
     }));
@@ -565,6 +585,7 @@ labelRenderer.domElement.addEventListener('click', (e) => {
 bindToggle('t-helpers', 'showHelpers');
 bindToggle('t-hints', 'showHints');
 const setCompare = (on) => { if (state.comparePrev === on || (on && !state.previous)) return; state.comparePrev = on; applyVisibility(); };
+$('b-raumlicht').addEventListener('click', naechstesRaumlicht);
 const hold = $('b-prev-hold');
 hold.addEventListener('pointerdown', () => setCompare(true));
 for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) hold.addEventListener(ev, () => setCompare(false));
@@ -582,6 +603,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'm' || e.key === 'M') flip('t-dims');
   else if (e.key === 'h' || e.key === 'H') flip('t-helpers');
   else if (e.key === 'n' || e.key === 'N') flip('t-hints');
+  else if (e.key === 'l' || e.key === 'L') naechstesRaumlicht();
   else if (e.key === 'c' || e.key === 'C') flyTo(steps[state.index].kamera ?? VIEWS.perspektive);
   else if (viewKeys[e.key]) flyTo(VIEWS[viewKeys[e.key]]);
   else return;
@@ -649,12 +671,16 @@ window.__desk = {
   current: () => state.index,
   parts: () => state.current ? [...state.current.parts.entries()].map(([id, p]) => ({ id, ...p.meta, addedIn: p.addedIn, changedIn: p.changedIn })) : [],
   bounds: (id) => {
-    const b = new THREE.Box3().setFromObject(state.current.parts.get(id).obj);
+    const b = new THREE.Box3(), o = state.current.parts.get(id).obj;
+    o.updateWorldMatrix(true, true);
+    o.traverse((k) => { if (k.isMesh && !k.userData.effekt) b.expandByObject(k, false); });
+    if (b.isEmpty()) b.setFromObject(o);
     return { min: b.min.toArray().map((v) => Math.round(v * 1000)), max: b.max.toArray().map((v) => Math.round(v * 1000)) };
   },
   error: () => ($('error').hidden ? null : $('error').textContent),
   params: () => Object.values(paramDefs(steps, state.index)),
   werte: () => ({ ...state.params }),
   setParam: (name, value) => setParam(name, value),
+  raumlicht: (name) => setRaumlicht(name),
   ready: true,
 };
