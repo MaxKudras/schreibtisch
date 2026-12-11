@@ -71,3 +71,7 @@ voll 45° ab ca. 89 cm Tischhöhe.
 Lücken: Konsolen/Träger (X −780…−720 und 670…730), Kabel-Säule (X −40…40), Müll-Röhre (X 795…905, Z 1445…1555),
 Kabelkanal hinten (bis Z 1150), Klappfächer vorne (ab Z 1560), Zeichenbrett (Z 2000…2500), Klappfach 4, Kameralicht-Klemme.
 Regler heißt jetzt `kippschubladen` (vorher `schubladen` – kollidierte mit dem Schrank-Regler aus Schritt 20), IDs `kippschublade-…`.
+
+## Korrektur 11.12. (Nutzer)
+
+- Nummern **K1–K8** unten auf dem Boden (von unten lesbar) und an der Vorderkante. K1 entfällt ab Schritt 72 (dort hängt der Schubladen-Turm).

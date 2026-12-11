@@ -255,3 +255,60 @@ export function luftWerte() {
     });
   });
 }
+
+/** Nummern-Schild (matt, wie ein gedrucktes Etikett) – z. B. „F1“ für Klappfach 1. */
+const schildCache = new Map();
+export function nummernSchild(text, farbe = '#f2b632') {
+  const key = `${text}|${farbe}`;
+  if (schildCache.has(key)) return schildCache.get(key);
+  const c = document.createElement('canvas'); c.width = 128; c.height = 96;
+  const g = c.getContext('2d');
+  rund(g, 0, 0, 128, 96, 18, '#15171c');
+  rund(g, 6, 6, 116, 84, 14, farbe);
+  g.font = 'bold 58px sans-serif'; g.fillStyle = '#15171c'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 64, 52);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.25 });
+  schildCache.set(key, m);
+  return m;
+}
+
+/** Meeting (Videokonferenz, quer): 3 Personen + großes Bild der Kamera unten (Werkfläche von oben). */
+export function meeting() {
+  return bild('meeting', 1024, 640, (g, w, h) => {
+    g.fillStyle = '#1b1d22'; g.fillRect(0, 0, w, h);
+    // großes Bild: Werkfläche von oben (Schneidmatte, Platine, Hände)
+    rund(g, 16, 16, 700, 540, 14, '#2f8f5b');
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2;
+    for (let x = 36; x < 716; x += 40) { g.beginPath(); g.moveTo(x, 16); g.lineTo(x, 556); g.stroke(); }
+    for (let y = 36; y < 556; y += 40) { g.beginPath(); g.moveTo(16, y); g.lineTo(716, y); g.stroke(); }
+    rund(g, 250, 190, 230, 150, 8, '#1d5c2e'); for (let i = 0; i < 6; i++) rund(g, 270 + i * 34, 215, 22, 30, 3, '#111');
+    rund(g, 120, 360, 150, 70, 30, '#e0b08c'); rund(g, 470, 320, 160, 70, 30, '#d9a47f');
+    rund(g, 28, 520, 330, 28, 8, 'rgba(0,0,0,0.55)'); g.font = 'bold 18px sans-serif'; g.fillStyle = '#fff'; g.fillText('● Kamera unten – Werkfläche', 40, 540);
+    // Teilnehmer rechts
+    [['Alex', '#5865f2'], ['Lena', '#eb459e'], ['Tom', '#3ba55d']].forEach(([n, f], i) => {
+      rund(g, 732, 16 + i * 182, 276, 170, 12, '#2b2e36');
+      g.fillStyle = f; g.beginPath(); g.arc(870, 86 + i * 182, 42, 0, 7); g.fill();
+      g.font = '18px sans-serif'; g.fillStyle = '#e8eaf0'; g.fillText(n, 746, 172 + i * 182);
+    });
+    // Leiste unten
+    rund(g, 300, 572, 424, 52, 26, '#2b2e36');
+    ['#3ba55d', '#e8eaf0', '#e8eaf0', '#ed4245'].forEach((f, i) => { g.fillStyle = f; g.beginPath(); g.arc(350 + i * 108, 598, 16, 0, 7); g.fill(); });
+  });
+}
+
+/** Handy quer: Video-Tutorial (Lötkurs) mit Fortschrittsbalken. */
+export function tutorial() {
+  return bild('tutorial', 640, 300, (g, w, h) => {
+    g.fillStyle = '#0d0f12'; g.fillRect(0, 0, w, h);
+    const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, '#3a4048'); v.addColorStop(1, '#1d2126');
+    g.fillStyle = v; g.fillRect(0, 0, w, h);
+    rund(g, 120, 90, 400, 160, 10, '#1d5c2e');
+    for (let i = 0; i < 8; i++) rund(g, 160 + i * 42, 120, 26, 36, 3, '#111');
+    g.strokeStyle = '#c9c9c9'; g.lineWidth = 10; g.beginPath(); g.moveTo(620, 20); g.lineTo(380, 150); g.stroke();
+    g.fillStyle = '#ffcf6b'; g.beginPath(); g.arc(380, 150, 9, 0, 7); g.fill();
+    rund(g, 14, 14, 250, 34, 8, 'rgba(0,0,0,0.55)'); g.font = 'bold 20px sans-serif'; g.fillStyle = '#fff'; g.fillText('Tutorial: SMD löten – Teil 3', 24, 38);
+    g.fillStyle = 'rgba(255,255,255,0.3)'; g.fillRect(20, 278, 600, 6); g.fillStyle = '#ff3b3b'; g.fillRect(20, 278, 260, 6);
+    g.beginPath(); g.arc(280, 281, 9, 0, 7); g.fill();
+  });
+}

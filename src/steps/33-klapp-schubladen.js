@@ -2,6 +2,7 @@
 // lösen → fallen etwas runter → hängen 45° schräg → hochklappen = zu.
 // Spezifikation: docs/schritte/33-klapp-schubladen.md (Korrektur 11.12.: überall statt nur Seitenteil)
 import { SICHTBAR } from './04-platte-zarge.js';
+import { nummernSchild } from './_bildschirme.js';
 
 // [id, x0, x1, z0, z1, achse, boden]  achse 'z' = Scharnier hinten, Vorderkante fällt zu dir (Hauptplatte)
 //                                       achse 'x' = Scharnier außen links, Innenkante fällt zu dir (Seitenteil)
@@ -72,7 +73,7 @@ export default {
       }
       if (p > 0.25) minWinkel = Math.min(minWinkel, Math.round(THREE.MathUtils.radToDeg(a)));
 
-      const g = ctx.group(id, { name: `Klapp-Schublade ${i + 1} (${achse === 'z' ? 'Hauptplatte' : 'Seitenteil'})`, masse: `${x1 - x0} × ${HOEHE} × ${z1 - z0} mm, kippt bis 45°`, material: 'walnuss + birke' });
+      const g = ctx.group(id, { name: `Klapp-Schublade K${i + 1} (${achse === 'z' ? 'Hauptplatte' : 'Seitenteil'})`, masse: `${x1 - x0} × ${HOEHE} × ${z1 - z0} mm, kippt bis 45°`, material: 'walnuss + birke' });
       // Gelenk: lokal läuft die Schublade entlang +u (Kipprichtung), Breite entlang w
       const gelenk = new THREE.Group();
       if (achse === 'z') {
@@ -92,6 +93,11 @@ export default {
       const scharnier = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, Math.max(10, B - 20), 12), ctx.mat('alu'));
       scharnier.rotation.x = Math.PI / 2; scharnier.userData.partId = id;
       gelenk.add(scharnier);
+      // Nummer K1…K8 (Korrektur 11.12.): unten auf dem Boden (von unten lesbar) + an der Vorderkante
+      const nrU = new THREE.Mesh(new THREE.PlaneGeometry(54, 40), nummernSchild(`K${i + 1}`, '#7fd3ff'));
+      nrU.rotation.set(Math.PI / 2, 0, achse === 'z' ? Math.PI / 2 : 0); nrU.position.set(L - 50, -HOEHE - 0.8, 0); nrU.userData.partId = id; gelenk.add(nrU);
+      const nrV = new THREE.Mesh(new THREE.PlaneGeometry(32, 24), nummernSchild(`K${i + 1}`, '#7fd3ff'));
+      nrV.rotation.y = Math.PI / 2; nrV.position.set(L + 0.8, -HOEHE / 2 + 2, 0); nrV.userData.partId = id; gelenk.add(nrV);
       // fest an der Platte: Push-Verriegelung an der Fallkante
       const v = new THREE.Vector3(L - 14, 3, 0).applyEuler(new THREE.Euler(0, gelenk.rotation.y, 0, 'YXZ')).add(new THREE.Vector3(gelenk.position.x, U + 36, gelenk.position.z));
       mesh(g, id, 18, 6, 18, v.x, U + 37, v.z, 'kunststoff_schwarz');

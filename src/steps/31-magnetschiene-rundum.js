@@ -21,11 +21,30 @@ function kantenGruppe(THREE, achse, flaeche, mitte, aussen) {
   return g;
 }
 
+/** Kanten der unteren Platte (Kontur aus Schritt 26), an denen die Schiene läuft. */
+export const KANTEN_UNTEN = [
+  { achse: 'x', flaeche: 1800, von: -400, bis: 1012, aussen: '+z' },                      // vorne
+  { achse: 'z', flaeche: 1000, von: 1138, bis: 1800, aussen: '+x' },                      // rechts
+  { achse: 'x', flaeche: 1150, von: 450, bis: 1012, aussen: '-z' },                       // hinten rechts
+  { achse: 'z', flaeche: 450, von: 1150, bis: 1200, aussen: '-x' },                       // Kerbe Kabel
+  { achse: 'x', flaeche: 1200, von: 60, bis: 462, aussen: '-z' },
+  { achse: 'x', flaeche: 1200, von: -462, bis: -60, aussen: '-z' },
+  { achse: 'z', flaeche: -450, von: 1150, bis: 1200, aussen: '+x' },
+  { achse: 'x', flaeche: 1150, von: -912, bis: -450, aussen: '-z' },                      // hinten links
+  { achse: 'z', flaeche: -900, von: 1150, bis: 1400, aussen: '-x' },                      // links (bis Airbrush-Schlauch)
+  { achse: 'x', flaeche: 1500, von: -912, bis: -850, aussen: '-z' },                      // Ausschnitt Seitenteil
+  { achse: 'z', flaeche: -850, von: 1488, bis: 2412, aussen: '-x' },
+  { achse: 'x', flaeche: 2400, von: -912, bis: -850, aussen: '+z' },
+  { achse: 'z', flaeche: -900, von: 2400, bis: 2812, aussen: '-x' },
+  { achse: 'x', flaeche: 2800, von: -900, bis: -388, aussen: '+z' },                      // Stirnseite
+  { achse: 'z', flaeche: -400, von: 1812, bis: 2800, aussen: '+x' },                      // Innenkante
+];
+
 /**
  * Schienen-Abschnitte als EIN Teil. kanten: [{ achse: 'x'|'z', flaeche, von, bis, aussen: '+z'|'-z'|'+x'|'-x', nurOben }]
  * achse = Richtung, entlang der die Kante läuft. nurOben: nur Lippe oben + Stahlstreifen auf der Plattenkante (über Klappen).
  */
-function schieneRundum(ctx, id, name, y0, y1, kanten) {
+export function schieneRundum(ctx, id, name, y0, y1, kanten) {
   const { THREE } = ctx;
   const lang = kanten.reduce((a, k) => a + k.bis - k.von, 0);
   const g = ctx.group(id, { name, masse: `${lang} lang gesamt, ${y1 - y0} hoch, Lippen ${LIPPE.h} × ${LIPPE.vor}`, material: 'walnuss (Lippen) + Stahl' });
@@ -53,7 +72,7 @@ function schieneRundum(ctx, id, name, y0, y1, kanten) {
 function schieneAufKlappe(ctx, fachId) {
   const { THREE } = ctx;
   ctx.update(fachId, (obj) => {
-    const gelenk = obj.children.find((c) => c.isGroup);
+    const gelenk = obj.children.find((c) => c.userData.gelenk) ?? obj.children.find((c) => c.isGroup);
     const klappe = gelenk.children[0];
     const b = klappe.geometry.parameters.width;
     const zh = klappe.geometry.parameters.height + 1;                      // 40 mm Klappenhöhe
@@ -63,6 +82,8 @@ function schieneAufKlappe(ctx, fachId) {
     };
     add(b, zh - LIPPE.h, STAHL, LIPPE.h + (zh - LIPPE.h) / 2, STAHL / 2, 'stahl_schwarz');
     add(b, LIPPE.h, LIPPE.vor, LIPPE.h / 2, LIPPE.vor / 2, 'walnuss');
+    const nr = gelenk.children.find((c) => c.userData.nummer);              // Nummer F1…F4 auf die Stahlschiene
+    if (nr) { nr.position.set(0, LIPPE.h + (zh - LIPPE.h) / 2, STAHL + 0.8); nr.scale.setScalar(Math.min(1, (zh - LIPPE.h - 2) / 27)); }
   });
 }
 
@@ -193,23 +214,7 @@ export default {
     schieneAufKlappe(ctx, KLAPPE_SEITE[0]);
 
     // ---------- untere Platte: rundum (Kontur aus Schritt 26)
-    const kU = [
-      { achse: 'x', flaeche: 1800, von: -400, bis: 1012, aussen: '+z' },                      // vorne
-      { achse: 'z', flaeche: 1000, von: 1138, bis: 1800, aussen: '+x' },                      // rechts
-      { achse: 'x', flaeche: 1150, von: 450, bis: 1012, aussen: '-z' },                       // hinten rechts
-      { achse: 'z', flaeche: 450, von: 1150, bis: 1200, aussen: '-x' },                       // Kerbe Kabel
-      { achse: 'x', flaeche: 1200, von: 60, bis: 462, aussen: '-z' },
-      { achse: 'x', flaeche: 1200, von: -462, bis: -60, aussen: '-z' },
-      { achse: 'z', flaeche: -450, von: 1150, bis: 1200, aussen: '+x' },
-      { achse: 'x', flaeche: 1150, von: -912, bis: -450, aussen: '-z' },                      // hinten links
-      { achse: 'z', flaeche: -900, von: 1150, bis: 1400, aussen: '-x' },                      // links (bis Airbrush-Schlauch)
-      { achse: 'x', flaeche: 1500, von: -912, bis: -850, aussen: '-z' },                      // Ausschnitt Seitenteil
-      { achse: 'z', flaeche: -850, von: 1488, bis: 2412, aussen: '-x' },
-      { achse: 'x', flaeche: 2400, von: -912, bis: -850, aussen: '+z' },
-      { achse: 'z', flaeche: -900, von: 2400, bis: 2812, aussen: '-x' },
-      { achse: 'x', flaeche: 2800, von: -900, bis: -388, aussen: '+z' },                      // Stirnseite
-      { achse: 'z', flaeche: -400, von: 1812, bis: 2800, aussen: '+x' },                      // Innenkante
-    ];
+    const kU = KANTEN_UNTEN;
     ctx.replace('magnetschiene-unten', () => schieneRundum(ctx, 'magnetschiene-unten', 'Magnetschiene untere Platte (rundum)', Yu, Y, kU));
     const lo = Math.round(ctx.get('magnetschiene-oben').userData.laenge / 10), lu = Math.round(ctx.get('magnetschiene-unten').userData.laenge / 10);
 

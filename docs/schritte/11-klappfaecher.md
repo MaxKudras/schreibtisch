@@ -26,3 +26,11 @@ Regler `faecher` 0–90°.
 
 - „Vorne“ beim Seitenteil = Stirnseite (Z 2800), weil an der Innenkante schon die Magnetschiene sitzt.
 - Anzahl/Breite der Fächer, Fachtiefe 22 cm, nutzbare Höhe 3 cm – angenommen (Hohlraum ist nur 4 cm).
+
+## Korrektur 11.12. (Nutzer)
+
+> „nummeriere alle Klappschubladen und Klappfächer, und was machen die Klappfächer denn, irgendwie passiert nichts, wenn ich draufdrücke“
+
+- Ursache: Die Klappe ist nur 4 cm hoch und klappt nach unten – man sah fast keinen Unterschied.
+- Jetzt fährt beim Öffnen die Schale 16 cm nach vorne heraus (mit Inhalt: Stifte, USB-Sticks, Notizblock).
+- Nummern **F1–F4** auf den Klappen (auf der Magnetschiene).
