@@ -58,6 +58,7 @@ import getraenke from './54-getraenke.js';
 import handballenauflage from './55-handballenauflage.js';
 import monitorlichtMehr from './56-monitorlicht-mehr.js';
 import arbeitsleuchte from './57-arbeitsleuchte.js';
+import smarthomePanel from './58-smarthome-panel.js';
 
 export const steps = [
   raum,
@@ -118,4 +119,5 @@ export const steps = [
   handballenauflage,
   monitorlichtMehr,
   arbeitsleuchte,
+  smarthomePanel,
 ];
