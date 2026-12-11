@@ -13,14 +13,14 @@
 
 | ID | Teil | Lage | Quelle |
 |---|---|---|---|
-| `muell-einwurf-oben` | Einwurf Ø 110 in der oberen Hauptplatte | Mitte X 850, Z 1250 | „auf der oberen Platte ein Loch“ – Lage angenommen |
-| `muellroehre` | Teleskop-Röhre (3 Stufen Ø 100/90/80) von der oberen Platte bis zur unteren; darunter feste Röhre Ø 110 durch die untere Platte bis in den Eimer | X 850, Z 1250 | „Röhre … geht … durch die untere Tischplatte“ |
-| `muell-einwurf-unten` | zweiter Einwurf Ø 100 in der unteren Platte + Rutsche in denselben Eimer | Mitte X 850, Z 1450 | „bei der unteren Tischplatte auch … ein Loch“ |
-| `muelleimer` | Eimer ca. 20 l, 170 × 380 × 330 | in der rechten Box, X 770…940, Z 1150…1480, Y 30…410 | „kleiner Mülleimer“ – Größe/Lage angenommen |
+| `muell-einwurf-oben` | Einwurf Ø 110 in der oberen Hauptplatte | Mitte X 850, Z 1500 (vor dem Seitenmonitor) | „auf der oberen Platte ein Loch“ – Lage angenommen |
+| `muellroehre` | Teleskop-Röhre (3 Stufen Ø 100/90/80) von der oberen Platte bis zur unteren; darunter feste Röhre Ø 110 durch die untere Platte bis in den Eimer | X 850, Z 1500 | „Röhre … geht … durch die untere Tischplatte“ |
+| `muell-einwurf-unten` | zweiter Einwurf Ø 100 in der unteren Platte + Rutsche in denselben Eimer | Mitte X 850, Z 1280 | „bei der unteren Tischplatte auch … ein Loch“ |
+| `muelleimer` | Eimer ca. 24 l, 170 × 380 × 380 | in der rechten Box, X 770…940, Z 1220…1600, Y 30…410 | „kleiner Mülleimer“ – Größe/Lage angenommen |
 | `unterplatte` | + 2 runde Löcher (Ø 110 / Ø 100) | | Folge |
 
 ## Offene Fragen / Annahmen
 
-- Lage rechts hinten (über der rechten Box) und Eimer in der Box angenommen; Box braucht vorne eine Tür/Auszug (Aufgabe 15).
+- Lage rechts (über der rechten Box; nach Schritt 13 vor den Seitenmonitor gerückt) und Eimer in der Box angenommen; Box braucht vorne eine Tür/Auszug (Aufgabe 15).
 - Teleskop-Röhre wie die Säulen dargestellt; bei 71,5 cm steckt sie fast ganz in der festen Röhre.
 - Das obere Loch ist als Einwurfring gezeichnet.

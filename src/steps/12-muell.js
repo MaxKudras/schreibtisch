@@ -4,21 +4,21 @@ import { PLATTE } from './04-platte-zarge.js';
 import { baueUnterplatte, UNTERPLATTE } from './05-unterplatte-boxen.js';
 import { SAEULEN_NEU, UNTERPLATTE_KONTUR, UNTERPLATTE_NOTIZ } from './06-unterplatte-kuerzen.js';
 
-const OBEN = { x: 850, z: 1250, r: 55 };
-const UNTEN = { x: 850, z: 1450, r: 50 };
-const EIMER = { x0: 770, x1: 940, y0: 30, y1: 410, z0: 1150, z1: 1480 };
+const OBEN = { x: 850, z: 1500, r: 55 };
+const UNTEN = { x: 850, z: 1280, r: 50 };
+const EIMER = { x0: 770, x1: 940, y0: 30, y1: 410, z0: 1220, z1: 1600 };
 
 export default {
   titel: 'Müll-Einwurf mit Röhre',
   kurz: 'Loch in der oberen Platte → Röhre, die bei jeder Höhe passt → durch die untere Platte → Eimer; zweites Loch unten.',
   beschreibung: [
-    'Oben rechts hinten ein Einwurf für trockenen Müll (Papier, Plastik).',
+    'Oben rechts ein Einwurf für trockenen Müll (Papier, Plastik).',
     'Eine Teleskop-Röhre verbindet ihn mit dem Eimer – sie fährt mit der Platte mit, auch im Stehen fällt der Müll richtig.',
     'Die Röhre geht durch die untere Platte in einen Eimer in der rechten Box.',
     'Die untere Platte hat einen eigenen Einwurf daneben; eine Rutsche führt in denselben Eimer.',
   ],
   offeneFragen: [
-    'Lage rechts hinten (über der rechten Box) und Eimer in der Box (~20 l) angenommen – woanders?',
+    'Lage rechts (über der rechten Box, vor dem Seitenmonitor) und Eimer in der Box (~20 l) angenommen – woanders?',
     'Die Box braucht vorne eine Tür/einen Auszug für den Eimer – kommt mit Aufgabe 15.',
   ],
   ansicht: { parameter: { tischhoehe: 1100 } },
@@ -61,7 +61,7 @@ export default {
     ]));
     const einwurf = ring('muell-einwurf-unten', UNTEN.r, Y, UNTEN.x, UNTEN.z);
     // Rutsche schräg vom unteren Einwurf in den Eimer
-    const von = new THREE.Vector3(UNTEN.x, Y - 40, UNTEN.z), bis = new THREE.Vector3(UNTEN.x, EIMER.y1 - 10, UNTEN.z - 60);
+    const von = new THREE.Vector3(UNTEN.x, Y - 40, UNTEN.z), bis = new THREE.Vector3(UNTEN.x, EIMER.y1 - 10, UNTEN.z + 60);
     const rutsche = new THREE.Mesh(new THREE.CylinderGeometry(45, 45, von.distanceTo(bis), 24, 1, true), ctx.mat('kunststoff_schwarz'));
     rutsche.position.copy(von.clone().add(bis).multiplyScalar(0.5));
     rutsche.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), von.clone().sub(bis).normalize());
@@ -75,9 +75,9 @@ export default {
     // --- Maße + Markierungen
     ctx.dim('mass-roehre', { from: [OBEN.x + 90, Y, OBEN.z], to: [OBEN.x + 90, H - PLATTE, OBEN.z], label: `Röhre ${Math.round(L / 10)} cm` });
     ctx.dim('mass-einwurf-abstand', { from: [OBEN.x, Y + 10, OBEN.z], to: [UNTEN.x, Y + 10, UNTEN.z], label: '200 mm' });
-    ctx.hinweis('Müll-Einwurf in der oberen Platte.', [OBEN.x, H, OBEN.z], { details: ['Ø 110 mm, X 850, Z 1250 (rechts hinten, Lage angenommen).'] });
+    ctx.hinweis('Müll-Einwurf in der oberen Platte.', [OBEN.x, H, OBEN.z], { details: ['Ø 110 mm, X 850, Z 1500 (rechts, vor dem Seitenmonitor; Lage angenommen).'] });
     ctx.hinweis('Teleskop-Röhre – passt bei jeder Tischhöhe.', [OBEN.x - 50, (Y + H) / 2, OBEN.z], { masse: ['mass-roehre'], details: ['3 Stufen wie die Säulen, steckt bei 71,5 cm fast ganz in der festen Röhre.'] });
-    ctx.hinweis('Eigener Einwurf in der unteren Platte (Rutsche in denselben Eimer).', [UNTEN.x, Y, UNTEN.z], { masse: ['mass-einwurf-abstand'], details: ['Ø 100 mm, X 850, Z 1450.'] });
-    ctx.hinweis('Mülleimer (~20 l) in der rechten Box.', [EIMER.x0, 300, EIMER.z1], { details: ['170 × 380 × 330 mm – Box bekommt vorne eine Tür (Aufgabe 15).'] });
+    ctx.hinweis('Eigener Einwurf in der unteren Platte (Rutsche in denselben Eimer).', [UNTEN.x, Y, UNTEN.z], { masse: ['mass-einwurf-abstand'], details: ['Ø 100 mm, X 850, Z 1280.'] });
+    ctx.hinweis('Mülleimer (~20 l) in der rechten Box.', [EIMER.x0, 300, EIMER.z1], { details: ['170 × 380 × 380 mm – Box bekommt vorne eine Tür (Aufgabe 15).'] });
   },
 };
