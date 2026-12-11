@@ -17,6 +17,8 @@ const defs = {
   kunststoff_schwarz: { color: 0x1c1c1f, roughness: 0.55, metalness: 0.0 },
   kunststoff_weiss:   { color: 0xf2f2f0, roughness: 0.5,  metalness: 0.0 },
   filz_grau:    { color: 0x7d7f84, roughness: 0.95, metalness: 0.0 },
+  filz_dunkel:  { color: 0x3a3c41, roughness: 0.97, metalness: 0.0 },
+  gummi:        { color: 0x2a2b2e, roughness: 0.9,  metalness: 0.0 },
   glas:         { color: 0xbfd8e8, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.3 },
   bildschirm:   { color: 0x0b0d12, roughness: 0.2,  metalness: 0.1 },
   bildschirm_an: { color: 0x22406a, roughness: 0.15, metalness: 0.1, emissive: 0x2d5a96, emissiveIntensity: 0.9 },

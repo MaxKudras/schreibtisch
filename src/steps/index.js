@@ -34,6 +34,7 @@ import bedienung from './30-bedienung.js';
 import schieneRundum from './31-magnetschiene-rundum.js';
 import organizer from './32-organizer.js';
 import klappSchubladen from './33-klapp-schubladen.js';
+import pc from './34-pc.js';
 
 export const steps = [
   raum,
@@ -70,4 +71,5 @@ export const steps = [
   schieneRundum,
   organizer,
   klappSchubladen,
+  pc,
 ];
