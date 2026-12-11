@@ -65,6 +65,7 @@ import dokumentenhalter from './61-dokumentenhalter.js';
 import miniRegal from './62-mini-regal.js';
 import luftqualitaet from './63-luftqualitaet.js';
 import fussHaengematte from './64-fuss-haengematte.js';
+import skadisErgaenzung from './65-skadis-ergaenzung.js';
 
 export const steps = [
   raum,
@@ -132,4 +133,5 @@ export const steps = [
   miniRegal,
   luftqualitaet,
   fussHaengematte,
+  skadisErgaenzung,
 ];
