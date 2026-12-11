@@ -83,6 +83,7 @@ import handyTutorial from './79-handy-tutorial.js';
 import neonWeg from './80-neon-weg.js';
 import stuhl from './81-stuhl.js';
 import lautsprecherNeu from './82-lautsprecher-neu.js';
+import eckRegalL from './83-eck-regal-l.js';
 
 export const steps = [
   raum,
@@ -168,4 +169,5 @@ export const steps = [
   neonWeg,
   stuhl,
   lautsprecherNeu,
+  eckRegalL,
 ];
