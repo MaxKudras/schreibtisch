@@ -18,10 +18,11 @@ const ZARGE = 20;
 
 // Neue Säulenpositionen: alle 5 cm nach hinten – Hauptteil Richtung Wand, Seitenteil Richtung Außenkante links
 // (die Ecksäule links beides); das Bein des Seitenteils wandert außerdem mit dem kürzeren Seitenteil (−20 cm).
+// Korrektur 11.12. (2): Bein Seitenteil steht in einer Linie mit dem linken Hauptbein (X −750) – vorher X −600.
 export const SAEULEN_NEU = {
   'saeule-links': { x: -750, z: 1350, name: 'Hubsäule links' },
   'saeule-rechts': { x: 700, z: 1350, name: 'Hubsäule rechts' },
-  'saeule-vorne': { x: -600, z: 2500, name: 'Hubsäule vorne (Seitenteil)' },
+  'saeule-vorne': { x: -750, z: 2500, name: 'Hubsäule vorne (Seitenteil)' },
 };
 
 /** Kontur der unteren Platte seit diesem Schritt (X, Z) – von späteren Schritten wiederverwendet. */
@@ -38,7 +39,8 @@ export default {
   beschreibung: [
     'Seitenteil (oben UND unten) nicht mehr 1,20 m, sondern 1 m lang – Vorderkante jetzt bei 2,80 m statt 3,00 m.',
     'Alle Beine 5 cm nach hinten: Hauptbeine Richtung Wand (Säulenmitte 35 cm hinter der Hinterkante), beim Seitenteil „hinten“ = Außenkante links. Die Ecksäule links wandert beides.',
-    'Das Bein des Seitenteils wandert außerdem mit dem kürzeren Seitenteil 20 cm zurück und steht 20 cm vom rechten Rand (Innenkante) – Korrektur 11.12.',
+    'Das Bein des Seitenteils wandert mit dem kürzeren Seitenteil 20 cm zurück und steht in einer Linie mit dem linken Hauptbein (X −750) – Korrektur 11.12.',
+    'Die beiden Hauptbeine stehen in einer Linie (Z 1350); linkes Hauptbein und Bein Seitenteil ebenfalls (X −750). Direkt unter der Platte verbindet ein Träger das Bein des Seitenteils mit dem linken Hauptbein.',
     'Kleine Box gedreht: Wer zum Seitenteil gedreht sitzt, hat 40 cm Front vor sich (Homelab + Schubladen), die Box geht 60 cm tief. Der Fuß zeigt zu dieser Person.',
     'Zwischen der linken Hauptbox und der kleinen Box ist die untere Platte an der Außenkante 15 cm tief ausgeschnitten.',
     'Der Träger zwischen den Beinen des L sitzt jetzt wie die Traverse direkt hinter der Blende an der Außenkante links.',
@@ -49,6 +51,7 @@ export default {
   ],
   offeneFragen: [
     'Rechte Hauptsäule nur Richtung Wand verschoben (nicht nach rechts) – richtig?',
+    'Bein Seitenteil auf X −750 gerückt (statt linkes Hauptbein auf −600): dort ist links Platz in der Box, das Rack weicht aus. Der Außenrahmen-Träger bleibt zusätzlich.',
     'Träger Seitenteil im gleichen Profil wie die Traverse (60 × 50 mm) angenommen; ragt wie sie 20 mm unter die Blende.',
     'Fuß Seitenteil 56 cm, liegt in der 60-cm-Box (Säule nicht ganz mittig auf dem Fuß). Schlitze 10 cm und Kabelbereich 20 cm × 90 cm (zwischen den Boxen) sind angenommen – Kabelweg selbst kommt in Aufgabe 3.',
   ],
@@ -74,6 +77,8 @@ export default {
     ctx.replace('konsole-vorne', () => ctx.box('konsole-vorne', { size: [560, KONSOLE, 60], from: [-1000 + ZARGE, konsoleY, zV - 30], material: stahl, name: 'Konsole Säule vorne' }));
     // Träger zwischen den Beinen des L: wie die Traverse hinten an die Außenkante (direkt hinter der Blende)
     ctx.replace('traeger-seite', () => ctx.box('traeger-seite', { size: [TRAVERSE.t, TRAVERSE.y, zV - 30 - TRAVERSE_HINTEN], from: [-1000 + ZARGE, unterPlatte - TRAVERSE.y, TRAVERSE_HINTEN], material: stahl, name: 'Träger Seitenteil (Außenkante)' }));
+    // Verbindung Bein Seitenteil ↔ linkes Hauptbein: Träger direkt unter der Platte, in Linie mit der Konsole links
+    ctx.box('traeger-beine', { size: [50, KONSOLE, zV - 30 - 1750], from: [xL - 25, konsoleY, 1750], material: stahl, name: 'Träger Bein Seitenteil ↔ Bein links' });
     ctx.replace('fuss-links', () => ctx.box('fuss-links', { size: [70, FUSS, 700], from: [xL - 35, 0, 1000], material: stahl, radius: 4, name: 'Fuß links' }));
     ctx.replace('fuss-rechts', () => ctx.box('fuss-rechts', { size: [70, FUSS, 700], from: [665, 0, 1000], material: stahl, radius: 4, name: 'Fuß rechts' }));
     // Fuß zeigt zur Person, die zum Seitenteil gedreht sitzt (quer, entlang X), liegt komplett in der Box
@@ -100,13 +105,15 @@ export default {
     ctx.dim('mass-box-seite', { from: [-1000, 300, SEITE_ENDE + 40], to: [-400, 300, SEITE_ENDE + 40], label: 'Box 600 tief' });
     ctx.dim('mass-box-seite-breit', { from: [-370, 300, SEITE_ENDE - 400], to: [-370, 300, SEITE_ENDE], label: '400 breit' });
     ctx.dim('mass-schlitz-links', { from: [-1000, Y + 8, 2700], to: [SCHLITZ_LINKS, Y + 8, 2700], label: '100 mm' });
-    ctx.dim('mass-saeule-aussen', { from: [-1000, Y + 8, 2400], to: [S['saeule-vorne'].x, Y + 8, 2400], label: '400 mm' });
-    ctx.dim('mass-saeule-innen', { from: [S['saeule-vorne'].x, Y + 8, 2400], to: [-400, Y + 8, 2400], label: '200 mm' });
+    ctx.dim('mass-saeule-aussen', { from: [-1000, Y + 8, 2400], to: [S['saeule-vorne'].x, Y + 8, 2400], label: '250 mm' });
+    ctx.dim('mass-saeule-innen', { from: [S['saeule-vorne'].x, Y + 8, 2400], to: [-400, Y + 8, 2400], label: '350 mm' });
+    ctx.dim('mass-beine-linie', { from: [xL, konsoleY - 10, S['saeule-links'].z], to: [xL, konsoleY - 10, zV], label: 'Bein links ↔ Bein Seitenteil: eine Linie (X −750)' });
     ctx.dim('mass-saeule-hinten', { from: [850, Y + 8, 1000], to: [850, Y + 8, S['saeule-rechts'].z], label: '350 mm' });
 
     // --- Markierungen
     ctx.hinweis('Seitenteil oben + unten jetzt 1 m lang (vorher 1,20 m).', [-700, Y, SEITE_ENDE - 60], { masse: ['mass-tiefe-seite', 'mass-unten-seite', 'mass-breite-seite'], details: ['Oben: Platte 600 × 1000 mm, Vorderkante Z 2800 (vorher 3000).', 'Unten: gleiche Länge, Blende läuft mit.'] });
-    ctx.hinweis('Bein Seitenteil: mit dem Seitenteil 20 cm zurück; 20 cm vom rechten Rand (Innenkante).', [-600, BOX_H / 2, SEITE_ENDE - 300], { masse: ['mass-saeule-aussen', 'mass-saeule-innen'], details: ['Säulenmitte X −600, Z 2500 (vorher X −700, Z 2700).', 'Abstand zum rechten Rand (Innenkante) 200 mm, zur linken Außenkante 400 mm.'] });
+    ctx.hinweis('Bein Seitenteil in einer Linie mit dem linken Hauptbein (X −750).', [-750, BOX_H / 2, SEITE_ENDE - 300], { masse: ['mass-saeule-aussen', 'mass-saeule-innen', 'mass-beine-linie'], details: ['Säulenmitte X −750, Z 2500 (vorher X −700, Z 2700; dann −600).', 'Abstand zur linken Außenkante 250 mm, zum rechten Rand 350 mm – wie das linke Hauptbein.'] });
+    ctx.hinweis('Träger direkt unter der Platte: Bein Seitenteil ↔ linkes Hauptbein.', [-750, konsoleY - 20, 2100], { masse: ['mass-beine-linie'], details: ['50 × 30 mm Stahl, X −775…−725, Z 1750…2470 – verlängert die Konsole links bis zur Konsole des Seitenteils.', 'Liegt im Hohlraum (wie die Konsolen) → stößt bei keiner Höhe an die untere Platte.', 'Der Rahmen an der Außenkante bleibt (an ihm hängen Whiteboard + SKÅDIS).'] });
     ctx.hinweis('Hauptbeine 5 cm Richtung Wand; Ecksäule links zusätzlich 5 cm zur Außenkante.', [700, Y + 250, S['saeule-rechts'].z], { masse: ['mass-saeule-hinten'], details: ['Rechts: X 700, Z 1350 (vorher 1400).', 'Ecksäule links: X −750, Z 1350 (vorher −700 / 1400).', 'Abstand Säulenmitte ↔ Hinterkante 350 mm.'] });
     ctx.hinweis('10 cm Schlitz über die ganze Breite – Platz für die Traverse zwischen den Beinen.', [550, Y, 1050], { masse: ['mass-schlitz'], details: ['Schlitz Z 1000…1100 über die ganze Breite.', 'Traverse 60 × 50 mm liegt bei Z 1020…1070 – auch bei 71,5 cm Tischhöhe kein Kontakt.'] });
     ctx.hinweis('Zwischen den Boxen 20 cm frei – Platz für die Kabelführung nach unten.', [150, Y, 1150], { masse: ['mass-kabel-tiefe', 'mass-kabel-breite'], details: ['Frei: X −450…450, Z 1000…1200 (900 × 200 mm).', 'Hier kommt in Aufgabe 3 die Kabelführung durch.'] });

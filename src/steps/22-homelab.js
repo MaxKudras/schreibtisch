@@ -5,22 +5,23 @@ import { UNTERPLATTE } from './05-unterplatte-boxen.js';
 
 const K = { x0: -1000, x1: -400, z0: 2400, z1: 2800, y1: UNTERPLATTE.BOX_H };
 const W = 18, SCHAUM = 20;
-// Rack links (zum Tischende, Z+), hinter der Säule (X −645…−555), weil die Säule mitten in der 40-cm-Front steht
-const R = { x0: -935, x1: -675, z0: 2505, z1: 2782, y0: 48, he: 44.45, n: 9 };
+// Rack links (zum Tischende, Z+), direkt hinter dem Glas. Korrektur 11.12.: Säule steht jetzt bei X −750 (in Linie mit dem
+// linken Hauptbein), also hinten im Schrank – Rack und Schubladen rücken nach vorne an die Front.
+const R = { x0: -690, x1: -430, z0: 2522, z1: 2780, y0: 48, he: 44.45, n: 9 };
 const TRENN = 2500;                 // links davon (Z > 2500) Glas + Rack, rechts (Z < 2500) Schubladen
-const SCH = { x0: -553, z0: K.z0 + W };  // Schubladen vor der Säule
+const SCH = { x0: -690, z0: K.z0 + W };  // Schubladen bis kurz vor die Säule (X −703)
 export default {
   titel: 'Homelab hinter Glas',
   kurz: 'Im kleinen Schrank (40 cm Front) steht links ein 10"-Mini-Rack hinter Glas, rechts daneben schmale Schubladen; innen schallgedämmt.',
   beschreibung: [
     'Die Box unter dem Seitenteil (40 cm Front, 60 cm tief) wird zum Homelab-Schrank – die Front zeigt zur Person, die zum Seitenteil gedreht sitzt.',
     'Links (zum Tischende) ein Custom-10"-Mini-Rack (9 HE) hinter einer Glastür – man sieht die Geräte, hört sie aber kaum.',
-    'Rechts daneben 4 schmale Schubladen (8 cm breit) vor der Säule.',
-    'Das Rack steht hinter der Säule (sie steht mitten in der 40-cm-Front). Innen 2 cm Akustikschaum, kleiner Lüfter hinten.',
+    'Rechts daneben 4 Schubladen (8 cm breit, 29 cm tief) bis kurz vor die Säule.',
+    'Die Säule steht hinten im Schrank (in Linie mit dem linken Hauptbein) – das Rack steht direkt hinter dem Glas. Innen 2 cm Akustikschaum, kleiner Lüfter hinten.',
   ],
   offeneFragen: [
     'Rackgröße (10", 9 HE) und Geräte angenommen – was ist wirklich drin?',
-    'Die Säule steht mitten in der 40-cm-Front: Rack deshalb 25 cm hinter dem Glas, Schubladen nur 8 cm breit und 14 cm tief.',
+    'Seit der Korrektur 11.12. (Säule X −750) steht das Rack direkt hinter dem Glas; Schubladen 29 cm tief.',
     'Lüfter/Kanal ist eine Annahme gegen Hitzestau (Glas + Schaum).',
   ],
   parameter: {
@@ -97,8 +98,8 @@ export default {
     ctx.dim('mass-homelab-schubladen', { from: [K.x1 + 20, 20, SCH.z0], to: [K.x1 + 20, 20, TRENN], label: `${TRENN - SCH.z0} mm` });
     ctx.dim('mass-rack-hoehe', { from: [R.x1 + 15, R.y0, R.z0 - 15], to: [R.x1 + 15, R.y0 + rh, R.z0 - 15], label: `9 HE (${Math.round(rh)} mm)` });
     ctx.hinweis('Glastür links – Geräte sichtbar, aber leise.', [K.x1, 400, 2700], { masse: ['mass-homelab-front'], details: ['Box: 40 cm Front, 60 cm tief.', 'Front zur Person, die zum Seitenteil gedreht sitzt.', 'Innen 20 mm Akustikschaum.'] });
-    ctx.hinweis('Schubladen rechts neben dem Rack.', [K.x1, 250, 2460], { masse: ['mass-homelab-schubladen'], details: ['4 Schubladen, 8 cm breit, 14 cm tief (bis zur Säule).', 'Z. B. USB-Sticks, SD-Karten, Kleinteile fürs Homelab.'] });
-    ctx.hinweis('10"-Mini-Rack mit allen Geräten.', [rxm, R.y0 + rh, rzm], { masse: ['mass-rack-hoehe'], details: ['Patchpanel, Switch, 2 Mini-PCs, NAS, USV (Platzhalter).', 'Steht ganz links, hinter der Säule (25 cm hinter dem Glas).'] });
+    ctx.hinweis('Schubladen rechts neben dem Rack.', [K.x1, 250, 2460], { masse: ['mass-homelab-schubladen'], details: ['4 Schubladen, 8 cm breit, 29 cm tief (bis kurz vor die Säule).', 'Z. B. USB-Sticks, SD-Karten, Kleinteile fürs Homelab.'] });
+    ctx.hinweis('10"-Mini-Rack mit allen Geräten.', [rxm, R.y0 + rh, rzm], { masse: ['mass-rack-hoehe'], details: ['Patchpanel, Switch, 2 Mini-PCs, NAS, USV (Platzhalter).', 'Direkt hinter dem Glas; die Säule steht dahinter (X −750).'] });
     ctx.hinweis('Lüfter + Schalldämpfer (Annahme).', [K.x0 + 80, 520, 2470], { details: ['Gegen Hitzestau hinter Glas und Schaum.'] });
   },
 };

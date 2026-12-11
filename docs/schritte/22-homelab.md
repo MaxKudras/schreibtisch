@@ -36,3 +36,8 @@ Rückfragen: „Breite 40, Tiefe bleibt 60“; links = zum Tischende vorne.
 | `homelab-schublade-1…4` | rechts: Z 2420…2498 (8 cm breit), 15 cm tief bis zur Säule |
 | `homelab-trenn` | Trennwand zwischen Schubladen und Glasbereich |
 | `homelab-luefter` | jetzt hinten rechts hinter der Säule (Ø 80) |
+
+## Korrektur 11.12. (Folge der Säulen-Korrektur in Schritt 6)
+
+Säule Seitenteil jetzt X −750 (hinten im Schrank) → Rack X −690…−430 direkt hinter dem Glas, Z 2522…2780;
+Schubladen + Trennwand reichen bis X −690 (29 cm tief statt 14 cm).

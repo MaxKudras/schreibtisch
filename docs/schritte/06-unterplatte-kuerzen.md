@@ -68,3 +68,20 @@ Rückfrage beantwortet: „Breite 40, Tiefe bleibt 60“.
 | Säule Seitenteil (Mitte) | X −750 (25 cm von der linken Außenkante, 35 cm vom rechten Rand) | **X −600** (20 cm vom rechten Rand = Innenkante X −400, 40 cm von links) |
 | Box Seitenteil | Z 2300…2800 (50 cm Front) | **Z 2400…2800 (40 cm Front)**, weiter 60 cm tief |
 | Fuß Seitenteil | X −990…−430 | unverändert (liegt weiter in der Box, Säule sitzt nicht mittig auf dem Fuß) |
+
+## Korrektur 11.12. (2) – Beine in einer Linie + Träger Bein ↔ Bein
+
+> Erstmal zu den Beinen des höhenverstellbaren Tisches. … dass die beiden Beine der Hauptplatte links und rechts die
+> X-Ebene sind und die linke der Hauptplatte und die linke der Seitenplatte dann die Y-Ebene auf der gleichen Ebene. Ich rede
+> hier über die Tischbeine … die Säulen … sobald die Beine richtig positioniert sind, sollen die verbunden sein. Also genau unter
+> der Platte ist halt immer ein Verbindungsstück … dieses Verbindungsstück muss von der Seitenplatte zum Bein gehen, des linken
+> Hauptbeines.
+
+| Teil | vorher | jetzt |
+|---|---|---|
+| `saeule-vorne` (Mitte) | X −600, Z 2500 | **X −750**, Z 2500 (Linie mit `saeule-links`) |
+| `traeger-beine` (neu) | – | 50 × 30 mm, X −775…−725, Z 1750…2470, direkt unter der Platte (verlängert `konsole-links` bis `konsole-vorne`) |
+| `traeger-seite` | Außenkante | bleibt (Rahmen; daran hängen Whiteboard, SKÅDIS, Künstler-Zubehör) |
+
+Annahme: Das Seitenbein rückt zum Hauptbein (nicht umgekehrt) – links neben dem Hauptbein stehen Drucker und PLA-Box.
+Folge: Homelab-Rack + Schubladen (Schritt 22) rücken nach vorne an die Glasfront.
