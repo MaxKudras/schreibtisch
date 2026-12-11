@@ -93,6 +93,10 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 70 | **Oberer Monitor größer + Monitor-Inhalte** (11.12.) | – | ✅ Korrektur Schritt 27 (40″ 21:9) |
 | 71 | **Regal: Abstände kleiner + 1 Ebene** (11.12.) | – | ✅ Korrektur Schritt 17 |
 | 72 | **Mehr Beinfreiheit (PC, 3D-Drucker umplatzieren)** (11.12., Nutzer überlegt noch) | – | 💡 Vorschläge unten – Entscheidung offen |
+| 73 | **Feinschliff Monitore: oben 10° gekippt, Leiste 45°, alles tiefer + enger; Webcam rechts am Rand; Regal hinter den Monitoren weg** (11.12.) | – | ✅ Korrektur Schritte 13/27/16/30/48/69 + Schritt 71 |
+| 74 | **Seiten-Turm links statt Laufband-Platz: Schubladen/Boxen unten, Regal mit Deko oben, fährt mit** (11.12.) | – | ✅ gebaut (Schritt 72), Laufband rechts verstaut (Korrektur 35) |
+| 75 | **Kabeldurchlässe mit Feder-Klappe am Seitenteil + Kabelkanal + Steckdosenleiste** (11.12.) | – | ✅ gebaut (Schritt 73) – Annahmen in offenen Fragen |
+| 76 | **Aufräumen: Lavalampe weg, Kontrollzentrum aus dem Weg** (11.12.) | – | ✅ gebaut (Schritt 74) – Annahmen in offenen Fragen |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)

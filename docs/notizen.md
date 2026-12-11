@@ -16,3 +16,4 @@ mit Zuordnung zur Aufgabe in `docs/plan.md`. Beim Start einer Aufgabe hier nachs
 | 10.12. | Abstand der Beine zur Kante: Hauptbeine 35 cm zur Hinterkante, Eck-/Seitenbein 25 cm zur linken Außenkante – Nutzer will „alle gleich weit“, Wert noch offen (25 oder 35?) | 1 | ⏳ 11.12.: Seitenbein jetzt 20 cm vom rechten Rand (X −600); Hauptbeine unverändert 35 cm |
 | 11.12. | „Da muss ich noch überlegen, wie ich es schaffe, mehr Platz zu schaffen mit meinem 3D-Drucker und meinem PC, damit ich mir mehr Beinfreiheit verschaffe“ | 72 | ⏳ Vorschläge in plan.md |
 | 11.12. | „Mehr kommt gleich … weitere Punkte“ – Nutzer schickt noch mehr | – | ⏳ |
+| 11.12. | „Später kommen noch ein paar gröbere Details“ (nach dem Feinschliff 73–76) | – | ⏳ |
