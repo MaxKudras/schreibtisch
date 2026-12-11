@@ -106,3 +106,17 @@ export function code() {
     }
   });
 }
+
+/** Neon-Schriftzug auf dunkler Acrylplatte. farbe = CSS-Farbe. */
+export function neonSchild(text, farbe) {
+  return bild(`neon-${text}-${farbe}`, 1024, 256, (g, w, h) => {
+    g.fillStyle = '#050505'; g.fillRect(0, 0, w, h);
+    g.font = 'bold 150px "Segoe Script", "Brush Script MT", cursive';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [blur, alpha] of [[60, 0.6], [30, 0.8], [12, 1]]) {
+      g.shadowColor = farbe; g.shadowBlur = blur; g.globalAlpha = alpha;
+      g.strokeStyle = farbe; g.lineWidth = 10; g.strokeText(text, w / 2, h / 2 + 6);
+    }
+    g.globalAlpha = 1; g.shadowBlur = 8; g.fillStyle = '#ffffff'; g.fillText(text, w / 2, h / 2 + 6);
+  });
+}
