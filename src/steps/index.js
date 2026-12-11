@@ -56,6 +56,7 @@ import kuenstlerlicht from './52-kuenstlerlicht.js';
 import schranklicht from './53-schranklicht.js';
 import getraenke from './54-getraenke.js';
 import handballenauflage from './55-handballenauflage.js';
+import monitorlichtMehr from './56-monitorlicht-mehr.js';
 
 export const steps = [
   raum,
@@ -114,4 +115,5 @@ export const steps = [
   schranklicht,
   getraenke,
   handballenauflage,
+  monitorlichtMehr,
 ];
