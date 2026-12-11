@@ -32,6 +32,7 @@ import arbeitsplatz from './28-arbeitsplatz.js';
 import airbrush from './29-airbrush-kammer.js';
 import bedienung from './30-bedienung.js';
 import schieneRundum from './31-magnetschiene-rundum.js';
+import organizer from './32-organizer.js';
 
 export const steps = [
   raum,
@@ -66,4 +67,5 @@ export const steps = [
   airbrush,
   bedienung,
   schieneRundum,
+  organizer,
 ];
