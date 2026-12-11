@@ -91,3 +91,64 @@ export function baueTastatur(ctx, g, id, H, { x0, x1, z0, z1 }, rgb = null) {
   if (rgb) ctx.lichtfleck(g, [(x0 + x1) / 2, H, (z0 + z1) / 2], B + 90, T + 80, rgb, 0.55);   // Unterleuchten
   return add;
 }
+
+/** Draufsicht einer Tastatur als Bild (für Tastaturen, die nur hängen – billiger als echte Kappen). */
+export function tastaturBild(hell = true) {
+  const k = `tastbild|${hell}`;
+  if (matCache.has(k)) return matCache.get(k);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+  const g = c.getContext('2d');
+  g.fillStyle = hell ? '#2a2c30' : '#141518'; g.fillRect(0, 0, 512, 160);
+  const u = 500 / 22.75, rh = 150 / 6;
+  L.forEach((reihe, r) => {
+    let x = 6;
+    for (const [txt, w = 1, art = ''] of reihe) {
+      if (txt !== 'g') {
+        g.fillStyle = art === 'a' ? '#e8743b' : art === 'm' ? (hell ? '#8c929b' : '#2e3036') : (hell ? '#f2f2f0' : '#3a3c42');
+        g.fillRect(x + 1.5, 5 + r * rh + 1.5, w * u - 3, rh - 3);
+        g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x + 1.5, 5 + r * rh + rh - 5, w * u - 3, 3.5);
+      }
+      x += w * u;
+    }
+  });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 });
+  matCache.set(k, m);
+  return m;
+}
+
+/** Whiteboard-Skizze: Tischplan, To-do-Liste, Pfeile, Magnete. */
+export function whiteboardBild() {
+  const k = 'whiteboard';
+  if (matCache.has(k)) return matCache.get(k);
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1228;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fbfbf9'; g.fillRect(0, 0, 1024, 1228);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const stift = (f, w) => { g.strokeStyle = f; g.fillStyle = f; g.lineWidth = w; };
+  // L-Tisch-Skizze mit Maßen
+  stift('#1d3f8f', 7);
+  g.beginPath(); g.moveTo(120, 160); g.lineTo(820, 160); g.lineTo(820, 440); g.lineTo(330, 440); g.lineTo(330, 760); g.lineTo(120, 760); g.closePath(); g.stroke();
+  stift('#c62828', 5); g.font = 'bold 46px "Comic Sans MS", cursive, sans-serif';
+  g.fillText('200', 430, 140); g.fillText('80', 840, 310); g.fillText('100', 350, 620);
+  stift('#1d3f8f', 4); [[260, 300], [700, 300], [225, 650]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 22, 0, 7); g.stroke(); });
+  // To-do
+  stift('#222', 6); g.font = 'bold 54px "Comic Sans MS", cursive, sans-serif'; g.fillText('TO DO', 520, 560);
+  g.font = '40px "Comic Sans MS", cursive, sans-serif';
+  ['Säulen bestellen', 'Walnuss ölen', 'Kabel labeln', 'Rack verkabeln'].forEach((t, i) => {
+    stift('#222', 4); g.strokeRect(470, 600 + i * 70, 34, 34);
+    if (i < 2) { stift('#2e7d32', 6); g.beginPath(); g.moveTo(474, 616 + i * 70); g.lineTo(488, 632 + i * 70); g.lineTo(512, 596 + i * 70); g.stroke(); }
+    stift('#222', 4); g.fillText(t, 520, 630 + i * 70);
+  });
+  // Pfeil + Wolke
+  stift('#2e7d32', 6); g.beginPath(); g.moveTo(200, 900); g.bezierCurveTo(300, 840, 400, 980, 520, 900); g.stroke();
+  g.beginPath(); g.moveTo(520, 900); g.lineTo(490, 880); g.moveTo(520, 900); g.lineTo(500, 930); g.stroke();
+  stift('#c62828', 5); g.beginPath(); for (let i = 0; i < 7; i++) g.arc(650 + Math.cos(i) * 110, 1000 + Math.sin(i) * 60, 50, 0, 7); g.stroke();
+  g.font = 'bold 40px "Comic Sans MS", cursive, sans-serif'; g.fillText('Ideen!', 590, 1015);
+  // Magnete
+  [['#e53935', 130, 90], ['#1e88e5', 900, 90], ['#fdd835', 900, 1140], ['#43a047', 130, 1140]].forEach(([f, x, y]) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.4)'; g.beginPath(); g.arc(x - 9, y - 9, 9, 0, 7); g.fill(); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.18 });
+  matCache.set(k, m);
+  return m;
+}

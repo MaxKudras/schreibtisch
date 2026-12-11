@@ -6,6 +6,8 @@ import { baueUnterplatte, UNTERPLATTE } from './05-unterplatte-boxen.js';
 import { SAEULEN_NEU } from './06-unterplatte-kuerzen.js';
 import { OBEN as MUELL_OBEN, UNTEN as MUELL_UNTEN } from './12-muell.js';
 import { korpus, schublade, FRONTEN } from './20-schraenke.js';
+import { tastaturBild, whiteboardBild } from './_tasten.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const L = 600;                                   // Länge der Platten (max., sonst stoßen sie im Sitzen auf den Boden/Fuß)
 const D = 5;
@@ -81,21 +83,70 @@ export default {
     ctx.replace('skadis-werkzeug', () => {
       const g = new THREE.Group(), id = 'skadis-werkzeug', z = 1000 + D;
       const B = (a, b, c) => new THREE.BoxGeometry(a, b, c), C = (r, h) => new THREE.CylinderGeometry(r, r, h, 12);
-      // links: Werkzeug
-      m(g, id, B(30, 300, 25), 'walnuss', -820, oben - 200, z + 20); m(g, id, B(110, 35, 35), 'stahl_schwarz', -820, oben - 50, z + 25);   // Hammer
-      [-760, -735, -710, -685, -660, -635].forEach((x, i) => m(g, id, C(9, 180 + (i % 2) * 40), i % 3 ? 'kunststoff_schwarz' : 'ton', x, oben - 170, z + 20)); // Schraubendreher
-      m(g, id, B(25, 180, 20), 'stahl_schwarz', -590, oben - 150, z + 20); m(g, id, B(60, 70, 25), 'ton', -590, oben - 280, z + 20);       // Zange
-      m(g, id, B(80, 18, 120), 'alu', -400, unten(oben) + 170, z + 60);                                                                     // Ablage
-      m(g, id, B(380, 160, 110), 'ton', -400, unten(oben) + 260, z + 60);                                                                    // Werkzeugkoffer
-      m(g, id, B(300, 40, 110), 'alu', -400, unten(oben) + 160, z + 60);
-      // Schreibzeug
-      m(g, id, C(40, 110), 'stahl_schwarz', -200, oben - 140, z + 45); [-215, -200, -185].forEach((x) => m(g, id, C(4, 150), 'led_warm', x, oben - 100, z + 45));
-      m(g, id, B(150, 210, 15), 'kunststoff_weiss', -150, unten(oben) + 140, z + 12);                                                       // Notizblock
-      // rechts: IT
-      [[300, 0], [300, 1]].forEach(([w, i]) => m(g, id, B(440, 130, 25), 'kunststoff_schwarz', 330, oben - 120 - i * 160, z + 20));          // 2 Keyboards
-      [[200, 'kunststoff_schwarz'], [300, 'kunststoff_weiss']].forEach(([x, mat]) => m(g, id, B(65, 110, 40), mat, x, unten(oben) + 160, z + 25)); // Mäuse
-      [650, 790].forEach((x) => { m(g, id, new THREE.TorusGeometry(80, 14, 10, 24, Math.PI), 'kunststoff_schwarz', x, oben - 140, z + 45); m(g, id, B(40, 70, 50), 'kunststoff_schwarz', x - 80, oben - 220, z + 45); m(g, id, B(40, 70, 50), 'kunststoff_schwarz', x + 80, oben - 220, z + 45); });
-      m(g, id, B(160, 60, 60), 'alu', 720, unten(oben) + 120, z + 35);                                                                       // Kabelbox
+      const R = (a, b, c, r = 4) => new RoundedBoxGeometry(a, b, c, 2, r);
+      const haken = (x, y, l = 40) => m(g, id, new THREE.CylinderGeometry(3, 3, l, 8), 'alu', x, y, z + l / 2, [Math.PI / 2, 0, 0]);   // SKÅDIS-Haken
+      // links: Werkzeug – Hammer (Stiel + Kopf mit Klaue)
+      haken(-820, oben - 70);
+      m(g, id, C(13, 300), 'walnuss', -820, oben - 230, z + 30);
+      m(g, id, R(120, 30, 30, 5), 'stahl_schwarz', -820, oben - 62, z + 30);
+      m(g, id, B(30, 22, 26), 'alu', -775, oben - 62, z + 30);                                                     // Schlagfläche
+      m(g, id, B(40, 12, 22), 'stahl_schwarz', -880, oben - 52, z + 30, [0, 0, 0.35]);                             // Klaue
+      // Schraubendreher in Halteleiste
+      m(g, id, R(200, 14, 40, 3), 'alu', -700, oben - 90, z + 20);
+      ['rot', 'blau', 'akzent_orange', 'rot', 'blau', 'akzent_orange'].forEach((mat, i) => {
+        const x = -780 + i * 32, l = 90 + (i % 3) * 30;
+        m(g, id, C(12, 95), mat, x, oben - 90 + 55, z + 25);
+        m(g, id, C(13, 12), 'kunststoff_schwarz', x, oben - 90 + 105, z + 25);
+        m(g, id, new THREE.CylinderGeometry(3, 3, l, 8), 'alu', x, oben - 97 - l / 2, z + 25);
+      });
+      // Zange: zwei Griffe (rot), Gelenk, Backen
+      haken(-590, oben - 80);
+      m(g, id, B(16, 150, 14), 'rot', -603, oben - 190, z + 24, [0, 0, -0.1]);
+      m(g, id, B(16, 150, 14), 'rot', -577, oben - 190, z + 24, [0, 0, 0.1]);
+      m(g, id, C(9, 18), 'alu', -590, oben - 105, z + 24, [Math.PI / 2, 0, 0]);
+      m(g, id, B(14, 55, 12), 'stahl_schwarz', -594, oben - 75, z + 24, [0, 0, 0.06]);
+      m(g, id, B(14, 55, 12), 'stahl_schwarz', -586, oben - 75, z + 24, [0, 0, -0.06]);
+      // Ablage + Werkzeugkoffer (mit Griff + Schnallen)
+      m(g, id, R(400, 14, 120, 3), 'alu', -400, unten(oben) + 160, z + 60);
+      [-560, -240].forEach((x) => m(g, id, B(14, 60, 110), 'alu', x, unten(oben) + 130, z + 55));
+      m(g, id, R(380, 150, 110, 10), 'rot', -400, unten(oben) + 242, z + 60);
+      m(g, id, B(382, 6, 112), 'kunststoff_schwarz', -400, unten(oben) + 262, z + 60);
+      [-520, -280].forEach((x) => m(g, id, R(26, 30, 6, 2), 'alu', x, unten(oben) + 262, z + 117));
+      m(g, id, new THREE.TorusGeometry(50, 8, 10, 24, Math.PI), 'kunststoff_schwarz', -400, unten(oben) + 317, z + 60);
+      // Schreibzeug: Becher mit Stiften + Notizblock mit Linien
+      m(g, id, R(90, 14, 60, 3), 'alu', -200, oben - 200, z + 30);
+      m(g, id, new THREE.CylinderGeometry(38, 38, 100, 20, 1, true), 'stahl_schwarz', -200, oben - 143, z + 45);
+      ['blau', 'rot', 'kunststoff_schwarz', 'postit_gelb'].forEach((mat, i) => m(g, id, new THREE.CylinderGeometry(4.5, 4.5, 145, 8), mat, -218 + i * 12, oben - 115, z + 40 + (i % 2) * 10, [0, 0, (i - 1.5) * 0.08]));
+      haken(-150, unten(oben) + 255, 25);
+      m(g, id, B(150, 210, 12), 'postit_gelb', -150, unten(oben) + 140, z + 12);
+      m(g, id, B(150, 12, 14), 'kunststoff_schwarz', -150, unten(oben) + 244, z + 12);
+      for (let i = 0; i < 8; i++) m(g, id, B(120, 1.5, 1), 'blau', -150, unten(oben) + 210 - i * 22, z + 18.6);
+      // rechts: IT – 2 Keyboards (Draufsicht als Bild), Mäuse, Headsets, Kabelbox
+      [0, 1].forEach((i) => {
+        haken(220, oben - 52 - i * 160, 30); haken(440, oben - 52 - i * 160, 30);
+        m(g, id, R(440, 130, 25, 4), i ? 'kunststoff_schwarz' : 'alu', 330, oben - 120 - i * 160, z + 22);
+        const bild = new THREE.Mesh(new THREE.PlaneGeometry(430, 122), tastaturBild(i === 0));
+        bild.position.set(330, oben - 120 - i * 160, z + 35); bild.userData.partId = id; g.add(bild);
+      });
+      [[200, 'kunststoff_schwarz'], [300, 'kunststoff_weiss']].forEach(([x, mat]) => {
+        haken(x, unten(oben) + 232, 25);
+        const k = m(g, id, new THREE.SphereGeometry(32, 20, 14), mat, x, unten(oben) + 160, z + 28); k.scale.set(1, 1.8, 0.6);
+        m(g, id, C(5, 6), 'tastenkappe_grau', x, unten(oben) + 200, z + 46, [0, 0, Math.PI / 2]);
+      });
+      [650, 790].forEach((x, i) => {
+        haken(x, oben - 60, 45);
+        m(g, id, new THREE.TorusGeometry(80, 12, 10, 28, Math.PI), 'kunststoff_schwarz', x, oben - 145, z + 45);
+        m(g, id, new THREE.TorusGeometry(72, 6, 8, 28, Math.PI), 'filz_grau', x, oben - 145, z + 45);
+        [-1, 1].forEach((sx) => {
+          m(g, id, C(44, 26), 'kunststoff_schwarz', x + sx * 76, oben - 215, z + 45, [0, 0, Math.PI / 2]);
+          m(g, id, C(38, 12), 'filz_grau', x + sx * 59, oben - 215, z + 45, [0, 0, Math.PI / 2]);
+          m(g, id, C(20, 2), i ? 'led_gaming' : 'led_rgb', x + sx * 90, oben - 215, z + 45, [0, 0, Math.PI / 2]);
+        });
+      });
+      m(g, id, R(160, 60, 60, 6), 'alu', 720, unten(oben) + 120, z + 35);
+      haken(720, unten(oben) + 230, 40);
+      m(g, id, new THREE.TorusGeometry(45, 5, 8, 24), 'kunststoff_schwarz', 720, unten(oben) + 190, z + 38);
+      m(g, id, new THREE.TorusGeometry(38, 5, 8, 24), 'kunststoff_schwarz', 720, unten(oben) + 192, z + 44);
       return ctx.add(id, g, { name: 'Werkzeug, Koffer, Keyboards, Mäuse, Headsets, Schreibzeug', material: 'diverse' });
       function unten(o) { return o - L; }
     });
@@ -106,9 +157,9 @@ export default {
       const g = new THREE.Group(), id = 'whiteboard-seite', [a, b] = SEITE.wb;
       m(g, id, new THREE.BoxGeometry(D, L, b - a), 'kunststoff_weiss', SEITE.x0 + D / 2, sm, (a + b) / 2);
       [a - 3, b + 3].forEach((z) => m(g, id, new THREE.BoxGeometry(D + 2, L + 10, 6), 'alu', SEITE.x0 + D / 2, sm, z));
-      m(g, id, new THREE.BoxGeometry(1, 3, 260), 'kunststoff_schwarz', xv + 0.5, so - 120, 1700);
-      m(g, id, new THREE.BoxGeometry(1, 140, 3), 'kunststoff_schwarz', xv + 0.5, so - 200, 1600);
-      m(g, id, new THREE.BoxGeometry(1, 3, 180), 'led_rgb', xv + 0.5, so - 260, 1850);
+      const bild = new THREE.Mesh(new THREE.PlaneGeometry(b - a - 4, L - 6), whiteboardBild());
+      bild.rotation.y = Math.PI / 2; bild.position.set(xv + 0.6, sm, (a + b) / 2); bild.userData.partId = id; g.add(bild);
+      m(g, id, new THREE.BoxGeometry(30, 12, b - a - 60), 'alu', xv + 15, su + 20, (a + b) / 2);        // Stiftablage
       return ctx.add(id, g, { name: 'Magnetisches Whiteboard (groß)', masse: `${b - a} × ${L} × ${D}`, material: 'kunststoff_weiss' });
     });
     ctx.replace('skadis-seite', () => { const g = new THREE.Group(); lochplatte(g, 'skadis-seite', SEITE.sk[0], SEITE.sk[1], SEITE.x0, so, true); return ctx.add('skadis-seite', g, { name: 'SKÅDIS Künstlerecke (breiter)', masse: `${SEITE.sk[1] - SEITE.sk[0]} × ${L} × ${D}`, material: 'kunststoff_weiss' }); });
@@ -119,7 +170,12 @@ export default {
       [[1560, 'gold'], [1820, 'led_rgb'], [1950, 'pflanze']].forEach(([z, mat]) => m(g, id, new THREE.CylinderGeometry(12, 12, 8, 14), mat, xv + 4, so - 60, z, [0, 0, Math.PI / 2]));
       [2120, 2280].forEach((z, j) => {
         m(g, id, new THREE.CylinderGeometry(40, 35, 110, 16), 'ton', xv + 50, so - 260 - j * 150, z);
-        [-20, 0, 20].forEach((dz, i) => m(g, id, new THREE.CylinderGeometry(4, 3, 200, 8), 'walnuss', xv + 50, so - 170 - j * 150 + i * 10, z + dz, [dz / 200, 0, 0]));
+        [-20, 0, 20].forEach((dz, i) => {
+          const y = so - 170 - j * 150 + i * 10, rx = dz / 200;
+          m(g, id, new THREE.CylinderGeometry(4, 3, 200, 8), i === 1 ? 'rot' : 'walnuss', xv + 50, y, z + dz, [rx, 0, 0]);
+          m(g, id, new THREE.CylinderGeometry(4.6, 4.2, 28, 8), 'alu', xv + 50, y + 110, z + dz + rx * 110, [rx, 0, 0]);           // Zwinge
+          m(g, id, new THREE.ConeGeometry(5, 26, 8), j ? 'kunststoff_schwarz' : 'snack', xv + 50, y + 136, z + dz + rx * 136, [rx, 0, 0]); // Haare
+        });
       });
       m(g, id, new THREE.BoxGeometry(70, 200, 300), 'kunststoff_schwarz', xv + 40, su + 160, 2200);   // Farbkasten
       return ctx.add(id, g, { name: 'Stifte, Magnete, Pinsel, Farbkasten', material: 'diverse' });
