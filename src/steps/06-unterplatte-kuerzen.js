@@ -24,6 +24,14 @@ export const SAEULEN_NEU = {
   'saeule-vorne': { x: -750, z: 2500, name: 'Hubsäule vorne (Seitenteil)' },
 };
 
+/** Kontur der unteren Platte seit diesem Schritt (X, Z) – von späteren Schritten wiederverwendet. */
+export const UNTERPLATTE_KONTUR = [
+  [SCHLITZ_LINKS, SCHLITZ], [MITTE.x0, SCHLITZ], [MITTE.x0, MITTE.z], [MITTE.x1, MITTE.z], [MITTE.x1, SCHLITZ],
+  [1000, SCHLITZ], [1000, 1800], [-400, 1800], [-400, SEITE_ENDE], [SCHLITZ_LINKS, SEITE_ENDE],
+  [SCHLITZ_LINKS, SEITE_ENDE - 500], [-1000 + 150, SEITE_ENDE - 500], [-1000 + 150, 1800], [SCHLITZ_LINKS, 1800],
+];
+export const UNTERPLATTE_NOTIZ = 'Schlitz 100 mm hinten + links, zwischen den Boxen 200 / 150 mm frei';
+
 export default {
   titel: 'Seitenteil 1 m, Beine nach hinten, Schlitz unten',
   kurz: 'Seitenteil oben + unten auf 1 m; Beine 5 cm nach hinten; untere Platte nur hinten für Traverse und Kabel ausgespart.',
@@ -76,11 +84,7 @@ export default {
     ctx.replace('box-vorne', () => ctx.box('box-vorne', { size: [600, BOX_H, 500], from: [-1000, 0, SEITE_ENDE - 500], material: 'kunststoff_schwarz', name: 'Box Bein Seitenteil (50 breit, 60 tief)' }));
 
     // --- Untere Platte: voll über den Boxen, Schlitz hinten, Mitte 20 cm frei
-    ctx.replace('unterplatte', () => baueUnterplatte(ctx, [
-      [SCHLITZ_LINKS, SCHLITZ], [MITTE.x0, SCHLITZ], [MITTE.x0, MITTE.z], [MITTE.x1, MITTE.z], [MITTE.x1, SCHLITZ],
-      [1000, SCHLITZ], [1000, 1800], [-400, 1800], [-400, SEITE_ENDE], [SCHLITZ_LINKS, SEITE_ENDE],
-      [SCHLITZ_LINKS, SEITE_ENDE - 500], [-1000 + 150, SEITE_ENDE - 500], [-1000 + 150, 1800], [SCHLITZ_LINKS, 1800],
-    ], 'Schlitz 100 mm hinten + links, zwischen den Boxen 200 / 150 mm frei', S));
+    ctx.replace('unterplatte', () => baueUnterplatte(ctx, UNTERPLATTE_KONTUR, UNTERPLATTE_NOTIZ, S));
 
     // --- Maße
     ctx.removeDim('mass-ausschnitt');

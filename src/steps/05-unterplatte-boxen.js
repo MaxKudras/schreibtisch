@@ -15,13 +15,18 @@ export const MIN_HOEHE = OBERKANTE + SICHTBAR + LUFT_OBEN; // 715
  * Baut die untere Platte als extrudierte Kontur (Punkte [x, z] in mm) mit einem Loch je Säule.
  * Kontur in (x, s) mit s = −z, danach −90° um X gedreht → Extrusion entlang +Y.
  */
-export function baueUnterplatte(ctx, kontur, notiz, saeulen = SAEULEN) {
+export function baueUnterplatte(ctx, kontur, notiz, saeulen = SAEULEN, rundeLoecher = []) {
   const { THREE } = ctx;
   const P = (x, z) => new THREE.Vector2(x, -z);
   const shape = new THREE.Shape(kontur.map(([x, z]) => P(x, z)));
   for (const s of Object.values(saeulen)) {
     const x0 = s.x - LOCH.b / 2, x1 = s.x + LOCH.b / 2, z0 = s.z - LOCH.t / 2, z1 = s.z + LOCH.t / 2;
     shape.holes.push(new THREE.Path([P(x0, z0), P(x0, z1), P(x1, z1), P(x1, z0)]));
+  }
+  for (const { x, z, r } of rundeLoecher) {     // runde Löcher, z. B. Müll-Einwurf
+    const pfad = new THREE.Path();
+    pfad.absarc(x, -z, r, 0, Math.PI * 2, true);
+    shape.holes.push(pfad);
   }
   const geo = new THREE.ExtrudeGeometry(shape, { depth: DICKE, bevelEnabled: false });
   geo.rotateX(-Math.PI / 2);
