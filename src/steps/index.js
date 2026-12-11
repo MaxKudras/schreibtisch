@@ -11,6 +11,7 @@ import kabelklappe from './07-kabelklappe.js';
 import kabelweg from './08-kabelweg.js';
 import magnetschiene from './09-magnetschiene.js';
 import zeichenbrett from './10-zeichenbrett.js';
+import klappfaecher from './11-klappfaecher.js';
 
 export const steps = [
   raum,
@@ -24,4 +25,5 @@ export const steps = [
   kabelweg,
   magnetschiene,
   zeichenbrett,
+  klappfaecher,
 ];

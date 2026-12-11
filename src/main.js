@@ -341,9 +341,21 @@ function renderParams() {
       range.addEventListener('input', () => bar.querySelectorAll('button').forEach((x, i) => x.classList.toggle('active', Number(range.value) * f === d.presets[i].wert)));
       wrap.appendChild(bar);
     }
+    wrap.dataset.seit = d.seit;
+    wrap.dataset.name = d.name;
     return wrap;
   });
-  $('params').replaceChildren(...rows);
+  // Nur die Regler dieses Schritts (+ Tischhöhe) offen zeigen, die übrigen eingeklappt
+  const wichtig = (w) => Number(w.dataset.seit) === state.index || w.dataset.name === 'tischhoehe';
+  const weitere = rows.filter((w) => !wichtig(w));
+  const kinder = rows.filter(wichtig);
+  if (weitere.length) {
+    const det = document.createElement('details'); det.className = 'mehr-regler';
+    const sum = document.createElement('summary'); sum.textContent = `Weitere Regler (${weitere.length})`;
+    det.append(sum, ...weitere);
+    kinder.push(det);
+  }
+  $('params').replaceChildren(...kinder);
 }
 
 function renderPanel({ keepParams = false } = {}) {

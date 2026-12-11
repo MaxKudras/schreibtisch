@@ -27,7 +27,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 3 | **Kabelweg**: Kabelorganisierer oben → flexible Kabelführung (fährt mit) → **Hauptorganisierer unter der unteren Platte** (alle Steckdosenleisten) | 2 | ✅ gebaut (Schritt 8) – Wirbelsäule + Wanne angenommen |
 | 4 | **Magnetschiene (Wyrmwood-Stil)** an oberer UND unterer Platte, Holzüberstand oben + unten, damit Module nicht rausfallen; untere Platte bleibt 4 cm dick (dafür) | 1, 2 | ✅ gebaut (Schritt 9) – Kante angenommen: Innenkante Seitenteil |
 | 5 | **Seitenteil oben custom**: erste 20 cm fest, nächste 50 cm hochklappbar (Zeichen-/Moodboard), mit 10 cm Verlängerung unten (60 → 70 cm), Rest fest | 4 | ✅ gebaut (Schritt 10) – Scharnier Innenkante angenommen |
-| 6 | **Klappfächer im Hohlraum der oberen Platte** (vorne runterklappbar, beide Seiten, nicht im Hochklapp-Bereich) | 4, 5 (Hohlraum evtl. höher als 4 cm) | ⏳ |
+| 6 | **Klappfächer im Hohlraum der oberen Platte** (vorne runterklappbar, beide Seiten, nicht im Hochklapp-Bereich) | 4, 5 (Hohlraum evtl. höher als 4 cm) | ✅ gebaut (Schritt 11) – Seitenteil: Stirnseite angenommen |
 | 7 | **Müll-System**: Einwurfloch in der oberen Platte → Röhre (passt bei jeder Höhe, z. B. teleskopisch) → durch die untere Platte → Mülleimer; zusätzlich Einwurfloch in der unteren Platte | 1, 6 | ⏳ ❓ Mülleimer wo / wie groß? |
 | 8 | **Monitore**: Samsung Odyssey 49″ (Ultrawide, Hauptmonitor) · darüber zweiter großer Monitor (Modell offen → Platzhalter) · vertikaler Seitenmonitor · schmaler Leisten-Monitor unter dem Ultrawide | 2 (Halterung an der festen Leiste) | ⏳ ❓ Halterung: Stange/Arme? Seite des Hochkant-Monitors? |
 | 9 | **Stream Deck** (großes, z. B. XL) | 8 | ⏳ |

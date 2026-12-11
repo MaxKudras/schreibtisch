@@ -256,3 +256,8 @@ kbd {
 @media (max-width: 860px) {
   .hint-card { left: 6px; right: 6px; bottom: 6px; max-height: 45%; overflow: auto; font-size: 12px; }
 }
+
+/* Regler früherer Schritte eingeklappt */
+.mehr-regler { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.mehr-regler summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); padding: 6px 0; }
+.mehr-regler .param { margin-top: 12px; }

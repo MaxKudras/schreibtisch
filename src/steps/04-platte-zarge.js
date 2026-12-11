@@ -10,8 +10,9 @@ const TRAVERSE = { y: 60, z: 50, zVon: 1020 }; // hängt SICHTBAR−PLATTE−TRA
 const FUSS = 30;
 
 /** Umlaufende Blende (Zarge) entlang der L-Außenkontur; seiteEnde = Z der Vorderkante des Seitenteils;
- *  innenLuecke = [z0, z1]: dort fehlt die Blende an der Innenkante des Seitenteils. */
-export function baueZarge(ctx, H, seiteEnde, { innenLuecke = null } = {}) {
+ *  innenLuecke = [z0, z1]: dort fehlt die Blende an der Innenkante des Seitenteils;
+ *  hauptVorneLuecken / seiteVorneLuecken = [[x0, x1], …]: Lücken in der Vorderkante (z. B. für Klappfächer). */
+export function baueZarge(ctx, H, seiteEnde, { innenLuecke = null, hauptVorneLuecken = [], seiteVorneLuecken = [] } = {}) {
   const { THREE } = ctx;
   const st = ZARGE_STAERKE;
   const h = SICHTBAR - PLATTE;
@@ -26,12 +27,18 @@ export function baueZarge(ctx, H, seiteEnde, { innenLuecke = null } = {}) {
   };
   seg(-1000, 1000, 1000, 1000 + st);              // hinten
   seg(1000 - st, 1000, 1000 + st, 1800);          // rechts
-  seg(-400 - st, 1000 - st, 1800 - st, 1800);     // vorne (Hauptplatte)
+  // Segment entlang X von x0 bis x1, ohne die Lücken
+  const mitLuecken = (x0, x1, luecken, z0, z1) => {
+    let x = x0;
+    for (const [a, b] of [...luecken].sort((p, q) => p[0] - q[0])) { if (a > x) seg(x, a, z0, z1); x = Math.max(x, b); }
+    if (x < x1) seg(x, x1, z0, z1);
+  };
+  mitLuecken(-400 - st, 1000 - st, hauptVorneLuecken, 1800 - st, 1800); // vorne (Hauptplatte)
   if (innenLuecke) {                              // Innenkante Seitenteil mit Lücke (z. B. für das Zeichenbrett)
     seg(-400 - st, -400, 1800, innenLuecke[0]);
     seg(-400 - st, -400, innenLuecke[1], seiteEnde);
   } else seg(-400 - st, -400, 1800, seiteEnde);  // Innenkante Seitenteil
-  seg(-1000, -400 - st, seiteEnde - st, seiteEnde); // vorne (Seitenteil)
+  mitLuecken(-1000, -400 - st, seiteVorneLuecken, seiteEnde - st, seiteEnde); // vorne (Seitenteil)
   seg(-1000, -1000 + st, 1000 + st, seiteEnde - st); // links
   return zarge;
 }
