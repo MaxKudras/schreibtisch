@@ -407,7 +407,11 @@ function renderPanel({ keepParams = false } = {}) {
     el.appendChild(b);
     return el;
   });
-  $('timeline-dots').replaceChildren(...dots);
+  const tl = $('timeline-dots');
+  tl.replaceChildren(...dots);
+  // aktuellen Schritt in der (auf dem Handy scrollbaren) Leiste sichtbar machen – ohne scrollIntoView (altes Safari)
+  const akt = dots[state.index];
+  if (akt && tl.scrollWidth > tl.clientWidth) tl.scrollLeft = Math.max(0, akt.offsetLeft - tl.offsetLeft - (tl.clientWidth - akt.offsetWidth) / 2);
   $('b-prev').disabled = state.index === 0;
   $('b-next').disabled = state.index === steps.length - 1;
 }
