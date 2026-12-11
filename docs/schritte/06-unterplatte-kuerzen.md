@@ -55,3 +55,16 @@ Kontur (X, Z): (−900,1100) → (−450,1100) → (−450,1200) → (450,1200) 
 - [x] Alle Säulen frei durch die Löcher; Füße komplett unter den Boxen.
 - [x] Traverse (Z 1020…1070) liegt im Schlitz – auch bei 71,5 cm kein Kontakt.
 - [x] Über den Boxen ist die untere Platte vollflächig.
+
+## Korrektur 11.12.
+
+> Okay, erstmal möchte ich, dass das Bein der Seitenplatte zum rechten Rand (20 cm) hat und dass die schwarze Box 40 cm
+> groß ist, in dem das Mini-Rack ist.
+
+Rückfrage beantwortet: „Breite 40, Tiefe bleibt 60“.
+
+| Was | vorher | jetzt |
+|---|---|---|
+| Säule Seitenteil (Mitte) | X −750 (25 cm von der linken Außenkante, 35 cm vom rechten Rand) | **X −600** (20 cm vom rechten Rand = Innenkante X −400, 40 cm von links) |
+| Box Seitenteil | Z 2300…2800 (50 cm Front) | **Z 2400…2800 (40 cm Front)**, weiter 60 cm tief |
+| Fuß Seitenteil | X −990…−430 | unverändert (liegt weiter in der Box, Säule sitzt nicht mittig auf dem Fuß) |

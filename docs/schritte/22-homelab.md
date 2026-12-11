@@ -20,3 +20,19 @@
 
 - 10"-Rack mit 9 HE angenommen; welche Geräte genau?
 - Glas + Schaum dämmt, staut aber Wärme → Lüfter mit gedämpftem Luftkanal angenommen (Vorschlag).
+
+## Korrektur 11.12.
+
+> […] dass die schwarze Box 40 cm groß ist, in dem das Mini-Rack ist. Und das Mini-Rack soll ganz links an der in der
+> schwarzen Box sein und rechts davon sollen Schubladen und so sein.
+
+Rückfragen: „Breite 40, Tiefe bleibt 60“; links = zum Tischende vorne.
+
+| ID | jetzt |
+|---|---|
+| `box-vorne` | X −1000…−400, Z 2400…2800 (40 cm Front, 60 tief) |
+| `homelab-rack` | links: Z 2505…2782, X −935…−675 – **hinter der Säule** (Säule X −645…−555, Z 2465…2535 steht mitten in der Front) |
+| `homelab-glas` | Glastür nur vor dem Rack, Z 2500…2800 |
+| `homelab-schublade-1…4` | rechts: Z 2420…2498 (8 cm breit), 15 cm tief bis zur Säule |
+| `homelab-trenn` | Trennwand zwischen Schubladen und Glasbereich |
+| `homelab-luefter` | jetzt hinten rechts hinter der Säule (Ø 80) |
