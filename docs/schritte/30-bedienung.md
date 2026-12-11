@@ -26,3 +26,7 @@ wo ich will“, Monitorlicht mit separatem Drehregler (Helligkeit).
 > „die Stehlampe, die ich so schwenken kann … ein bisschen verschoben werden. Auch in der Ecke bleiben“
 
 - Fuß der Schwenkleuchte: Startwert X −920 / Z 1240 (vorher −850 / 1180) – bleibt in der Ecke, Platz für den Turm-Rand.
+
+## Korrektur 11.12. (2)
+
+- Schwenkleuchte steht jetzt bei X −570 / Z 1230 (rechts neben dem neuen Eck-Regal, hinten links), weil das Regal die Ecke belegt.

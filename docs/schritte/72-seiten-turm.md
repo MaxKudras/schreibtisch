@@ -1,35 +1,41 @@
-# Schritt 72 (Aufgabe 74): Seiten-Turm links: Schubladen + Regal
+# Schritt 72 (Aufgabe 74): Eck-Regal + Schubladen-Turm (fährt mit)
 
 ## Erklärung des Nutzers (wortgetreu, Sprachnachricht 11.12.)
 
-> „Aber ich sehe einen ungenutzten Bereich. … das mit der Laufmaschine … Das ist eine schlechte Position, weil da komme ich schlecht dran. … dort, wo das Ding steht, an dieser Fläche, dort, wo auch wieder Schädel ist, der soll dann umpositioniert sein und die Stehlampe, die ich so schwenken kann … ein bisschen verschoben werden. Auch in der Ecke bleiben … diesen Bereich will ich dann nutzen, um dort da unten dann so kleine Schubladen, Organisationsdinger … eine Box da habe … da drüber sollen Regale sein … coole Sachen … beides soll halt an der oberen Tischplatte befestigt sein, dass ich es hoch und runter fahren kann.“
+> „Turm: teile es auf, dass der Schubladen-Turm und die Schubladen-Regale separat sind. Die Regale sollen dort, wo sie waren, auf den Tisch gepackt werden. Zurzeit ist der Turm, wo in Zukunft die Wand hinkommt, also kein Platz dort. Der Schubladen-Turm-Part muss umgebaut werden, da es noch nicht das ist, was ich wollte. Ich wollte viele kleine Schubladen haben, die sollen genau unter dem Regal-Turm sein, nur auf der Unterseite des Tisches. Unter ihm soll dann nichts im Weg sein, damit er sich mit dem Tisch bewegen kann. (Korrektur 11.12.; ursprünglich: … diesen Bereich will ich nutzen, um dort unten kleine Schubladen, Organisationsdinger … darüber Regale … coole Sachen … beides an der oberen Tischplatte befestigt …)“
 
 ## Was gebaut wird
 
-Wo vorher das Laufband stand: ein Turm an der linken Kante der oberen Platte – unten 6 kleine Schubladen + 6 Boxen, oben ein Regal mit Deko. Fährt mit hoch und runter.
+Hinten links auf der Platte ein offenes Regal (Ladestation, Totenkopf, Getränke, Deko); genau darunter an der Unterseite ein Turm mit 12 kleinen Schubladen. Beides fährt mit.
 
-- Turm 25 × 76 cm, hängt an 2 Stahlwinkeln unter der oberen Platte (links außen) – fährt mit, berührt nie die untere Platte (die endet bei X −900).
-- Unten (unter der Platte, 62 cm): vorne 6 kleine Schubladen zu dir, hinten 6 Boxen zum Rausnehmen (von der Tischseite).
-- Oben (über der Platte, 67 cm): Ebene 0 bündig mit der Platte: Ladestation, Totenkopf mit Brille, Getränke – direkt neben der Arbeitsfläche.
-- Ebene 1–3: Deko vom alten Wandregal – Amethyst, Edelsteine, Gold/Silber, Laborglas, Mikroskop, Pflanzen.
-- Regler/Antippen „Turm-Schubladen“ öffnet die Schubladen.
+- Regal 35 × 25 cm auf der Platte hinten links (vorher stand dort das Laufband; links außen kommt später die Wand hin).
+- Ebene 0 (Platte): Ladestation + linker Lautsprecher. Ebene 1 (30 cm): Getränke-Tablett. Ebene 2 (62 cm): Totenkopf mit Brille, Edelsteine, Laborglas. Oben (88 cm): Geode, Pflanze, Mikroskop, Gold/Silber.
+- Darunter an der Unterseite der Platte: Schubladen-Turm 11,5 × 25 cm, 60 cm hoch, 12 kleine Schubladen (je 5 cm) zu dir hin – antippen öffnet sie.
+- Damit er mitfahren kann, ist darunter alles frei: untere Platte dort 10 × 26 cm ausgeschnitten, linker Schrank hinten auf die Schubladen-Tiefe gekürzt (Bein läuft jetzt frei dahinter), Klapp-Schublade K1 entfällt.
+- Schwenkleuchte steht jetzt rechts neben dem Regal (X −570, Z 1230) – weiter hinten links in der Ecke.
 
 ## Teile / betroffene IDs
 
 | ID |
 |---|
-| `seiten-turm` |
-| `turm-boxen` |
+| `unterplatte` |
+| `magnetschiene-unten` |
+| `schrank-links` |
+| `schranklicht` |
+| `kippschublade-h1` |
+| `eck-regal` |
 | `ladestation` |
 | `totenkopf` |
 | `getraenke-ecke` |
-| `turm-deko` |
+| `eck-regal-deko` |
+| `schubladen-turm` |
 | `turm-schublade-N` |
 
 Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 
 ## Offene Fragen / Annahmen
 
-- Inhalt der Schubladen/Boxen angenommen – was willst du dort griffbereit haben?
-- Tiefste Kante 66 cm unter der Platte: im Sitzen (75 cm) noch 9 cm über dem Boden.
-- Breite 25 cm angenommen – im Zimmer links Platz?
+- Der Turm ist nur 11,5 cm breit: rechts davon steht das linke Tischbein (X −797), links die Lochwand-Seite/Whiteboard. Breiter geht nur, wenn das Bein woanders hin kommt.
+- Inhalt der 12 Schubladen angenommen (Handcreme, Batterien, Putztücher …) – was soll rein?
+- Regal 35 × 25 cm, 88 cm hoch angenommen. Bei Tischhöhe 200 cm stößt die Deko an die Decke (wie die Monitore).
+- Unterste Schublade in Höhe der unteren Platte (65 cm) lässt sich nur halb öffnen (Airbrush-Kammer davor).
