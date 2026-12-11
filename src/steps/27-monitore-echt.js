@@ -2,6 +2,8 @@
 // schmaler Leisten-Monitor unter dem Ultrawide, Seitenmonitor hochkant – mit Rahmen, Bildschirm und Inhalt.
 // Spezifikation: docs/schritte/27-monitore-echt.md
 import { UW, OBEN, LEISTE, VERT } from './13-monitore.js';
+import { spiel, dashboard, leiste, code } from './_bildschirme.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export default {
   titel: 'Alle Monitore eingezeichnet',
@@ -26,30 +28,32 @@ export default {
     const monitor = (id, name, b, h, mitte, rot, inhalt) => {
       const g = new THREE.Group();
       g.position.set(...mitte); g.rotation.set(...rot.map((d) => THREE.MathUtils.degToRad(d)));
-      const m = (geo, mat, x, y, z) => { const k = new THREE.Mesh(geo, ctx.mat(mat)); k.position.set(x, y, z); k.castShadow = true; k.userData.partId = id; g.add(k); };
-      m(new THREE.BoxGeometry(b, h, 22), 'kunststoff_schwarz', 0, 0, -6);                // Gehäuse
-      m(new THREE.BoxGeometry(b - 14, h - 14, 2), 'bildschirm', 0, 0, 6);                // Panel
-      m(new THREE.BoxGeometry(b * 0.3, h * 0.3, 30), 'kunststoff_schwarz', 0, 0, -30);  // VESA-Rücken
-      inhalt.forEach(([x, y, w, hh, mat]) => m(new THREE.BoxGeometry(w * (b - 30), hh * (h - 30), 1), mat, (x - 0.5) * (b - 30) + w * (b - 30) / 2, (0.5 - y) * (h - 30) - hh * (h - 30) / 2, 7.5));
+      const m = (geo, mat, x, y, z) => { const k = new THREE.Mesh(geo, typeof mat === 'string' ? ctx.mat(mat) : mat); k.position.set(x, y, z); k.castShadow = true; k.userData.partId = id; g.add(k); return k; };
+      m(new RoundedBoxGeometry(b, h, 22, 2, 5), 'kunststoff_schwarz', 0, 0, -6);         // Gehäuse
+      m(new THREE.BoxGeometry(b - 10, h - 10, 2), 'bildschirm', 0, 0, 5.2);              // Panel (Rand 5 mm)
+      m(new RoundedBoxGeometry(b * 0.32, h * 0.32, 30, 2, 8), 'kunststoff_schwarz', 0, 0, -30); // VESA-Rücken
+      m(new THREE.BoxGeometry(b * 0.5, 3, 4), 'alu', 0, -h / 2 + 2, 4);                 // Kinnleiste
+      m(new THREE.BoxGeometry(b - 14, h - 14, 0.6), inhalt, 0, 0, 6.5);                  // Bild
+      ctx.glow(g, [0, 0, -40], Math.max(b, h) * 1.3, 0x5a7bff, 0.12);                   // schwacher Schein an der Wand dahinter
       return ctx.add(id, g, { name, masse: `${b} × ${h}`, material: 'bildschirm' });
     };
     const obenY = H + UW.unten + UW.h + OBEN.abstand;
-    ctx.replace('monitor-oben', () => monitor('monitor-oben', 'Großer Monitor oben (32″ 4K, angenommen)', OBEN.b, OBEN.h + 20, [0, obenY + (OBEN.h + 20) / 2, UW.z + 5], [0, 0, 0], [
-      [0.02, 0.04, 0.3, 0.42, 'led_rgb'], [0.35, 0.04, 0.63, 0.2, 'touch_glas'], [0.35, 0.28, 0.3, 0.18, 'led_warm'], [0.68, 0.28, 0.3, 0.18, 'touch_glas'], [0.02, 0.52, 0.96, 0.42, 'bildschirm_an'],
-    ]));
-    ctx.replace('monitor-leiste', () => monitor('monitor-leiste', 'Leisten-Monitor (Musik, Discord, Dokumente)', LEISTE.b, LEISTE.h, [0, H + LEISTE.unten + LEISTE.h / 2, UW.z + 60], [-12, 0, 0], [
-      [0.02, 0.1, 0.22, 0.8, 'pflanze'], [0.26, 0.1, 0.24, 0.8, 'led_rgb'], [0.52, 0.1, 0.2, 0.8, 'touch_glas'], [0.74, 0.1, 0.24, 0.8, 'led_warm'],
-    ]));
-    ctx.replace('monitor-vertikal', () => monitor('monitor-vertikal', 'Seitenmonitor 27″ hochkant', VERT.b, VERT.h, [VERT.x, H + UW.unten + VERT.h / 2, VERT.z], [0, VERT.dreh, 0], [
-      [0.04, 0.03, 0.92, 0.08, 'led_rgb'], [0.04, 0.14, 0.92, 0.38, 'touch_glas'], [0.04, 0.56, 0.92, 0.4, 'bildschirm_an'],
-    ]));
+    ctx.replace('monitor-oben', () => monitor('monitor-oben', 'Großer Monitor oben (32″ 4K, angenommen)', OBEN.b, OBEN.h + 20, [0, obenY + (OBEN.h + 20) / 2, UW.z + 5], [0, 0, 0], dashboard()));
+    ctx.replace('monitor-leiste', () => monitor('monitor-leiste', 'Leisten-Monitor (Musik, Discord, Dokumente)', LEISTE.b, LEISTE.h, [0, H + LEISTE.unten + LEISTE.h / 2, UW.z + 60], [-12, 0, 0], leiste()));
+    ctx.replace('monitor-vertikal', () => monitor('monitor-vertikal', 'Seitenmonitor 27″ hochkant', VERT.b, VERT.h, [VERT.x, H + UW.unten + VERT.h / 2, VERT.z], [0, VERT.dreh, 0], code()));
     // Ultrawide: Bild (leuchtende Fläche, gekrümmt wie das Panel)
     ctx.update('monitor-ultrawide', (obj) => {
       const halb = Math.asin(UW.b / 2 / UW.R) * 0.95;
       const geo = new THREE.CylinderGeometry(UW.R - 2, UW.R - 2, UW.h - 24, 64, 1, true, Math.PI - halb, 2 * halb);
-      const mat = ctx.mat('bildschirm_an').clone(); mat.side = THREE.DoubleSide;
-      const bild = new THREE.Mesh(geo, mat); bild.position.set(0, H + UW.unten + UW.h / 2, UW.z + UW.R); bild.userData.partId = 'monitor-ultrawide';
+      const mat = spiel(true); mat.side = THREE.DoubleSide;
+      const yM = H + UW.unten + UW.h / 2;
+      const bild = new THREE.Mesh(geo, mat); bild.position.set(0, yM, UW.z + UW.R); bild.userData.partId = 'monitor-ultrawide';
       obj.add(bild);
+      // Der Bildschirm leuchtet in den Raum: schwaches, kühles Licht nach vorne + Schein dahinter (Ambilight)
+      const sp = new THREE.SpotLight(0xff9a70, 0.9, 1.6, 1.0, 0.9, 2);
+      sp.position.set(0, yM, UW.z + 60); const ziel = new THREE.Object3D(); ziel.position.set(0, H, UW.z + 700); obj.add(ziel); sp.target = ziel; obj.add(sp);
+      ctx.glow(obj, [0, yM, UW.z - 60], 1700, 0xa24dff, 0.22);
+      ctx.lichtfleck(obj, [0, H + 1, UW.z + 330], 1300, 420, 0xff8a60, 0.12);
     });
 
     ctx.dim('mass-mon-oben', { from: [-OBEN.b / 2, obenY + OBEN.h + 40, UW.z], to: [OBEN.b / 2, obenY + OBEN.h + 40, UW.z], label: '32″ · 712 mm' });
