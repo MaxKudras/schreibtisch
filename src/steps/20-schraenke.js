@@ -59,7 +59,7 @@ export default {
     'Schubladen nur 38 cm tief (die Säule läuft durch den Schrank).',
   ],
   parameter: {
-    schubladen: { label: 'Schubladen öffnen', min: 0, max: 350, start: 0, schritt: 10, einheit: 'cm',
+    schubladen: { label: 'Schubladen öffnen', min: 0, max: 350, start: 0, schritt: 10, einheit: 'cm', klick: ['schublade-', 'muell-tuer', 'homelab-schublade-', 'schrank-'],
       presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 350 }] },
   },
   ansicht: { parameter: { tischhoehe: 1100, schubladen: 300 } },

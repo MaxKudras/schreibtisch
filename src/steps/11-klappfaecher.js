@@ -26,7 +26,7 @@ export default {
     'Anzahl und Breite der Fächer angenommen; nur 3 cm nutzbare Höhe (Hohlraum 4 cm) – reicht für Stifte, USB-Sticks, Notizblöcke.',
   ],
   parameter: {
-    faecher: { label: 'Klappfächer öffnen', min: 0, max: 90, start: 0, schritt: 5, einheit: '°',
+    faecher: { label: 'Klappfächer öffnen', min: 0, max: 90, start: 0, schritt: 5, einheit: '°', klick: ['fach-'],
       presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 90 }] },
   },
   ansicht: { parameter: { tischhoehe: 1100, faecher: 90, zeichenbrett: 0 } },

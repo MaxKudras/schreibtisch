@@ -22,6 +22,10 @@ export default {
     'Die Säule steht mitten in der 40-cm-Front: Rack deshalb 25 cm hinter dem Glas, Schubladen nur 8 cm breit und 14 cm tief.',
     'Lüfter/Kanal ist eine Annahme gegen Hitzestau (Glas + Schaum).',
   ],
+  parameter: {
+    homelab_tuer: { label: 'Homelab-Glastür öffnen', min: 0, max: 100, start: 0, schritt: 5, einheit: '°', klick: ['homelab-glas', 'homelab-rack', 'homelab-geraete'],
+      presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 100 }] },
+  },
   ansicht: { parameter: { tischhoehe: 1100 } },
   kamera: { position: [0.4, 1.0, 3.0], ziel: [-0.65, 0.3, 2.55] },
 
@@ -51,6 +55,10 @@ export default {
     [gz0 + 10, K.z1 - 10].forEach((z) => m(tuer, 'homelab-glas', 18, h, 20, K.x1 - 9, 30 + h / 2, z, 'stahl_schwarz'));
     [30 + 10, K.y1 - 10].forEach((y) => m(tuer, 'homelab-glas', 18, 20, gb - 40, K.x1 - 9, y, gzm, 'stahl_schwarz'));
     m(tuer, 'homelab-glas', 14, 120, 14, K.x1 + 7, 330, gz0 + 30, 'alu');
+    // Scharnier am Tischende (X −400, Z 2800), öffnet nach außen zur Person
+    const a = -THREE.MathUtils.degToRad(ctx.param('homelab_tuer'));
+    tuer.rotation.y = a;
+    tuer.position.set(K.x1 - (K.x1 * Math.cos(a) + K.z1 * Math.sin(a)), 0, K.z1 - (-K.x1 * Math.sin(a) + K.z1 * Math.cos(a)));
     // Schubladen rechts (Z K.z0+W … TRENN), Front an der Innenkante, Tiefe bis zur Säule
     const sb = TRENN - SCH.z0, sz = (SCH.z0 + TRENN) / 2, st = K.x1 - SCH.x0;
     [[460, 600], [320, 455], [170, 315], [40, 165]].forEach(([y0, y1], i) => {

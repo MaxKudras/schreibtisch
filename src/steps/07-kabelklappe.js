@@ -22,7 +22,7 @@ export default {
     'Kanal nur 3,8 cm tief (Hohlraum 4 cm) – reicht für flache Einbausteckdosen. Lage der Steckdosen (Mitte) angenommen.',
   ],
   parameter: {
-    klappe: { label: 'Kabelklappe öffnen', min: 0, max: 90, start: 0, schritt: 5, einheit: '°',
+    klappe: { label: 'Kabelklappe öffnen', min: 0, max: 90, start: 0, schritt: 5, einheit: '°', klick: ['kabelklappe'],
       presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 90 }] },
   },
   ansicht: { parameter: { tischhoehe: 750, klappe: 90 } },

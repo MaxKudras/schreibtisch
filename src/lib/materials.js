@@ -21,6 +21,9 @@ const defs = {
   bildschirm_an: { color: 0x22406a, roughness: 0.15, metalness: 0.1, emissive: 0x2d5a96, emissiveIntensity: 0.9 },
   touch_glas:   { color: 0x0a0a0c, roughness: 0.08, metalness: 0.2, emissive: 0x1a2a3a, emissiveIntensity: 0.6 },
   led_warm:     { color: 0xffd9a0, emissive: 0xffc070, emissiveIntensity: 1.5, roughness: 0.4 },
+  led_aus:      { color: 0x4a4a48, roughness: 0.5 },
+  led_gaming:   { color: 0xd6b3ff, emissive: 0xa24dff, emissiveIntensity: 1.6, roughness: 0.4 },
+  led_tv:       { color: 0x8aa4ff, emissive: 0x2f4cff, emissiveIntensity: 0.8, roughness: 0.4 },
   led_rgb:      { color: 0x9fd0ff, emissive: 0x6fb0ff, emissiveIntensity: 1.5, roughness: 0.4 },
   // Deko / Regal
   gold:         { color: 0xd4a93a, roughness: 0.25, metalness: 1.0 },

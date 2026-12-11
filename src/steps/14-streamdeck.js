@@ -23,7 +23,7 @@ export function baueStreamdeck(ctx, pos, dreh = 0) {
   const farben = ['led_rgb', 'touch_glas', 'led_warm', 'touch_glas'];
   for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) {
     const t = TASTEN[r * 8 + c];
-    add(new THREE.BoxGeometry(17, 3, 17), t ? t[1] : farben[(r + c) % 4], -SD.b / 2 + 14 + c * 22, SD.d / 2 + 1.5, -SD.t / 2 + 19 + r * 25, kipp, t ? { label: `Stream Deck: ${t[0].label}`, ...t[0] } : null);
+    add(new THREE.BoxGeometry(17, 3, 17), t ? t[1] : farben[(r + c) % 4], -SD.b / 2 + 14 + c * 22, SD.d / 2 + 1.5, -SD.t / 2 + 19 + r * 25, kipp, t ? { ...t[0], label: `Stream Deck: ${t[0].label}` } : null);
   }
   g.add(kipp);
   add(new THREE.BoxGeometry(120, 40, 60), 'kunststoff_schwarz', 0, 20, 10, g);   // Ständer

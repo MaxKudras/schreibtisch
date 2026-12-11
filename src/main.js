@@ -230,7 +230,7 @@ function applyVisibility() {
       h.el.classList.toggle('blass', state.hint != null && state.hint !== h.nr);
     }
   }
-  if (state.current) {
+  if (state.current && !state.animiert) {
     const changes = diff(state.current, state.previous, state.index);
     renderOverlay(changes);
   }
@@ -330,7 +330,7 @@ function renderParams() {
       for (const pr of d.presets) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = `${pr.label} · ${pr.wert / f} ${d.einheit ?? 'mm'}`;
+        b.textContent = d.einheit === '' ? pr.label : `${pr.label} · ${pr.wert / f} ${d.einheit ?? 'mm'}`;
         if (val === pr.wert) b.className = 'active';
         b.addEventListener('click', () => {
           apply(pr.wert / f);
@@ -354,6 +354,11 @@ function renderParams() {
     const sum = document.createElement('summary'); sum.textContent = `Weitere Regler (${weitere.length})`;
     det.append(sum, ...weitere);
     kinder.push(det);
+  }
+  if (defs.some((d) => d.klick)) {
+    const tipp = document.createElement('p'); tipp.className = 'tipp';
+    tipp.textContent = 'Tipp: Schubladen, Klappen, Türen, Drucker, Knöpfe und Stream-Deck-Tasten direkt im Modell antippen.';
+    kinder.unshift(tipp);
   }
   $('params').replaceChildren(...kinder);
 }
@@ -449,8 +454,88 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   const hit = raycaster.intersectObject(state.current.root, true).find((h) => h.object.visible && h.object.userData.partId);
+  const aktion = hit && aktionFuer(hit.object);
+  if (aktion && fuehreAus(aktion)) return;   // Bedienelement angetippt → ausführen statt auswählen
   selectPart(hit ? hit.object.userData.partId : null);
 });
+// Mauszeiger: Hand über bedienbaren Teilen (nur Maus, gedrosselt)
+let hoverZeit = 0;
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || !state.current || e.buttons) return;
+  const jetzt = performance.now(); if (jetzt - hoverZeit < 120) return; hoverZeit = jetzt;
+  const r = renderer.domElement.getBoundingClientRect();
+  raycaster.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+  const hit = raycaster.intersectObject(state.current.root, true).find((h) => h.object.visible && h.object.userData.partId);
+  const a = hit && aktionFuer(hit.object);
+  renderer.domElement.style.cursor = a && aktionZiele(a) ? 'pointer' : '';
+});
+
+// ---------- Bedienung im Modell: Teile/Knöpfe antippen ----------
+// Ein Mesh kann userData.aktion tragen ({ label, setze: {param: wert}, umschalten: 'param', werte: [...] }),
+// sonst gilt: Regler mit klick: ['teil-id', 'praefix-'] schalten beim Antippen des Teils um (klickWerte oder min/max).
+function aktionFuer(obj) {
+  for (let o = obj; o; o = o.parent) if (o.userData && o.userData.aktion) return o.userData.aktion;
+  const id = obj.userData.partId;
+  for (const d of Object.values(paramDefs(steps, state.index))) {
+    if (d.klick && d.klick.some((k) => (k.endsWith('-') ? id.startsWith(k) : id === k))) return { label: d.label, umschalten: d.name, werte: d.klickWerte };
+  }
+  return null;
+}
+function aktionZiele(aktion) {
+  const defs = paramDefs(steps, state.index), ziel = {};
+  if (aktion.setze) for (const k of Object.keys(aktion.setze)) if (defs[k]) ziel[k] = Math.min(defs[k].max, Math.max(defs[k].min, aktion.setze[k]));
+  const d = aktion.umschalten && defs[aktion.umschalten];
+  if (d) {
+    const w = aktion.werte && aktion.werte.length ? aktion.werte : [d.min, d.max];
+    const jetzt = state.params[d.name] ?? d.start;
+    let i = 0; w.forEach((v, k) => { if (Math.abs(v - jetzt) < Math.abs(w[i] - jetzt)) i = k; });
+    ziel[d.name] = Math.min(d.max, Math.max(d.min, w[(i + 1) % w.length]));
+  }
+  return Object.keys(ziel).length ? ziel : null;
+}
+function fuehreAus(aktion) {
+  const ziel = aktionZiele(aktion);
+  if (!ziel) { if (aktion.setze || aktion.umschalten) { toast(`${aktion.label} – funktioniert ab dem Schritt „Bedienung“`); return true; } return false; }
+  toast(aktion.label);
+  animiereParams(ziel);
+  return true;
+}
+let toastTimer = null;
+function toast(text) {
+  let el = $('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; host.appendChild(el); }
+  el.textContent = text; el.classList.add('sichtbar');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('sichtbar'), 1600);
+}
+let anim = null;
+function animiereParams(ziel) {
+  const defs = paramDefs(steps, state.index);
+  const start = {}; for (const k of Object.keys(ziel)) start[k] = state.params[k] ?? defs[k].start;
+  if (anim) cancelAnimationFrame(anim);
+  const t0 = performance.now(), dauer = 450;
+  const schritt = () => {
+    const t = Math.min(1, (performance.now() - t0) / dauer), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    for (const k of Object.keys(ziel)) {
+      const d = defs[k], diskret = d.max - d.min <= 10;
+      state.params[k] = diskret || t === 1 ? ziel[k] : Math.round(start[k] + (ziel[k] - start[k]) * e);
+    }
+    if (t < 1) { zwischenbild(); anim = requestAnimationFrame(schritt); return; }
+    anim = null; state.animiert = false;
+    const k0 = Object.keys(ziel)[0];
+    setParam(k0, ziel[k0]);
+  };
+  state.animiert = true;
+  anim = requestAnimationFrame(schritt);
+}
+/** Während einer Bewegung nur das aktuelle Modell neu bauen (ohne Vergleich) – schneller. */
+function zwischenbild() {
+  for (const m of [state.current, state.previous]) if (m) { scene.remove(m.root); disposeModel(m); }
+  state.previous = null;
+  try { state.current = buildModel(steps, state.index, state.params, { hinweise: true }); } catch (err) { state.current = null; showError(err); return; }
+  scene.add(state.current.root);
+  clearOverlay();
+  applyVisibility();
+}
 
 // ---------- Bedienung ----------
 $('b-prev').addEventListener('click', () => goTo(state.index - 1, { fly: true }));
@@ -552,6 +637,13 @@ flyTo(steps[state.index].kamera ?? VIEWS.perspektive, true);
 // Test-/Automatisierungs-Schnittstelle (tools/check.mjs, tools/screenshot.mjs)
 window.__desk = {
   count: steps.length,
+  // Test: Teil antippen (erstes Mesh mit Aktion; optional nach Aktions-Label filtern)
+  tippe: (id, label) => {
+    const p = state.current && state.current.parts.get(id); if (!p) return null;
+    let a = null;
+    p.obj.traverse((o) => { if (!a && o.isMesh) { const x = aktionFuer(o); if (x && (!label || x.label === label)) a = x; } });
+    if (!a) return null; fuehreAus(a); return a.label;
+  },
   goTo: (n) => goTo(n),
   view: (name) => flyTo(name === 'schritt' ? steps[state.index].kamera ?? VIEWS.perspektive : VIEWS[name], true),
   current: () => state.index,
@@ -562,6 +654,7 @@ window.__desk = {
   },
   error: () => ($('error').hidden ? null : $('error').textContent),
   params: () => Object.values(paramDefs(steps, state.index)),
+  werte: () => ({ ...state.params }),
   setParam: (name, value) => setParam(name, value),
   ready: true,
 };

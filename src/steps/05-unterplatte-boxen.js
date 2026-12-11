@@ -62,6 +62,7 @@ export default {
   parameter: {
     tischhoehe: {
       label: 'Höhe obere Platte (Oberkante)', min: MIN_HOEHE, max: 2000, start: 750, schritt: 5, einheit: 'cm',
+      klick: ['handschalter'], klickWerte: [750, 1100, 2000],
       presets: [
         { label: 'Sitzen', wert: 750 },
         { label: 'Stehen', wert: 1100 },

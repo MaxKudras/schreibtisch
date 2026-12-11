@@ -20,7 +20,7 @@ export default {
     'Über dem Drucker nur ~14 cm Luft: zum Deckel-Öffnen/Rollenwechsel rausziehen. AMS/Rolle nicht eingeplant.',
   ],
   parameter: {
-    drucker: { label: 'Drucker rausziehen', min: 0, max: 450, start: 0, schritt: 10, einheit: 'cm',
+    drucker: { label: 'Drucker rausziehen', min: 0, max: 450, start: 0, schritt: 10, einheit: 'cm', klick: ['drucker-'],
       presets: [{ label: 'Drin', wert: 0 }, { label: 'Raus', wert: 450 }] },
   },
   ansicht: { parameter: { tischhoehe: 1100, drucker: 300, schubladen: 0 } },

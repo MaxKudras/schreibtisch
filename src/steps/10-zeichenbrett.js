@@ -24,9 +24,9 @@ export default {
     'Die Magnetschiene oben gibt es dadurch nur noch an den festen Stücken.',
   ],
   parameter: {
-    zeichenbrett: { label: 'Zeichenbrett hochklappen', min: 0, max: 75, start: 0, schritt: 5, einheit: '°',
+    zeichenbrett: { label: 'Zeichenbrett hochklappen', min: 0, max: 75, start: 0, schritt: 5, einheit: '°', klick: ['zeichenbrett'], klickWerte: [0, 60],
       presets: [{ label: 'Flach', wert: 0 }, { label: 'Zeichnen', wert: 60 }] },
-    verlaengerung: { label: 'Verlängerung ausklappen', min: 0, max: 180, start: 0, schritt: 5, einheit: '°',
+    verlaengerung: { label: 'Verlängerung ausklappen', min: 0, max: 180, start: 0, schritt: 5, einheit: '°', klick: ['zeichenbrett-verlaengerung'],
       presets: [{ label: 'Eingeklappt', wert: 0 }, { label: 'Ausgeklappt', wert: 180 }] },
   },
   ansicht: { parameter: { tischhoehe: 750, zeichenbrett: 60, verlaengerung: 180 } },

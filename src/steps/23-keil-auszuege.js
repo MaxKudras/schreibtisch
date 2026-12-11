@@ -37,7 +37,7 @@ export default {
   ],
   offeneFragen: ['Höhen 4 → 12 cm und Lage angenommen; hinten begrenzen Kabelwanne und Drucker die Tiefe (33 cm).'],
   parameter: {
-    auszuege: { label: 'Keil-Auszüge öffnen', min: 0, max: 300, start: 0, schritt: 10, einheit: 'cm',
+    auszuege: { label: 'Keil-Auszüge öffnen', min: 0, max: 300, start: 0, schritt: 10, einheit: 'cm', klick: ['keil-auszug-'],
       presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 300 }] },
   },
   ansicht: { parameter: { tischhoehe: 1100, auszuege: 250, drucker: 0, schubladen: 0 } },
