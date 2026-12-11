@@ -18,6 +18,7 @@ import streamdeck from './14-streamdeck.js';
 import kontrollzentrum from './15-kontrollzentrum.js';
 import licht from './16-licht.js';
 import regal from './17-regal.js';
+import skadis from './18-skadis.js';
 
 export const steps = [
   raum,
@@ -38,4 +39,5 @@ export const steps = [
   kontrollzentrum,
   licht,
   regal,
+  skadis,
 ];
