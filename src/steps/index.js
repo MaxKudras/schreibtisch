@@ -90,6 +90,7 @@ import stromSmart from './86-strom-smart.js';
 import ablageKleinkram from './87-ablage-kleinkram.js';
 import projektlager from './88-projektlager.js';
 import luftfeuchte from './89-luftfeuchte.js';
+import tageslichtFenster from './90-tageslicht-fenster.js';
 
 export const steps = [
   raum,
@@ -182,4 +183,5 @@ export const steps = [
   ablageKleinkram,
   projektlager,
   luftfeuchte,
+  tageslichtFenster,
 ];

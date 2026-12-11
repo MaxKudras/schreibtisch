@@ -312,3 +312,27 @@ export function tutorial() {
     g.beginPath(); g.arc(280, 281, 9, 0, 7); g.fill();
   });
 }
+
+/** Tageslicht-Fenster (Schritt 90): Himmel je Szene. 0 = aus, 1–7 = Morgenröte … Sterne. */
+export const HIMMEL = ['Aus', 'Morgenröte', 'Sonnenaufgang', 'Mittag', 'Sonnenuntergang', 'Abendrot', 'Nacht mit Mond', 'Nacht mit Sternen'];
+export function himmel(i) {
+  return bild(`himmel-${i}`, 512, 384, (g, w, h, r) => {
+    const verl = [
+      ['#08090c', '#08090c'], ['#2a2a5e', '#f08a6a'], ['#6fa8e0', '#ffd28a'], ['#3f8fe8', '#bfe2ff'],
+      ['#4a5fa8', '#ff9a4a'], ['#3a1f4e', '#e2523a'], ['#050a1e', '#16264a'], ['#02030a', '#0a1030'],
+    ][i];
+    const lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, verl[0]); lg.addColorStop(1, verl[1]);
+    g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    if (i === 0) return;
+    const sonne = { 1: [380, 330, 40, '#ffb08a'], 2: [330, 280, 46, '#fff0b0'], 3: [256, 90, 50, '#fffbe8'], 4: [170, 290, 50, '#ffc060'], 5: [120, 350, 44, '#ff7a40'], 6: [370, 90, 34, '#f4f1e0'] }[i];
+    if (sonne) {
+      const [x, y, rad, f] = sonne;
+      const rg = g.createRadialGradient(x, y, 0, x, y, rad * 4); rg.addColorStop(0, f); rg.addColorStop(0.25, f); rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, w, h);
+      g.fillStyle = f; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+    }
+    if (i >= 6) for (let k = 0; k < (i === 7 ? 260 : 70); k++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.7})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    if (i >= 1 && i <= 5) for (let k = 0; k < 5; k++) { g.fillStyle = i === 3 ? 'rgba(255,255,255,0.75)' : 'rgba(255,190,160,0.35)'; const x = r() * w, y = 40 + r() * 160; [0, 30, 60].forEach((dx, j) => { g.beginPath(); g.arc(x + dx, y - (j === 1 ? 12 : 0), 26, 0, Math.PI * 2); g.fill(); }); }
+    g.fillStyle = 'rgba(20,24,30,0.9)'; g.fillRect(w / 2 - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6);   // Sprossen
+  });
+}
