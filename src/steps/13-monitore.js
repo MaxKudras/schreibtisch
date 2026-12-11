@@ -3,7 +3,7 @@
 
 const DECKE = 2500;
 export const UW = { b: 1195, h: 362, R: 1800, z: 1200, unten: 170 };     // Samsung Odyssey 49″ (Gehäuse), 1800R
-export const OBEN = { b: 712, h: 400, abstand: 28 };
+export const OBEN = { b: 948, h: 400, abstand: 28 };   // Korrektur 11.12.: 40″ 21:9 (vorher 32″ 16:9, 712 breit) – gleiche Höhe
 export const LEISTE = { b: 700, h: 130, unten: 25 };
 export const VERT = { b: 340, h: 600, x: 810, z: 1300, dreh: -25 };
 const STANGE = { x: 0, z0: 1005, z1: 1045, b: 50, h: 1000 };
@@ -79,7 +79,7 @@ export default {
 
     // --- Markierungen
     ctx.hinweis('Hauptmonitor: Samsung Odyssey 49″ Ultrawide (gekrümmt).', [0, uwY, UW.z + 30], { masse: ['mass-uw-breite'], details: ['1195 × 362 mm Gehäuse, 1800R.', `Unterkante ${UW.unten} mm über der Platte.`] });
-    ctx.hinweis('Zweiter großer Monitor darüber (Modell offen).', [0, obenY + OBEN.h / 2, UW.z + 30], { masse: ['mass-monitor-oberkante', 'mass-decke-luft'], details: ['Platzhalter 32″ (712 × 400).', 'Über ~154 cm Tischhöhe stößt er an die Decke!'] });
+    ctx.hinweis('Zweiter großer Monitor darüber (Modell offen).', [0, obenY + OBEN.h / 2, UW.z + 30], { masse: ['mass-monitor-oberkante', 'mass-decke-luft'], details: ['Platzhalter 40″ 21:9 (948 × 400) – Korrektur 11.12., vorher 32″.', 'Über ~154 cm Tischhöhe stößt er an die Decke!'] });
     ctx.hinweis('Seitenmonitor hochkant (Platzhalter).', [VERT.x, H + UW.unten + VERT.h / 2, VERT.z + 30], { details: ['Platzhalter 27″ hochkant (340 × 600), rechts, zur Person gedreht.'] });
     ctx.hinweis('Schmaler Leisten-Monitor für Musik, Discord, Dokumente.', [0, H + LEISTE.unten + LEISTE.h / 2, UW.z + 90], { details: ['Platzhalter 700 × 130 mm, leicht geneigt.'] });
     ctx.hinweis('Monitorstange auf der festen Leiste – fährt mit.', [0, H + STANGE.h - 50, STANGE.z1], { details: ['Stange 50 × 40 mm, 1 m hoch (angenommen).'] });

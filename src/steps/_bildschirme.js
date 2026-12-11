@@ -73,21 +73,110 @@ export function dashboard() {
 
 /** Leisten-Monitor: Musik, Discord, System. */
 export function leiste() {
-  return bild('leiste', 1400, 260, (g, w, h) => {
+  return bild('leiste-2', 1400, 260, (g, w, h) => {
     g.fillStyle = '#0c0d12'; g.fillRect(0, 0, w, h);
-    const cover = g.createLinearGradient(20, 20, 220, 220); cover.addColorStop(0, '#ff4f8b'); cover.addColorStop(1, '#5a2dff');
-    rund(g, 20, 20, 220, 220, 14, cover);
-    g.font = 'bold 34px sans-serif'; g.fillStyle = '#fff'; g.fillText('Midnight Drive', 260, 80);
-    g.font = '24px sans-serif'; g.fillStyle = '#9aa3b5'; g.fillText('Synthwave Mix', 260, 118);
-    rund(g, 260, 170, 300, 8, 4, '#2b2f3a'); rund(g, 260, 170, 190, 8, 4, '#1ed760');
-    for (let i = 0; i < 24; i++) { const bh = 20 + Math.abs(Math.sin(i * 1.7)) * 50; rund(g, 600 + i * 12, 200 - bh, 8, bh, 3, '#1ed760'); }
-    rund(g, 920, 16, 230, 228, 14, '#1b1d2a'); g.font = 'bold 22px sans-serif'; g.fillStyle = '#8c9eff'; g.fillText('# voice', 940, 52);
-    ['Alex', 'Lena', 'Tom'].forEach((n, i) => { g.fillStyle = ['#5865f2', '#eb459e', '#3ba55d'][i]; g.beginPath(); g.arc(956, 92 + i * 50, 16, 0, 7); g.fill(); g.font = '22px sans-serif'; g.fillStyle = '#dcddde'; g.fillText(n, 984, 100 + i * 50); });
-    rund(g, 1170, 16, 214, 228, 14, '#15181f');
-    [['CPU', 0.42, '#6fd3ff'], ['GPU', 0.71, '#ff7a45'], ['RAM', 0.55, '#9dff7a']].forEach(([n, v, f], i) => {
-      g.font = '20px sans-serif'; g.fillStyle = '#9aa3b5'; g.fillText(n, 1186, 56 + i * 66);
-      rund(g, 1186, 66 + i * 66, 180, 12, 6, '#2b2f3a'); rund(g, 1186, 66 + i * 66, 180 * v, 12, 6, f);
+    const cover = g.createLinearGradient(20, 20, 200, 200); cover.addColorStop(0, '#ff4f8b'); cover.addColorStop(1, '#5a2dff');
+    rund(g, 16, 20, 200, 200, 14, cover);
+    g.font = 'bold 30px sans-serif'; g.fillStyle = '#fff'; g.fillText('Midnight Drive', 232, 70);
+    g.font = '22px sans-serif'; g.fillStyle = '#9aa3b5'; g.fillText('Synthwave Mix', 232, 104);
+    rund(g, 232, 150, 240, 8, 4, '#2b2f3a'); rund(g, 232, 150, 150, 8, 4, '#1ed760');
+    g.fillStyle = '#c9d1e0'; g.font = '26px sans-serif'; g.fillText('⏮   ⏯   ⏭', 262, 210);
+    // Cheat-Sheet
+    rund(g, 496, 14, 330, 232, 14, '#16181f'); g.font = 'bold 22px sans-serif'; g.fillStyle = '#ffcb6b'; g.fillText('Cheat Sheet · Blender', 512, 46);
+    [['G / R / S', 'Bewegen/Drehen/Skalieren'], ['Tab', 'Edit-Modus'], ['Strg+R', 'Loop-Cut'], ['E', 'Extrudieren'], ['Num .', 'Fokus auf Auswahl']].forEach(([k, t], i) => {
+      rund(g, 512, 62 + i * 36, 104, 28, 6, '#2b2f3a'); g.font = 'bold 17px monospace'; g.fillStyle = '#fff'; g.fillText(k, 520, 82 + i * 36);
+      g.font = '17px sans-serif'; g.fillStyle = '#aab2c5'; g.fillText(t, 626, 82 + i * 36);
     });
+    // Legende (Farben im Setup)
+    rund(g, 840, 14, 300, 232, 14, '#16181f'); g.font = 'bold 22px sans-serif'; g.fillStyle = '#8c9eff'; g.fillText('Legende', 856, 46);
+    [['#4f8cff', 'IT / Windows-PC'], ['#ff9b3d', 'Linux'], ['#b46bff', 'Workload-Server'], ['#3ddc84', 'Management / Homelab'], ['#ffd34d', 'Netzwerk (Router/Switch)']].forEach(([f, t], i) => {
+      rund(g, 856, 64 + i * 36, 24, 24, 5, f); g.font = '18px sans-serif'; g.fillStyle = '#dcddde'; g.fillText(t, 890, 83 + i * 36);
+    });
+    // Status
+    rund(g, 1154, 14, 232, 232, 14, '#15181f');
+    [['CPU', 0.42, '#6fd3ff'], ['GPU', 0.71, '#ff7a45'], ['RAM', 0.55, '#9dff7a']].forEach(([n, v, f], i) => {
+      g.font = '18px sans-serif'; g.fillStyle = '#9aa3b5'; g.fillText(n, 1170, 46 + i * 52);
+      rund(g, 1170, 54 + i * 52, 200, 11, 6, '#2b2f3a'); rund(g, 1170, 54 + i * 52, 200 * v, 11, 6, f);
+    });
+    g.font = '18px sans-serif'; g.fillStyle = '#3ddc84'; g.fillText('● Druck 63 % · 41 min', 1170, 212);
+    g.fillStyle = '#ffcb6b'; g.fillText('● Backup 02:00', 1170, 236);
+  });
+}
+
+/** Oberer Monitor (40″ 21:9): Tutorial-Video, Dokumentation, Monitoring – drei Fenster nebeneinander. */
+export function arbeitOben() {
+  return bild('arbeit-oben', 2100, 900, (g, w, h, r) => {
+    g.fillStyle = '#0d0f15'; g.fillRect(0, 0, w, h);
+    // Video (YouTube-Tutorial)
+    rund(g, 20, 20, 1000, 640, 16, '#000');
+    const v = g.createLinearGradient(20, 20, 1020, 620); v.addColorStop(0, '#203a5c'); v.addColorStop(1, '#0b1422'); rund(g, 30, 30, 980, 551, 10, v);
+    g.fillStyle = '#3f6fae'; g.beginPath(); g.moveTo(330, 470); g.lineTo(520, 260); g.lineTo(690, 470); g.fill();      // Werkstück
+    g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(520, 305, 56, 0, 7); g.fill();
+    g.fillStyle = '#ff0033'; g.beginPath(); g.moveTo(500, 275); g.lineTo(500, 335); g.lineTo(552, 305); g.fill();
+    rund(g, 30, 590, 980, 8, 4, '#3a3a3a'); rund(g, 30, 590, 410, 8, 4, '#ff0033');
+    g.font = 'bold 34px sans-serif'; g.fillStyle = '#fff'; g.fillText('ESP32 + Sensoren löten – Tutorial', 34, 640);
+    rund(g, 20, 676, 1000, 204, 16, '#151821');
+    for (let i = 0; i < 3; i++) { rund(g, 36, 694 + i * 60, 110, 50, 6, ['#5a2dff', '#e2563b', '#2f9c6b'][i]); rund(g, 160, 700 + i * 60, 380 + i * 90, 14, 6, '#3a3f4d'); rund(g, 160, 722 + i * 60, 220, 12, 6, '#2a2e38'); }
+    // Dokumentation
+    rund(g, 1040, 20, 560, 860, 16, '#f4f5f7');
+    g.font = 'bold 30px sans-serif'; g.fillStyle = '#1b1e27'; g.fillText('Doku: ESP32 Pinout', 1066, 66);
+    for (let i = 0; i < 26; i++) { const l = 300 + r() * 200; rund(g, 1066, 96 + i * 30, (i % 7 === 0 ? 220 : l), 12, 6, i % 7 === 0 ? '#2f6fde' : '#b9bec9'); }
+    rund(g, 1066, 520, 500, 160, 10, '#1b1e27'); for (let i = 0; i < 5; i++) rund(g, 1084, 540 + i * 26, 200 + r() * 240, 10, 5, ['#c792ea', '#82aaff', '#c3e88d', '#f78c6c', '#ffcb6b'][i]);
+    // Monitoring
+    rund(g, 1620, 20, 460, 860, 16, '#141822');
+    g.font = 'bold 28px sans-serif'; g.fillStyle = '#e8eefc'; g.fillText('Monitoring', 1644, 64);
+    [['homelab-01', '#3ddc84', 0.34], ['workload', '#b46bff', 0.82], ['nas', '#3ddc84', 0.51], ['router', '#ffd34d', 0.12]].forEach(([n, f, v], i) => {
+      const y = 96 + i * 120; rund(g, 1640, y, 420, 104, 12, '#1c2130');
+      g.fillStyle = f; g.beginPath(); g.arc(1664, y + 30, 9, 0, 7); g.fill(); g.font = '22px sans-serif'; g.fillStyle = '#c9d0ee'; g.fillText(n, 1684, y + 38);
+      g.strokeStyle = f; g.lineWidth = 3; g.beginPath(); for (let k = 0; k <= 24; k++) { const x = 1656 + k * 16, yy = y + 88 - (Math.sin(k / 2 + i) * 0.3 + v) * 40 - r() * 10; if (k) g.lineTo(x, yy); else g.moveTo(x, yy); } g.stroke();
+    });
+    rund(g, 1640, 590, 420, 270, 12, '#1c2130'); g.font = '22px sans-serif'; g.fillStyle = '#8f9bb8'; g.fillText('Netz: 940 Mbit/s ↓  112 ↑', 1660, 630);
+    for (let k = 0; k < 18; k++) rund(g, 1660 + k * 22, 840 - (30 + r() * 150), 14, 30 + r() * 150, 4, k % 2 ? '#4f8cff' : '#3ddc84');
+  });
+}
+
+/** Seitenmonitor hochkant: Discord, Monitoring, Fortschritt – permanente Kommunikation + Status. */
+export function kommunikation() {
+  return bild('kommunikation', 600, 1060, (g, w, h, r) => {
+    g.fillStyle = '#313338'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1e1f22'; g.fillRect(0, 0, 64, 640);
+    for (let i = 0; i < 7; i++) { g.fillStyle = ['#5865f2', '#eb459e', '#3ba55d', '#faa61a', '#ed4245', '#5865f2', '#3ba55d'][i]; g.beginPath(); g.arc(32, 36 + i * 62, 22, 0, 7); g.fill(); }
+    g.font = 'bold 22px sans-serif'; g.fillStyle = '#f2f3f5'; g.fillText('# werkstatt', 80, 36);
+    const msg = [['Alex', '#5865f2', 'Druck fertig? 🙂'], ['Lena', '#eb459e', 'Schaltplan ist hochgeladen'], ['Tom', '#3ba55d', 'Server-Update läuft heute Nacht'], ['Du', '#faa61a', 'Ich löte gleich den Sensor ran']];
+    msg.forEach(([n, f, t], i) => { const y = 80 + i * 96; g.fillStyle = f; g.beginPath(); g.arc(98, y + 18, 16, 0, 7); g.fill();
+      g.font = 'bold 19px sans-serif'; g.fillText(n, 124, y + 14); g.font = '18px sans-serif'; g.fillStyle = '#dbdee1'; g.fillText(t, 124, y + 42); rund(g, 124, y + 54, 200 + r() * 180, 10, 5, '#404249'); });
+    rund(g, 74, 488, 508, 40, 10, '#383a40'); g.font = '18px sans-serif'; g.fillStyle = '#949ba4'; g.fillText('🔊 voice: Alex, Lena, Tom', 88, 515);
+    rund(g, 74, 540, 508, 90, 10, '#2b2d31'); g.fillStyle = '#3ba55d'; g.font = '18px sans-serif'; g.fillText('● Alex spricht …', 90, 570); rund(g, 90, 590, 300, 10, 5, '#3ba55d');
+    // Monitoring + Fortschritt
+    g.fillStyle = '#16181d'; g.fillRect(0, 650, w, h - 650);
+    g.font = 'bold 22px sans-serif'; g.fillStyle = '#e8eefc'; g.fillText('Status & Fortschritt', 20, 690);
+    [['3D-Druck: Gehäuse', 0.63, '#3ddc84'], ['Render: Szene_07', 0.28, '#b46bff'], ['Backup → NAS', 0.91, '#4f8cff'], ['Download: ISO', 0.47, '#ffcb6b']].forEach(([t, v, f], i) => {
+      const y = 716 + i * 62; g.font = '18px sans-serif'; g.fillStyle = '#c9d0ee'; g.fillText(t, 20, y + 18); g.fillText(Math.round(v * 100) + ' %', 520, y + 18);
+      rund(g, 20, y + 30, 560, 12, 6, '#2b2f3a'); rund(g, 20, y + 30, 560 * v, 12, 6, f);
+    });
+    [['CPU', '41 %'], ['GPU', '67 °C'], ['Homelab', '7/7 ok']].forEach(([n, v], i) => { rund(g, 20 + i * 190, 970, 176, 70, 10, '#1f232d'); g.font = '16px sans-serif'; g.fillStyle = '#8f9bb8'; g.fillText(n, 34 + i * 190, 996); g.font = 'bold 24px sans-serif'; g.fillStyle = '#fff'; g.fillText(v, 34 + i * 190, 1028); });
+  });
+}
+
+/** Textkonsole (direkter Server-/Gerätezugriff ohne Weboberfläche). w × h in Pixeln passend zum Monitor. */
+export function konsole(key, w, h, titel, farbe, zeilen) {
+  return bild(`konsole-${key}`, w, h, (g) => {
+    g.fillStyle = '#05070a'; g.fillRect(0, 0, w, h);
+    g.fillStyle = farbe; g.fillRect(0, 0, w, 44);
+    g.font = 'bold 26px monospace'; g.fillStyle = '#0b0d12'; g.fillText(titel, 16, 31);
+    const zh = Math.max(24, Math.min(34, (h - 70) / Math.max(zeilen.length + 2, 12)));
+    g.font = `${Math.round(zh * 0.72)}px monospace`;
+    zeilen.forEach((z, i) => { g.fillStyle = z.startsWith('!') ? farbe : '#c8d0dc'; g.fillText(z.replace(/^!/, ''), 18, 70 + i * zh); });
+    g.fillStyle = farbe; g.fillRect(18, 70 + zeilen.length * zh - zh * 0.7, zh * 0.5, zh * 0.8);
+  });
+}
+
+/** Kleines Quellen-Schild (welcher Rechner gerade auf dem Monitor ist). */
+export function quelleSchild(text, farbe) {
+  return bild(`quelle-${text}`, 512, 96, (g, w, h) => {
+    rund(g, 0, 0, w, h, 22, 'rgba(10,12,16,0.92)');
+    g.fillStyle = farbe; g.beginPath(); g.arc(46, h / 2, 22, 0, 7); g.fill();
+    g.font = 'bold 40px sans-serif'; g.fillStyle = '#fff'; g.fillText(text, 84, h / 2 + 14);
   });
 }
 
