@@ -682,5 +682,6 @@ window.__desk = {
   werte: () => ({ ...state.params }),
   setParam: (name, value) => setParam(name, value),
   raumlicht: (name) => setRaumlicht(name),
+  kamera: (pos, ziel) => { camTween = null; camera.position.set(...pos); controls.target.set(...ziel); controls.update(); },
   ready: true,
 };
