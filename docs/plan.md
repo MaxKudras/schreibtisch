@@ -108,6 +108,8 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 85 | **Stuhl: ergonomisch, gepolstert, Armlehnen → Sitzerweiterung, Kissen, Beinauflage, Synchron, Forward Tilt** (11.12.) | – | ✅ gebaut (Schritt 81) – alles per Regler/Antippen |
 | 86 | **Overengineered Zukunftsplan (Organisation, IT, Gesundheit, Management, Kleinigkeiten, links extra)** (11.12.) | alle | 💡 `docs/zukunftsplan.md` – wartet auf Auswahl |
 | 87 | **Nummern für Klappfächer/Klapp-Schubladen, Klappfächer fahren heraus; Kabel-Wirbelsäule hinter das linke Bein; Eck-Regal + Schubladen-Turm getrennt** (11.12.) | 6, 30, 3, 74 | ✅ Korrekturen 11/33, 08, 72 |
+| 88 | **Eck-Regal L-förmig + zusätzlich links an der Hauptplatte** (11.12.) | 74 | ✅ gebaut (Schritt 83) – Schenkel nach vorne angenommen |
+| 89 | **Abgleich ChatGPT-Anforderungen + Vorschläge aus der ChatGPT-Ausgabe** (11.12.) | alle | 💡 `docs/abgleich-chatgpt.md` (Teil A Lücken, Teil B B1–B44) – wartet auf Freigabe |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
