@@ -7,7 +7,9 @@ const DECKE = 2500;
 export const UW = { b: 1195, h: 362, R: 1800, z: 1200, unten: 118 };     // Samsung Odyssey 49″ (Gehäuse), 1800R
 export const OBEN = { b: 948, h: 400, abstand: 12, kipp: 10 };            // 40″ 21:9; kipp = nach vorne geneigt (°)
 export const LEISTE = { b: 700, h: 130, mitte: 64, kipp: 45, z: 1265 };   // mitte = Höhe der Mitte über der Platte; kipp = nach hinten (°)
-export const VERT = { b: 340, h: 600, x: 768, z: 1375, dreh: -25 };
+export const VERT = { b: 340, h: 600, x: 768, z: 1375, dreh: -25, unten: 118 };
+// Korrektur 11.12. (3): Nutzer stellt Höhen + Seitenmonitor selbst ein (Regler, 1-mm-Schritte). Die Werte oben sind nur
+// Startwerte – build() überschreibt sie mit den Reglern, alle späteren Schritte lesen dieselben Objekte.
 
 /** Lage des oberen Monitors (Gehäuse 420 hoch, kippt um die Unterkante nach vorne). */
 export function obenLage(H) {
@@ -32,12 +34,21 @@ export default {
     'Halterung als Stange an der festen Leiste angenommen (Arme/Stange?).',
     'Oberer, vertikaler und Leisten-Monitor: Modelle offen (Platzhalter). Vertikaler Monitor rechts angenommen.',
   ],
+  parameter: {
+    mon_uw: { label: 'Ultrawide: Unterkante über Platte', min: 60, max: 400, start: 118, schritt: 1, einheit: 'mm' },
+    mon_oben: { label: 'Oberer Monitor: Abstand über dem Ultrawide', min: 0, max: 300, start: 12, schritt: 1, einheit: 'mm' },
+    mon_leiste: { label: 'Leiste: Mitte über Platte', min: 56, max: 300, start: 64, schritt: 1, einheit: 'mm' },
+    mon_vert: { label: 'Seitenmonitor: Unterkante über Platte', min: 0, max: 400, start: 118, schritt: 1, einheit: 'mm' },
+    mon_vert_x: { label: 'Seitenmonitor: seitlich (kleiner = näher am Odyssey)', min: 700, max: 950, start: 768, schritt: 1, einheit: 'mm' },
+  },
   ansicht: { parameter: { tischhoehe: 750, klappe: 0 } },
   kamera: { position: [0.35, 1.45, 3.35], ziel: [0.1, 1.15, 1.3] },
 
   build(ctx) {
     const { THREE } = ctx;
     const H = ctx.param('tischhoehe');
+    UW.unten = ctx.param('mon_uw'); OBEN.abstand = ctx.param('mon_oben'); LEISTE.mitte = ctx.param('mon_leiste');
+    VERT.unten = ctx.param('mon_vert'); VERT.x = ctx.param('mon_vert_x');
     const schwarz = ctx.mat('kunststoff_schwarz');
     const mesh = (id, geo, mat, x, y, z) => {
       const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.userData.partId = id; return m;
@@ -66,7 +77,7 @@ export default {
     ctx.box('monitor-leiste', { size: [LEISTE.b, LEISTE.h, 25], center: [0, H + LEISTE.mitte, LEISTE.z], rotation: [-LEISTE.kipp, 0, 0], material: 'platzhalter', name: 'Schmaler Leisten-Monitor (Modell offen)' });
 
     // --- Vertikaler Seitenmonitor rechts (Platzhalter), zur Person gedreht
-    ctx.box('monitor-vertikal', { size: [VERT.b, VERT.h, 25], center: [VERT.x, H + UW.unten + VERT.h / 2, VERT.z], rotation: [0, VERT.dreh, 0], material: 'platzhalter', name: 'Seitenmonitor hochkant (Modell offen)' });
+    ctx.box('monitor-vertikal', { size: [VERT.b, VERT.h, 25], center: [VERT.x, H + VERT.unten + VERT.h / 2, VERT.z], rotation: [0, VERT.dreh, 0], material: 'platzhalter', name: 'Seitenmonitor hochkant (Modell offen)' });
 
     // --- Arme von der Stange zu den Monitoren
     const arme = ctx.group('monitor-arme', { name: 'Monitorarme', material: 'alu' });
@@ -78,7 +89,7 @@ export default {
     };
     arm(0, uwY, UW.z - 20);
     arm(0, obenY + OBEN.h / 2, UW.z - 12);
-    arm(VERT.x - 60, H + UW.unten + VERT.h / 2, VERT.z - 40);
+    arm(VERT.x - 60, H + VERT.unten + VERT.h / 2, VERT.z - 40);
 
     // --- Maße
     const oberkante = Math.round(lage.obenY);
@@ -89,7 +100,13 @@ export default {
     // --- Markierungen
     ctx.hinweis('Hauptmonitor: Samsung Odyssey 49″ Ultrawide (gekrümmt).', [0, uwY, UW.z + 30], { masse: ['mass-uw-breite'], details: ['1195 × 362 mm Gehäuse, 1800R.', `Unterkante ${UW.unten} mm über der Platte.`] });
     ctx.hinweis('Zweiter großer Monitor darüber (Modell offen).', [0, obenY + OBEN.h / 2, UW.z + 30], { masse: ['mass-monitor-oberkante', 'mass-decke-luft'], details: ['Platzhalter 40″ 21:9 (948 × 400) – Korrektur 11.12., vorher 32″.', 'Über ~154 cm Tischhöhe stößt er an die Decke!'] });
-    ctx.hinweis('Seitenmonitor hochkant (Platzhalter).', [VERT.x, H + UW.unten + VERT.h / 2, VERT.z + 30], { details: ['Platzhalter 27″ hochkant (340 × 600), rechts, zur Person gedreht.'] });
+    const randVert = VERT.x - VERT.b / 2 * Math.cos(-VERT.dreh * Math.PI / 180) - UW.b / 2;
+    ctx.hinweis('Seitenmonitor hochkant (Platzhalter).', [VERT.x, H + VERT.unten + VERT.h / 2, VERT.z + 30], { details: ['Platzhalter 27″ hochkant (340 × 600), rechts, zur Person gedreht.'] });
+    ctx.hinweis('Monitor-Regler: Höhen + Seitenmonitor selbst einstellen (1 mm).', [-UW.b / 2 - 60, H + UW.unten + UW.h / 2, UW.z + 60], { details: [
+      `Ultrawide Unterkante: ${UW.unten} mm über der Platte`, `Oberer Monitor: ${OBEN.abstand} mm über dem Ultrawide`,
+      `Leiste (Mitte): ${LEISTE.mitte} mm über der Platte`, `Seitenmonitor Unterkante: ${VERT.unten} mm`,
+      `Seitenmonitor X ${VERT.x} mm → ca. ${Math.round(randVert)} mm Abstand zur Odyssey-Kante (vorne gemessen)`,
+      'Regler unter „Weitere Regler“ – sag mir einfach die Zahlen, dann trage ich sie fest ein.'] });
     ctx.hinweis('Schmaler Leisten-Monitor für Musik, Discord, Dokumente.', [0, H + LEISTE.mitte, LEISTE.z + 40], { details: ['Platzhalter 700 × 130 mm, 45° nach hinten gekippt (Korrektur 11.12.).'] });
     ctx.hinweis('Monitorstange auf der festen Leiste – fährt mit.', [0, H + STANGE.h - 50, STANGE.z1], { details: ['Stange 50 × 40 mm, 1 m hoch (angenommen).'] });
   },

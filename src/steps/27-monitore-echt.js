@@ -40,7 +40,7 @@ export default {
     const lage = obenLage(H), obenY = lage.unten;
     ctx.replace('monitor-oben', () => monitor('monitor-oben', 'Großer Monitor oben (40″ 21:9, 5K2K, angenommen)', OBEN.b, OBEN.h + 20, [0, lage.y, lage.z], [OBEN.kipp, 0, 0], arbeitOben()));
     ctx.replace('monitor-leiste', () => monitor('monitor-leiste', 'Leisten-Monitor (Musik, Cheat Sheets, Legende, Status)', LEISTE.b, LEISTE.h, [0, H + LEISTE.mitte, LEISTE.z], [-LEISTE.kipp, 0, 0], leiste()));
-    ctx.replace('monitor-vertikal', () => monitor('monitor-vertikal', 'Seitenmonitor 27″ hochkant', VERT.b, VERT.h, [VERT.x, H + UW.unten + VERT.h / 2, VERT.z], [0, VERT.dreh, 0], kommunikation()));
+    ctx.replace('monitor-vertikal', () => monitor('monitor-vertikal', 'Seitenmonitor 27″ hochkant', VERT.b, VERT.h, [VERT.x, H + VERT.unten + VERT.h / 2, VERT.z], [0, VERT.dreh, 0], kommunikation()));
     // Ultrawide: Bild (leuchtende Fläche, gekrümmt wie das Panel)
     ctx.update('monitor-ultrawide', (obj) => {
       const halb = Math.asin(UW.b / 2 / UW.R) * 0.95;
@@ -60,7 +60,7 @@ export default {
     ctx.dim('mass-mon-leiste', { from: [-LEISTE.b / 2, H + 10, UW.z + 120], to: [LEISTE.b / 2, H + 10, UW.z + 120], label: '700 × 130 mm' });
     ctx.hinweis('Großer Monitor oben: 40″ 21:9 (5K2K) – YouTube/Tutorials, Doku, Monitoring.', [0, lage.y, lage.z + 40], { masse: ['mass-mon-oben'], details: ['Korrektur 11.12.: größer (vorher 32″ 16:9), 10° nach vorne geneigt, nur 12 mm über dem Ultrawide.', 'Inhalt: Videos, Dokumentation, Tutorials, zusätzliche Arbeitsfenster, Monitoring.', 'Mit ihm geht der Tisch nur bis ca. 154 cm (Decke).'] });
     ctx.hinweis('Leisten-Monitor unter dem Ultrawide.', [0, H + LEISTE.mitte + 60, LEISTE.z + 20], { masse: ['mass-mon-leiste'], details: ['Musik, Cheat Sheets, Legenden, Statusanzeigen, kleine Programme – alles, was man regelmäßig kurz sehen/bedienen muss.'] });
-    ctx.hinweis('Seitenmonitor 27″ hochkant: Discord, Monitoring, Fortschritt.', [VERT.x, H + UW.unten + VERT.h / 2, VERT.z + 40], { details: ['340 × 600 mm, 25° zur Person gedreht.', 'Discord, Monitoring, Fortschrittsanzeigen, Hintergrundprogramme, Statusinfos, permanente Kommunikation.'] });
+    ctx.hinweis('Seitenmonitor 27″ hochkant: Discord, Monitoring, Fortschritt.', [VERT.x, H + VERT.unten + VERT.h / 2, VERT.z + 40], { details: ['340 × 600 mm, 25° zur Person gedreht.', 'Discord, Monitoring, Fortschrittsanzeigen, Hintergrundprogramme, Statusinfos, permanente Kommunikation.'] });
     ctx.hinweis('Hauptmonitor Samsung Odyssey 49″ Ultrawide.', [0, H + UW.unten + UW.h / 2, UW.z + 40], { details: ['1195 × 362 mm, 1800R gekrümmt.'] });
   },
 };

@@ -41,3 +41,17 @@ Oberkante des oberen Monitors = H + 960. Decke 2500 → **über ca. 154 cm Tisch
 - Hochkant-Monitor rechts enger an den Ultrawide: X 768, Z 1375 (Spalt ≈ 15 mm).
 - Monitorlicht (Schritt 16), Leuchten-/Licht-Positionen (Schritt 30) und KVM-Bild (Schritt 69) folgen der neuen Lage.
 - Annahmen: Kippwinkel oben 10°, Spalt 12 mm.
+
+## Korrektur 11.12. (3) – Regler für jeden Monitor (Nutzer)
+
+> „mache, dass ich die Monitore selber die Höhe anpassen kann, um dir zu sagen, welche Höhe ich für jeden Monitor haben will. Ich kann um 1 mm verschieben. Und den Seitenmonitor will ich mm für mm näher an den Odyssey schieben, bis er perfekt ist.“
+
+| Regler | Bedeutung | Start | Bereich |
+|---|---|---|---|
+| `mon_uw` | Ultrawide: Unterkante über der Platte | 118 | 60…400 mm |
+| `mon_oben` | Oberer Monitor: Abstand über dem Ultrawide | 12 | 0…300 mm |
+| `mon_leiste` | Leiste: Mitte über der Platte | 64 | 56…300 mm |
+| `mon_vert` | Seitenmonitor: Unterkante über der Platte | 118 | 0…400 mm |
+| `mon_vert_x` | Seitenmonitor seitlich (kleiner = näher am Odyssey) | 768 | 700…950 mm |
+
+Schrittweite überall 1 mm. Alles, was an den Monitoren hängt (Webcam, Monitorlicht, Bias-Licht, KVM-Bilder), folgt den Reglern.

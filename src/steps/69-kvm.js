@@ -73,7 +73,7 @@ export default {
     if (p.leiste !== 'win') ebene(gl, LEISTE.b - 14, LEISTE.h - 14, bild('leiste', p.leiste), 0, 0, 7.2);
     ebene(gl, 130, 24, schild(p.leiste), -LEISTE.b / 2 + 78, -LEISTE.h / 2 + 22, 7.8);
     // Seitenmonitor (hochkant, gedreht)
-    const gv = new THREE.Group(); gv.position.set(VERT.x, H + UW.unten + VERT.h / 2, VERT.z); gv.rotation.y = THREE.MathUtils.degToRad(VERT.dreh); t.g.add(gv);
+    const gv = new THREE.Group(); gv.position.set(VERT.x, H + VERT.unten + VERT.h / 2, VERT.z); gv.rotation.y = THREE.MathUtils.degToRad(VERT.dreh); t.g.add(gv);
     if (p.vert !== 'win') ebene(gv, VERT.b - 14, VERT.h - 14, bild('vert', p.vert), 0, 0, 7.2);
     ebene(gv, 130, 24, schild(p.vert), -VERT.b / 2 + 78, -VERT.h / 2 + 24, 7.8);
     // Ultrawide (gekrümmt)

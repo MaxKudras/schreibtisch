@@ -21,7 +21,7 @@ export default {
     const k = ctx.param('monitorlicht') / 100;
     const t = teil(ctx, 'monitorlicht-2', { name: `Monitorlicht hochkant + Bias-Licht (${Math.round(k * 100)} %)`, masse: 'Leiste 350 × 25 × 40', material: 'alu + LED' });
     // Leiste auf dem hochkant-Monitor (gedreht wie der Monitor)
-    const kopf = new THREE.Group(); kopf.position.set(VERT.x, H + UW.unten + VERT.h, VERT.z); kopf.rotation.y = THREE.MathUtils.degToRad(VERT.dreh); t.g.add(kopf);
+    const kopf = new THREE.Group(); kopf.position.set(VERT.x, H + VERT.unten + VERT.h, VERT.z); kopf.rotation.y = THREE.MathUtils.degToRad(VERT.dreh); t.g.add(kopf);
     const l = teil(ctx, 'monitorlicht-2', null, kopf);
     l.box(330, 22, 40, 'alu', 0, 12, 30);
     l.box(310, 3, 28, k > 0 ? 'led_warm' : 'led_aus', 0, 0.5, 40);
@@ -38,7 +38,7 @@ export default {
       t.box(b, 4, 4, k > 0 ? 'led_warm' : 'led_aus', 0, y, z);
       if (k > 0) ctx.glow(t.g, [0, y, z - 40], b * 1.1, 0xffd6a0, 0.28 * k);
     });
-    ctx.hinweis('Zweite Lichtleiste auf dem hochkant-Monitor.', [VERT.x, H + UW.unten + VERT.h + 60, VERT.z], { details: ['35 cm, leuchtet Organizer + Maus aus.', 'Gedimmt mit dem Monitorlicht-Regler.'] });
+    ctx.hinweis('Zweite Lichtleiste auf dem hochkant-Monitor.', [VERT.x, H + VERT.unten + VERT.h + 60, VERT.z], { details: ['35 cm, leuchtet Organizer + Maus aus.', 'Gedimmt mit dem Monitorlicht-Regler.'] });
     ctx.hinweis('Bias-Licht hinter den Monitoren.', [0, yO + 250, UW.z - 60], { details: ['LED-Streifen hinten an Ultrawide + großem Monitor, warmweiß.'] });
   },
 };
