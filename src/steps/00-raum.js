@@ -1,5 +1,13 @@
 // Schritt 0 – Ausgangslage: leerer Raum als Bezugssystem.
 // Noch KEIN Tisch. Die echten Raummaße kommen, sobald sie erklärt wurden.
+/** Wand hinter dem Tisch mit Sockelleiste (60 mm, gehört zur Wand). */
+export function wand(ctx, hoehe) {
+  const w = ctx.box('wand', { size: [4000, hoehe, 100], from: [-2000, 0, -100], material: 'wand', name: 'Wand hinter dem Tisch' });
+  const leiste = new ctx.THREE.Mesh(new ctx.THREE.BoxGeometry(4000, 60, 12), ctx.mat('kunststoff_weiss'));
+  leiste.position.set(0, 30 - hoehe / 2, 56); leiste.userData.partId = 'wand'; leiste.receiveShadow = true; w.add(leiste);
+  return w;
+}
+
 export default {
   titel: 'Ausgangslage: leerer Raum',
   kurz: 'Boden, Wand dahinter und Maßstab – noch kein Tisch.',
@@ -15,7 +23,7 @@ export default {
 
   build(ctx) {
     ctx.box('boden', { size: [4000, 20, 3000], from: [-2000, -20, 0], material: 'boden', name: 'Fußboden' });
-    ctx.box('wand', { size: [4000, 2600, 100], from: [-2000, 0, -100], material: 'wand', name: 'Wand hinter dem Tisch' });
+    wand(ctx, 2600);
 
     // Größenvergleich: stilisierte Person (1800 mm), rechts neben dem späteren Tisch
     const p = ctx.group('person', { name: 'Größenvergleich Person 1800 mm', meta: { hilfsobjekt: true } });

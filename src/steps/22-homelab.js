@@ -86,7 +86,7 @@ export default {
       fp.rotation.y = Math.PI / 2; fp.position.set(R.x1 - 29.4, y - hh / 2, rzm); fp.userData.partId = 'homelab-geraete'; geraete.add(fp);
       y -= n * R.he;
     });
-    ctx.glow(geraete, [R.x1 - 20, R.y0 + rh * 0.6, rzm], 360, 0x38ff7a, 0.12);            // grüner Schimmer der Status-LEDs
+    ctx.glow(geraete, [R.x1 - 20, R.y0 + rh * 0.6, rzm], 360, 0x38ff7a, 0.12).userData.anim = { pulsieren: { hz: 0.7, min: 0.7 } };  // grüner Schimmer der Status-LEDs
     // Lüfter + Schalldämpfer hinten rechts (hinter der Säule, neben dem Rack)
     const l = ctx.group('homelab-luefter', { name: 'Lüfter + Schalldämpfer', masse: 'Ø 80, Dämpfer 80 × 100 × 50', material: 'kunststoff_schwarz' });
     const fan = new THREE.Mesh(new THREE.CylinderGeometry(40, 40, 25, 24), ctx.mat('kunststoff_schwarz'));

@@ -64,9 +64,10 @@ export default {
     vase.position.set(xm - 30, P.y0 + SOCKEL + 64, zm + 20); vase.castShadow = true; vase.userData.partId = 'drucker-p1s'; d.add(vase);
     const yP = yo - 70;
     [zm - 60, zm + 60].forEach((z) => m(d, 'drucker-p1s', new THREE.CylinderGeometry(4, 4, P.b - 2 * S, 10), 'kunststoff_schwarz', xm, yP, z).rotation.z = Math.PI / 2);  // Carbon-Stangen
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(60, 70, 150), 'kunststoff_schwarz', xm + 40, yP - 10, zm);                // Schlitten
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(56, 76, 56), 'kunststoff_weiss', xm + 40, yP - 30, zm + 40);              // Druckkopf
-    m(d, 'drucker-p1s', new THREE.CylinderGeometry(18, 18, 2, 20), 'kunststoff_schwarz', xm + 40, yP - 30, zm + 69).rotation.x = Math.PI / 2;
+    const kopf = new THREE.Group(); kopf.userData.anim = { pendel: { achse: 'x', weg: 90, hz: 0.18 } }; d.add(kopf);   // druckt (fährt hin und her)
+    m(kopf, 'drucker-p1s', new THREE.BoxGeometry(60, 70, 150), 'kunststoff_schwarz', xm + 40, yP - 10, zm);                // Schlitten
+    m(kopf, 'drucker-p1s', new THREE.BoxGeometry(56, 76, 56), 'kunststoff_weiss', xm + 40, yP - 30, zm + 40);              // Druckkopf
+    m(kopf, 'drucker-p1s', new THREE.CylinderGeometry(18, 18, 2, 20), 'kunststoff_schwarz', xm + 40, yP - 30, zm + 69).rotation.x = Math.PI / 2;
     // Bauraum-Licht (leuchtet durchs Glas)
     m(d, 'drucker-p1s', new THREE.BoxGeometry(200, 3, 10), 'led_warm', xm, yo - 22, zh + 30);
     const licht = new THREE.PointLight(0xfff0d8, 0.35, 0.45, 2); licht.position.set(xm, yo - 40, zm); d.add(licht);

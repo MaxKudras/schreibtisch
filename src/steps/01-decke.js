@@ -1,3 +1,4 @@
+import { wand } from './00-raum.js';
 // Schritt 1 – Deckenhöhe 2,50 m. Spezifikation: docs/schritte/01-decke.md
 const DECKE = 2500;
 
@@ -14,7 +15,7 @@ export default {
 
   build(ctx) {
     const { THREE } = ctx;
-    ctx.replace('wand', () => ctx.box('wand', { size: [4000, DECKE, 100], from: [-2000, 0, -100], material: 'wand', name: 'Wand hinter dem Tisch' }));
+    ctx.replace('wand', () => wand(ctx, DECKE));
 
     // Einseitige Fläche, Normale zeigt nach unten → von oben unsichtbar
     const decke = new THREE.Mesh(new THREE.PlaneGeometry(4000, 3000), ctx.mat('decke'));

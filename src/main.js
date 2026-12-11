@@ -8,6 +8,7 @@ import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { steps } from './steps/index.js';
 import { buildModel, disposeModel, paramDefs } from './lib/builder.js';
 import { setUmgebung } from './lib/materials.js';
+import { schattenfleck } from './lib/effekte.js';
 
 const COLORS = { neu: 0x2fbf71, geaendert: 0xf5a623, entfernt: 0xe5484d };
 
@@ -56,7 +57,7 @@ function setRaumlicht(name) {
   scene.background.setHex(r.bg);
   renderer.toneMappingExposure = r.exp;
   setUmgebung(r.env);
-  for (const gh of grid.children) { gh.material.transparent = true; gh.material.opacity = name === 'tag' ? 1 : name === 'abend' ? 0.35 : 0.12; }
+  for (const gh of grid.children) { gh.material.transparent = true; gh.material.opacity = name === 'tag' ? 1 : name === 'abend' ? 0.25 : 0.06; gh.material.needsUpdate = true; }
   const b = document.getElementById('b-raumlicht'); if (b) b.textContent = r.label;
 }
 function naechstesRaumlicht() { const k = Object.keys(RAUMLICHT); setRaumlicht(k[(k.indexOf(raumlicht) + 1) % k.length]); }
@@ -267,6 +268,35 @@ function showError(err) {
   box.textContent = err.message;
 }
 
+// ---------- Veredeln nach jedem Aufbau: Kontaktschatten am Boden + bewegte Kleinigkeiten (userData.anim) ----------
+const OHNE_SCHATTEN = new Set(['boden', 'wand', 'decke', 'person']);
+const _b = new THREE.Box3();
+function veredeln(model) {
+  if (!model) return;
+  model.root.updateMatrixWorld(true);
+  const g = new THREE.Group(); g.name = 'kontaktschatten';
+  for (const [id, p] of model.parts) {
+    if (OHNE_SCHATTEN.has(id) || p.meta.hilfsobjekt) continue;
+    _b.makeEmpty();
+    p.obj.traverse((o) => { if (o.isMesh && !o.userData.effekt && o.geometry) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); _b.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } });
+    if (_b.isEmpty() || _b.min.y * 1000 > 40) continue;
+    const w = (_b.max.x - _b.min.x) * 1000, d = (_b.max.z - _b.min.z) * 1000;
+    if (w > 2200 || d > 2200) continue;
+    schattenfleck(g, [(_b.min.x + _b.max.x) * 500, 0, (_b.min.z + _b.max.z) * 500], w + 160, d + 160);
+  }
+  model.root.add(g);
+  model.anim = [];
+  model.root.traverse((o) => { if (o.userData.anim) model.anim.push({ o, pos: o.position.clone(), rot: o.rotation.clone(), scale: o.scale.clone() }); });
+}
+function animiere(model, t) {
+  for (const { o, pos, rot, scale } of model?.anim ?? []) {
+    const a = o.userData.anim;
+    if (a.pendel) o.position[a.pendel.achse] = pos[a.pendel.achse] + Math.sin(t * Math.PI * 2 * a.pendel.hz) * a.pendel.weg;
+    if (a.dreh) o.rotation[a.dreh.achse] = rot[a.dreh.achse] + t * a.dreh.rad;
+    if (a.pulsieren) { const k = a.pulsieren.min + (1 - a.pulsieren.min) * (0.5 + 0.5 * Math.sin(t * Math.PI * 2 * a.pulsieren.hz)); o.scale.set(scale.x * k, scale.y * k, scale.z); }
+  }
+}
+
 function rebuild() {
   $('error').hidden = true;
   for (const m of [state.current, state.previous]) if (m) { scene.remove(m.root); disposeModel(m); }
@@ -277,6 +307,7 @@ function rebuild() {
   } catch (err) {
     showError(err);
   }
+  veredeln(state.current); veredeln(state.previous);
   if (state.current) scene.add(state.current.root);
   if (state.previous) scene.add(state.previous.root);
 }
@@ -552,6 +583,7 @@ function zwischenbild() {
   for (const m of [state.current, state.previous]) if (m) { scene.remove(m.root); disposeModel(m); }
   state.previous = null;
   try { state.current = buildModel(steps, state.index, state.params, { hinweise: true }); } catch (err) { state.current = null; showError(err); return; }
+  veredeln(state.current);
   scene.add(state.current.root);
   clearOverlay();
   applyVisibility();
@@ -647,6 +679,7 @@ renderer.setAnimationLoop(() => {
     if (camTween.t >= 1) camTween = null;
   }
   controls.update();
+  animiere(state.current, clock.elapsedTime);
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
 });

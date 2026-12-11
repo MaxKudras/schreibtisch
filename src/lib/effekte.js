@@ -100,3 +100,17 @@ function streifenTexZ() {
     g.fillStyle = r; g.fillRect(0, 0, w, h);
   });
 }
+
+/** Weicher Kontaktschatten (dunkler Fleck) unter einem Gegenstand – damit nichts schwebt, auch nachts ohne Sonne. */
+const schattenMat = { m: null };
+export function schattenfleck(parent, mitte, breite, tiefe, staerke = 1) {
+  if (!schattenMat.m) schattenMat.m = new THREE.MeshBasicMaterial({ map: radialTex(), color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false });
+  const mat = staerke === 1 ? schattenMat.m : schattenMat.m.clone();
+  if (staerke !== 1) mat.opacity = 0.42 * staerke;
+  const m = markiere(new THREE.Mesh(new THREE.PlaneGeometry(breite, tiefe), mat));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(mitte[0], mitte[1] + 0.8, mitte[2]);
+  m.renderOrder = 1;
+  parent.add(m);
+  return m;
+}
