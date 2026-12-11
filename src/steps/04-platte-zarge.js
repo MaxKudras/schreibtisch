@@ -9,8 +9,9 @@ const KONSOLE = 30;            // Konsolen/Träger im Hohlraum
 const TRAVERSE = { y: 60, z: 50, zVon: 1020 }; // hängt SICHTBAR−PLATTE−TRAVERSE.y = −20 mm unter die Zarge
 const FUSS = 30;
 
-/** Umlaufende Blende (Zarge) entlang der L-Außenkontur; seiteEnde = Z der Vorderkante des Seitenteils. */
-export function baueZarge(ctx, H, seiteEnde) {
+/** Umlaufende Blende (Zarge) entlang der L-Außenkontur; seiteEnde = Z der Vorderkante des Seitenteils;
+ *  innenLuecke = [z0, z1]: dort fehlt die Blende an der Innenkante des Seitenteils. */
+export function baueZarge(ctx, H, seiteEnde, { innenLuecke = null } = {}) {
   const { THREE } = ctx;
   const st = ZARGE_STAERKE;
   const h = SICHTBAR - PLATTE;
@@ -26,7 +27,10 @@ export function baueZarge(ctx, H, seiteEnde) {
   seg(-1000, 1000, 1000, 1000 + st);              // hinten
   seg(1000 - st, 1000, 1000 + st, 1800);          // rechts
   seg(-400 - st, 1000 - st, 1800 - st, 1800);     // vorne (Hauptplatte)
-  seg(-400 - st, -400, 1800, seiteEnde);          // Innenkante Seitenteil
+  if (innenLuecke) {                              // Innenkante Seitenteil mit Lücke (z. B. für das Zeichenbrett)
+    seg(-400 - st, -400, 1800, innenLuecke[0]);
+    seg(-400 - st, -400, innenLuecke[1], seiteEnde);
+  } else seg(-400 - st, -400, 1800, seiteEnde);  // Innenkante Seitenteil
   seg(-1000, -400 - st, seiteEnde - st, seiteEnde); // vorne (Seitenteil)
   seg(-1000, -1000 + st, 1000 + st, seiteEnde - st); // links
   return zarge;
