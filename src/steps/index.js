@@ -40,6 +40,7 @@ import fussstuetze from './36-fussstuetze.js';
 import schreibtischmatte from './37-schreibtischmatte.js';
 import usbHub from './38-usb-hub.js';
 import dockingstation from './39-dockingstation.js';
+import ladestation from './40-ladestation.js';
 
 export const steps = [
   raum,
@@ -82,4 +83,5 @@ export const steps = [
   schreibtischmatte,
   usbHub,
   dockingstation,
+  ladestation,
 ];
