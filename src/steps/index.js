@@ -19,6 +19,7 @@ import kontrollzentrum from './15-kontrollzentrum.js';
 import licht from './16-licht.js';
 import regal from './17-regal.js';
 import skadis from './18-skadis.js';
+import kuenstlerecke from './19-kuenstlerecke.js';
 
 export const steps = [
   raum,
@@ -40,4 +41,5 @@ export const steps = [
   licht,
   regal,
   skadis,
+  kuenstlerecke,
 ];

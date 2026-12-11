@@ -34,8 +34,8 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 10 | **Kontrollzentrum Smart Home**: Schieber, Schalter, Dreh-/Schieberegler, Hebel, Fingerabdruck- und Schlüsselschalter, großer Alles-Aus-Knopf, Szenen-Knöpfe (Gaming, Lesen, Fernsehen …) | 8, 9 (Platz auf der Platte) | ✅ gebaut (Schritt 15) – Lage/Elemente angenommen |
 | 11 | **Licht**: frei platzierbare Leuchte oben, Monitorlicht + separater Drehregler (Helligkeit/Farbtemperatur), untere Ebene komplett ausgeleuchtet (Bastelecke) | 3 (Strom), 8 | ✅ gebaut (Schritt 16) |
 | 12 | **Regal an der festen Leiste**: Stäbe + Wandregal mit mehreren Ebenen (Edelsteine, Edelmetalle, Wissenschaft, Pflanzen) + Pflanzen auf dem Tisch | 2, 8 | ✅ gebaut (Schritt 17) – ⚠ Decke ab ~150 cm |
-| 13 | **SKÅDIS-Lochwand an der oberen Platte** (fährt mit; frei, sobald die untere Platte genutzt wird): Werkzeug, Keyboards, Mäuse, Headsets | 1 (hängt hinter der unteren Platte runter) | ⏳ ❓ genaue Lage |
-| 14 | **Künstlerecke unten am Seitenteil**: magnetisches Whiteboard + SKÅDIS, Stifte, Pinsel | 1, 13 | ⏳ |
+| 13 | **SKÅDIS-Lochwand an der oberen Platte** (fährt mit; frei, sobald die untere Platte genutzt wird): Werkzeug, Keyboards, Mäuse, Headsets | 1 (hängt hinter der unteren Platte runter) | ✅ gebaut (Schritt 18) – Größe angenommen |
+| 14 | **Künstlerecke unten am Seitenteil**: magnetisches Whiteboard + SKÅDIS, Stifte, Pinsel | 1, 13 | ✅ gebaut (Schritt 19) – Lage im Ausschnitt angenommen |
 | 15 | **Boxen → Schränke/Regale mit (Custom-)Schubladen** | – | ⏳ ❓ Nutzer: „das mit den Boxen habe ich so nicht gesagt“ – klären |
 | 16 | **3D-Drucker Bambu Lab P1S** neben der Eck-Box, Box dafür ausgeschnitten, Drucker herausziehbar | 15 | ⏳ |
 | 17 | **Homelab**: Custom-Mini-Rack in der Box unter dem Seitenteil, Glasfront, schallgedämmt | 15 | ⏳ |
