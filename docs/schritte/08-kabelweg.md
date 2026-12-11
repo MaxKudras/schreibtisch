@@ -24,3 +24,11 @@ bei 71,5 cm sind nur ~6 cm sichtbar, bei 200 cm ~1,3 m.
 - Art der Kabelführung (Wirbelsäule mit Kabelspeicher in der Wanne) angenommen.
 - Seitenteil: vorerst keine eigene Führung (weniger Kabel) – bei Bedarf über den Schlitz links.
 - Größe/Lage der Wanne angenommen.
+
+## Korrektur 11.12. (Nutzer)
+
+> „die Kabelwirbelsäule soll nicht in der Mitte der Hauptplatte runtergehen, sondern hinter dem linken Bein“
+
+- Wirbelsäule jetzt X −760…−680, Z 1090…1150 (direkt hinter dem linken Bein, im Schlitz der unteren Platte). Oben am linken Ende des Kabelkanals.
+- Unten flacher Kanal (60 × 22 mm, Z 1128…1150) hinter dem SKÅDIS-Werkzeug entlang nach rechts zur Wanne (X −400).
+- Die Mitte der Lochwand ist damit frei.
