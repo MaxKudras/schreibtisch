@@ -140,6 +140,11 @@ den aktuellen Wert. Das Panel zeigt Schieberegler + Zahlenfeld; jede Änderung b
 Regler gelten auch in allen späteren Schritten. `npm run check` testet jeden Regler an Minimum und Maximum.
 Alles, was von einem Regler abhängt (z. B. Säulenlänge, Maßlinien), muss aus dem Reglerwert berechnet werden.
 
+**Antippen im Modell (Bedienung):** Ein Regler kann `klick: ['teil-id', 'praefix-']` (+ optional `klickWerte: [...]`)
+deklarieren – Antippen eines passenden Teils schaltet den Regler um (min ↔ max bzw. durch `klickWerte`, mit kurzer Bewegung).
+Ein einzelnes Mesh (z. B. ein Knopf) kann `userData.aktion = { label, setze: { regler: wert }, umschalten: 'regler', werte }` tragen.
+Neue bewegliche Teile deshalb immer mit `klick` an ihren Regler hängen.
+
 `ctx.hinweis(text, [x, y, z], { masse, details })` setzt eine nummerierte, antippbare Markierung (nur im gerade angezeigten
 Schritt sichtbar); `masse` = IDs der zugehörigen Maßlinien, `details` = Zeilen für die Info-Karte.
 

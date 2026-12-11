@@ -42,6 +42,11 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 18 | **Auszüge unter der unteren Platte** (vorne bei den Beinen schmal, nach hinten immer breiter), Hauptteil + Seitenteil | 1, 15 | ✅ gebaut (Schritt 23) – Höhen 4→12 cm angenommen |
 | 19 | **Ordnungsplan**: wo Notizblöcke, USB-Sticks, Stifte (oft/selten), PLA, Kunstmaterial, IT-Teile (HDD, RAM …) hinkommen | alle Stauräume | ✅ gebaut (Schritt 25) – Plan als Vorschlag |
 | 21 | **Arbeitsflächen-Einlagen**: Metallplatte (Sekundenkleber, schneiden, hämmern, Chemie) + Gummi-/Schneidmatte zum Basteln – Seite offen (eine oder beide) | 1, 4 | ✅ gebaut (Schritt 24) – Hauptteil unten, aufgelegt angenommen |
+| 22 | **SKÅDIS größer** (voll sichtbar bei 1,50 m), Platte + Schränke dafür ausschneiden, Seitenteil ebenso (11.12.) | 13, 14 | ✅ gebaut (Schritt 26) – max. 60 cm lang (Boden) |
+| 23 | **Alle Monitore einzeichnen** (11.12.) | 8 | ✅ gebaut (Schritt 27) – Modelle angenommen |
+| 24 | **Stream Deck + Kontrollzentrum am Rechner perfekt nutzbar** (11.12.) | 9, 10 | ✅ gebaut (Schritt 28) |
+| 25 | **Airbrush-/Spray-Kammer** (10.12., noch offen gewesen) | 1 | ✅ gebaut (Schritt 29) – faltbar angenommen |
+| 26 | **Alles interaktiv** – Bewegliches antippbar, Knöpfe funktionieren (nicht übertrieben) (11.12.) | alle | ✅ gebaut (Schritt 30) |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
