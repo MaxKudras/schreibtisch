@@ -54,7 +54,7 @@ export default {
     P('Klappfach 2: Stifte, Textmarker.', [390, yF, 1830], ['Oft gebraucht.']);
     P('Klappfach 3: USB-Sticks, SD-Karten.', [860, yF, 1830], ['Oft gebraucht (IT).']);
     P('Klappfach 4 (Seitenteil): Skizzenstifte, Fineliner.', [-700, yF, 2830], ['Kunst, oft gebraucht.']);
-    P('Schrank links: Schreiben (selten) + Kunst.', [-775, 400, 1830 + s], ['1 (Custom): Ersatzminen, Lineal, Zirkel, Locher', '2: Papier-/Notizblock-Vorrat', '3: Farben, Paletten', '4: Skizzenblöcke, kleine Leinwände']);
+    P('Schrank links: Schreiben (selten) + Kunst.', [-775, 400, 1830 + s], ['1 (Custom): Stifte-Vorrat (Kugelschreiber, Bleistifte, Marker), Ersatzminen, langes Lineal, Zirkel, Locher', '2: Papier-/Notizblock-Vorrat', '3: Farben, Paletten', '4: Skizzenblöcke, kleine Leinwände']);
     P('Schrank rechts: IT-Teile.', [604, 400, 1830 + s], ['1 (Custom): RAM, M.2-SSDs, USB-Sticks Vorrat', '2: Festplatten', '3: Kabel, Adapter, Netzteile', '4: Elektronik, Lötzubehör']);
     P('Keil-Auszüge: Basteln + 3D-Zubehör.', [120, 560, 1810 + a], ['Links: Kleber, Cutter, Klebeband (direkt an der Werkfläche)', 'Rechts: Spachtel, Düsen, Zange für den Drucker']);
     P('Keil-Auszug Seitenteil: Pinsel, flache Kunstsachen.', [-390 + a, 560, 2050], ['Schablonen, Papier, Pinsel.']);

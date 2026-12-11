@@ -26,3 +26,13 @@
 ## Abnahme-Kriterien
 
 - [x] Alles auf einem Tablett, verdeckt weder Lichtregler, Müll-Einwurf noch Handschalter.
+
+## Korrektur 11.12. – nur das Nötigste auf dem Tisch
+
+> … dass mit diesem Schreibmaterial nicht alles davon auf dem Tisch liegt, sondern 2-3 Kugelschreiber sind auf dem Tisch und
+> … die anderen 10, 20 Kugelschreiber oder restlichen Bleistifte … sind irgendwo anders aufbewahrt.
+> (Organisationsprinzip:) Hier liegen nur Dinge, die du regelmäßig benötigst. … Überschüssige Schreibwaren gehören in untere Lagerbereiche.
+
+- `stiftebecher`: 3 Kugelschreiber + 1 Bleistift + 1 Textmarker (vorher 7 Stifte).
+- `lineal-radierer` (neu): Taschenlineal 15 cm + Radiergummi im Tablett.
+- Vorrat: Ordnungsplan (Schritt 25) – Schrank links, Schublade 1: Stifte-Vorrat, Ersatzminen, langes Lineal …

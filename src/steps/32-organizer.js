@@ -8,7 +8,7 @@ export default {
   kurz: 'Walnuss-Tablett rechts neben der Maus: Stiftebecher, Notizblöcke, Post-its und USB-Sticks griffbereit.',
   beschreibung: [
     'Die obere Fläche bleibt auch normaler Schreibtisch: ein flaches Walnuss-Tablett (25 × 26 cm) mit allem Schreibkram.',
-    'Stiftebecher mit Kugelschreibern, Notizblock A6 mit Stift, Post-it-Würfel (3 Farben), Halter mit 6 USB-Sticks.',
+    'Nur das Nötigste: Stiftebecher mit 3 Kugelschreibern, 1 Bleistift, 1 Marker; Notizblock A6, Post-it-Würfel, Lineal + Radierer, Halter mit 6 USB-Sticks. Vorrat im Schrank links.',
     'Liegt zwischen Maus, Lichtregler, Müll-Einwurf und Handschalter – nichts davon wird verdeckt.',
   ],
   offeneFragen: [
@@ -41,18 +41,28 @@ export default {
     const yb = H + 7;                                                                    // Oberkante Filz
 
     // --- Stiftebecher
-    teil('stiftebecher', 'Stiftebecher mit Kugelschreibern', 'Ø 76, 100 hoch', 'walnuss', (g) => {
+    teil('stiftebecher', 'Stiftebecher: 3 Kugelschreiber, Bleistift, Textmarker', 'Ø 76, 100 hoch', 'walnuss', (g) => {
       const id = 'stiftebecher', x = 520, z = 1490;
       m(g, id, new THREE.CylinderGeometry(38, 38, 100, 32, 1, true), 'walnuss', x, yb + 50, z);
       m(g, id, new THREE.CylinderGeometry(38, 38, 6, 32), 'walnuss', x, yb + 3, z);
       m(g, id, new THREE.TorusGeometry(36, 2.5, 6, 32), 'alu', x, yb + 100, z, [Math.PI / 2, 0, 0]);
-      const farben = ['kunststoff_schwarz', 'blau', 'rot', 'kunststoff_schwarz', 'alu', 'gold', 'blau'];
+      // Nur das Nötigste auf dem Tisch (Korrektur 11.12.): 3 Kugelschreiber, 1 Bleistift, 1 Textmarker – Vorrat im Schrank links
+      const farben = ['kunststoff_schwarz', 'blau', 'rot', 'akzent_orange', 'postit_gelb'];
       farben.forEach((f, i) => {
         const a = i * 0.9, r = 18 + (i % 2) * 8, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
         const stift = m(g, id, new THREE.CylinderGeometry(4.5, 4.5, 140, 10), f, px, yb + 70, pz, [Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12]);
         const kappe = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 22, 10), ctx.mat(f === 'alu' ? 'kunststoff_schwarz' : 'alu'));
         kappe.position.y = 70; kappe.userData.partId = id; stift.add(kappe);
       });
+    });
+
+    // --- Lineal (15 cm) + Radiergummi (Korrektur 11.12.)
+    teil('lineal-radierer', 'Lineal 15 cm + Radiergummi', '150 × 25 / 40 × 20', 'alu', (g) => {
+      const id = 'lineal-radierer';
+      m(g, id, new THREE.BoxGeometry(150, 2, 24), 'alu', 560, yb + 1, 1678);
+      for (let i = 0; i <= 15; i++) m(g, id, new THREE.BoxGeometry(0.8, 0.4, i % 5 ? 4 : 8), 'kunststoff_schwarz', 487 + i * 9.6, yb + 2.2, 1668 + (i % 5 ? 2 : 4));
+      m(g, id, new THREE.BoxGeometry(40, 12, 20), 'kunststoff_weiss', 600, yb + 6, 1480);
+      m(g, id, new THREE.BoxGeometry(26, 12.4, 20.4), 'blau', 607, yb + 6, 1480);
     });
 
     // --- Notizblöcke
@@ -87,7 +97,8 @@ export default {
     ctx.dim('mass-organizer-b', { from: [O.x0, H + 40, O.z1 + 15], to: [O.x1, H + 40, O.z1 + 15], label: '250' });
     ctx.dim('mass-organizer-t', { from: [O.x1 + 15, H + 40, O.z0], to: [O.x1 + 15, H + 40, O.z1], label: '260' });
     ctx.hinweis('Organizer-Tablett rechts neben der Maus.', [O.x1, H + 30, O.z1], { masse: ['mass-organizer-b', 'mass-organizer-t'], details: ['Walnuss mit Filzboden, 18 mm Rand.', 'Vorräte in Klappfach 2 direkt darunter.'] });
-    ctx.hinweis('Kugelschreiber im Becher.', [520, H + 160, 1490], { details: ['7 Stifte, Becher Ø 76.'] });
+    ctx.hinweis('Nur das Nötigste: 3 Kugelschreiber, Bleistift, Textmarker.', [520, H + 160, 1490], { details: ['Becher Ø 76.', 'Grundsatz: auf dem Tisch nur, was du regelmäßig brauchst.', 'Vorrat (10–20 Stifte, Minen, Marker) liegt im Schrank links, Schublade 1.'] });
+    ctx.hinweis('Lineal 15 cm + Radiergummi.', [560, H + 30, 1678], { details: ['Langes Lineal + Geodreieck im Schrank links.'] });
     ctx.hinweis('Notizblöcke A6.', [556, H + 40, 1620], { details: ['2 Blöcke + Stift obenauf.'] });
     ctx.hinweis('Post-its + USB-Sticks.', [688, H + 75, 1560], { details: ['Post-it-Würfel in 3 Farben.', 'Halter mit 6 USB-Sticks.'] });
   },
