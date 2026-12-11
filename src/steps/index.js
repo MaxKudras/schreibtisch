@@ -36,6 +36,7 @@ import organizer from './32-organizer.js';
 import klappSchubladen from './33-klapp-schubladen.js';
 import pc from './34-pc.js';
 import laufband from './35-laufband.js';
+import fussstuetze from './36-fussstuetze.js';
 
 export const steps = [
   raum,
@@ -74,4 +75,5 @@ export const steps = [
   klappSchubladen,
   pc,
   laufband,
+  fussstuetze,
 ];
