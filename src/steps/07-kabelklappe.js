@@ -22,10 +22,10 @@ export default {
     'Kanal nur 3,8 cm tief (Hohlraum 4 cm) – reicht für flache Einbausteckdosen. Lage der Steckdosen (Mitte) angenommen.',
   ],
   parameter: {
-    klappe: { label: 'Kabelklappe öffnen', min: 0, max: 110, start: 0, schritt: 5, einheit: '°',
-      presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 100 }] },
+    klappe: { label: 'Kabelklappe öffnen', min: 0, max: 90, start: 0, schritt: 5, einheit: '°',
+      presets: [{ label: 'Zu', wert: 0 }, { label: 'Offen', wert: 90 }] },
   },
-  ansicht: { parameter: { tischhoehe: 750, klappe: 100 } },
+  ansicht: { parameter: { tischhoehe: 750, klappe: 90 } },
   kamera: { position: [0.45, 1.2, 1.6], ziel: [-0.05, 0.72, 1.08] },
 
   build(ctx) {
@@ -75,7 +75,7 @@ export default {
 
     // --- Markierungen
     ctx.hinweis('Letzte 5 cm der Platte bleiben fest.', [-600, H, 1025], { masse: ['mass-leiste-fest'], details: ['Z 1000…1050, ganze Breite 2000 mm.'] });
-    ctx.hinweis('10 cm Klappe – klappt vom Sitzenden weg Richtung Wand auf.', [300, H + 95, 1035], { masse: ['mass-klappe-tief', 'mass-klappe-breit'], details: ['1900 × 100 mm, Scharnier an der festen Leiste.', 'Regler „Kabelklappe“ 0–110°.'] });
+    ctx.hinweis('10 cm Klappe – klappt vom Sitzenden weg Richtung Wand auf.', [300, H + 95, 1060], { masse: ['mass-klappe-tief', 'mass-klappe-breit'], details: ['1900 × 100 mm, Scharnier an der festen Leiste.', 'Regler „Kabelklappe“ 0–90° (senkrecht offen – weiter würde sie an Monitorstange/Regalstäbe stoßen).'] });
     ctx.hinweis('Kabelkanal unter der Klappe (im Hohlraum der Platte).', [400, unten - 20, 1110], { masse: ['mass-kanal'], details: ['X −700…650 zwischen den Konsolen, 38 mm tief.', 'Bei tiefster Stellung 7 mm Luft zur unteren Platte.'] });
     ctx.hinweis('2 Steckdosen zum Einstecken bei offener Klappe.', [0, H, 1110], { details: ['Einbausteckdosen in der Mitte (Lage angenommen).'] });
   },

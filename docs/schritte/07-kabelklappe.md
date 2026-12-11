@@ -19,7 +19,7 @@
 | `kabelkanal` | Kanal unter der Klappe | 1350 × 38 × 70 | X −700…650, Y H−58…H−20, Z 1075…1145 | stahl_schwarz | Annahme (zwischen den Konsolen, im 40-mm-Hohlraum) |
 | `steckdose-1/-2` | Einbausteckdosen | 50 × 25 × 50 | Mitte X −50 / +50, Z 1110, im Kanal | kunststoff_weiss | „1-2 Steckdosen“ – 2 angenommen |
 
-Regler `klappe` 0–110° (Start 0), beim Öffnen des Schritts 100° offen.
+Regler `klappe` 0–90° (Start 0), beim Öffnen des Schritts 90° offen. (Ursprünglich 110°; begrenzt, weil die Klappe sonst an die Monitorstange auf der festen Leiste stößt – Schritt 13/17.)
 
 ## Offene Fragen / Annahmen
 
