@@ -49,6 +49,7 @@ import usv from './45-usv.js';
 import lautsprecher from './46-lautsprecher.js';
 import mikrofon from './47-mikrofon.js';
 import webcam from './48-webcam.js';
+import kameralicht from './49-kameralicht.js';
 
 export const steps = [
   raum,
@@ -100,4 +101,5 @@ export const steps = [
   lautsprecher,
   mikrofon,
   webcam,
+  kameralicht,
 ];
