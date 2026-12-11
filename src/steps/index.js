@@ -55,6 +55,7 @@ import pflanzenDeko from './51-pflanzen-deko.js';
 import kuenstlerlicht from './52-kuenstlerlicht.js';
 import schranklicht from './53-schranklicht.js';
 import getraenke from './54-getraenke.js';
+import handballenauflage from './55-handballenauflage.js';
 
 export const steps = [
   raum,
@@ -112,4 +113,5 @@ export const steps = [
   kuenstlerlicht,
   schranklicht,
   getraenke,
+  handballenauflage,
 ];

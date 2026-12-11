@@ -2,9 +2,9 @@
 // Monitorlicht dimmbar, Leuchte frei verschiebbar. Kontrollzentrum + Stream Deck schalten das alles.
 // Spezifikation: docs/schritte/30-bedienung.md
 const MON_OBEN = 960;
-const SZENEN = ['Alles aus', 'Arbeit', 'Gaming', 'Lesen', 'TV'];
+export const SZENEN = ['Alles aus', 'Arbeit', 'Gaming', 'Lesen', 'TV'];
 // je Szene: [LED unten Material, LED unten Stärke, Farbe, Leuchte an?, Leuchte Stärke]
-const LICHT = [
+export const LICHT = [
   ['led_aus', 0, 0xffffff, false, 0],
   ['led_warm', 0.9, 0xffc98a, true, 2.5],
   ['led_gaming', 1.0, 0xa24dff, false, 0],

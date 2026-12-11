@@ -120,3 +120,49 @@ export function neonSchild(text, farbe) {
     g.globalAlpha = 1; g.shadowBlur = 8; g.fillStyle = '#ffffff'; g.fillText(text, w / 2, h / 2 + 6);
   });
 }
+
+/** Smart-Home-Panel: Räume, Licht, Klima, Kalender, Aufgaben. */
+export function smartHome() {
+  return bild('smarthome', 1024, 640, (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#0f1424'); bg.addColorStop(1, '#1b1030');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#e8ecff'; g.font = 'bold 44px sans-serif'; g.fillText('Zuhause', 36, 64);
+    g.font = '26px sans-serif'; g.fillStyle = '#9aa3c7'; g.fillText('Do 11.12. · 17:42 · 21,4 °C', 36, 104);
+    const kachel = (x, y, ww, hh, titel, wert, farbe) => {
+      rund(g, x, y, ww, hh, 18, 'rgba(255,255,255,0.07)');
+      g.fillStyle = farbe; g.beginPath(); g.arc(x + 34, y + 36, 12, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#c9d0ee'; g.font = '24px sans-serif'; g.fillText(titel, x + 58, y + 44);
+      g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif'; g.fillText(wert, x + 24, y + hh - 26);
+    };
+    kachel(36, 140, 220, 140, 'Wohnzimmer', '3 Lichter an', '#ffc46b');
+    kachel(276, 140, 220, 140, 'Schlafzimmer', '19 °C', '#6fb0ff');
+    kachel(516, 140, 220, 140, 'Flur', 'Spiegel an', '#b46bff');
+    kachel(36, 300, 220, 140, 'Luft', 'CO₂ 612', '#4dff88');
+    kachel(276, 300, 220, 140, 'Strom', '312 W', '#ff8a3a');
+    kachel(516, 300, 220, 140, 'Tür', 'verriegelt', '#4dff88');
+    rund(g, 760, 140, 228, 460, 18, 'rgba(255,255,255,0.07)');
+    g.fillStyle = '#e8ecff'; g.font = 'bold 28px sans-serif'; g.fillText('Heute', 784, 184);
+    [['09:00', 'Arzt – Formular!', '#ff6b8a'], ['12:30', 'Steuer: Belege', '#ffc46b'], ['15:00', 'Server-Update', '#6fb0ff'], ['18:00', 'Malen', '#b46bff'], ['20:00', 'Training', '#4dff88']].forEach(([t, txt, f], i) => {
+      g.fillStyle = f; g.fillRect(784, 214 + i * 74, 6, 54);
+      g.fillStyle = '#9aa3c7'; g.font = '22px sans-serif'; g.fillText(t, 802, 236 + i * 74);
+      g.fillStyle = '#ffffff'; g.font = '24px sans-serif'; g.fillText(txt, 802, 264 + i * 74);
+    });
+    rund(g, 36, 460, 700, 140, 18, 'rgba(255,255,255,0.07)');
+    g.fillStyle = '#e8ecff'; g.font = 'bold 26px sans-serif'; g.fillText('Szenen', 60, 500);
+    [['Arbeit', '#ffc46b'], ['Gaming', '#b46bff'], ['Lesen', '#6fb0ff'], ['Nacht', '#3b5bff']].forEach(([n, f], i) => { rund(g, 60 + i * 168, 520, 150, 56, 14, f); g.fillStyle = '#10131f'; g.font = 'bold 24px sans-serif'; g.fillText(n, 80 + i * 168, 557); });
+  });
+}
+
+/** Luftqualitäts-Sensor: CO₂, Feinstaub, VOC, Temperatur, Feuchte. */
+export function luftWerte() {
+  return bild('luft', 512, 320, (g, w, h) => {
+    g.fillStyle = '#07090d'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#4dff88'; g.font = 'bold 96px sans-serif'; g.fillText('612', 28, 120);
+    g.fillStyle = '#9aa3c7'; g.font = '30px sans-serif'; g.fillText('ppm CO₂', 230, 116);
+    [['PM2.5', '4 µg', '#4dff88'], ['VOC', '82', '#ffc46b'], ['21,4 °C', '46 %', '#6fb0ff']].forEach(([a, b, f], i) => {
+      g.fillStyle = f; g.fillRect(28 + i * 160, 170, 140, 6);
+      g.fillStyle = '#c9d0ee'; g.font = '26px sans-serif'; g.fillText(a, 28 + i * 160, 216);
+      g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif'; g.fillText(b, 28 + i * 160, 262);
+    });
+  });
+}
