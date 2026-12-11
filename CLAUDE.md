@@ -64,7 +64,7 @@ und Agenten in `.claude/agents/` (siehe unten).
 | Befehl | Zweck |
 |---|---|
 | `npm run dev` | lokaler Server → http://localhost:8080/#schritt-3 (ES-Module laufen nicht über `file://`) |
-| `npm run check` | rendert alle Schritte headless in Chromium; Fehler, doppelte IDs, Teile unter dem Boden → Exit 1 |
+| `npm run check` (`START=77` = erst ab Schritt 77) | rendert alle Schritte headless in Chromium; Fehler, doppelte IDs, Teile unter dem Boden → Exit 1 |
 | `npm run shots` | Screenshot jedes Schritts (Schritt-Kamera) nach `shots/` |
 | `npm run shots -- 3` | Schritt 3 aus allen 6 Ansichten |
 | `HANDY=1 npm run shots -- 6 schritt` | Screenshot in iPhone-Größe (375 × 667) |

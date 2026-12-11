@@ -23,7 +23,7 @@ await page.goto(url + (process.env.CHECK_DIST ? 'dist/index.html' : '') + '#schr
 await page.waitForFunction(() => window.__desk?.ready, null, { timeout: 15000 });
 const count = await page.evaluate(() => window.__desk.count);
 
-for (let i = 0; i < count; i++) {
+for (let i = Number(process.env.START || 0); i < count; i++) {
   const r = await page.evaluate((n) => {
     window.__desk.goTo(n);
     const parts = window.__desk.parts();

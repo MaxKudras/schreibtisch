@@ -97,9 +97,23 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 74 | **Seiten-Turm links statt Laufband-Platz: Schubladen/Boxen unten, Regal mit Deko oben, fährt mit** (11.12.) | – | ✅ gebaut (Schritt 72), Laufband rechts verstaut (Korrektur 35) |
 | 75 | **Kabeldurchlässe mit Feder-Klappe am Seitenteil + Kabelkanal + Steckdosenleiste** (11.12.) | – | ✅ gebaut (Schritt 73) – Annahmen in offenen Fragen |
 | 76 | **Aufräumen: Lavalampe weg, Kontrollzentrum aus dem Weg** (11.12.) | – | ✅ gebaut (Schritt 74) – Annahmen in offenen Fragen |
+| 77 | **Monitor-Höhen + Seitenmonitor selbst einstellen (1-mm-Regler)** (11.12.) | 8 | ✅ Korrektur Schritt 13 (Regler mon_uw, mon_oben, mon_leiste, mon_vert, mon_vert_x) |
+| 78 | **Kamera unten** (Unterseite obere Platte, rechts hinten) + **2 Monitore unten** (Meeting + Router-Konsole) (11.12.) | 13 | ✅ gebaut (Schritte 75, 76) – Modelle angenommen |
+| 79 | **Ethernet-Switch + Hub auf die Dockingstation stapeln** (11.12.) | 35, 36, 56 | ✅ gebaut (Schritt 77) |
+| 80 | **Center-Lautsprecher aus dem Weg, Satelliten weiter nach hinten** (11.12.) | 43 | ✅ gebaut (Schritt 82) – Phantom-Center angenommen |
+| 81 | **Fläche hinter den Monitoren nutzen + gut erreichbar** (11.12.) | – | 💡 Plan in `docs/zukunftsplan.md` §8 – Empfehlung Seiten-Auszug, wartet auf Freigabe |
+| 82 | **Kontrollzentrum 2.0: mehr Regler, kompakter, overengineert, neuer Ort** (11.12.) | 10, 76 | ✅ gebaut (Schritt 78) – links neben der Tastatur angenommen |
+| 83 | **Handyhalterung als Monitor-Erweiterung, Wireless-Laden in der Halterung** (11.12.) | 38, 57 | ✅ gebaut (Schritt 79), Ladefläche (60) entfernt |
+| 84 | **„create“-Licht gefällt nicht** (11.12.) | 47 | ✅ Neon-Schriftzug entfernt (Schritt 80) – Ersatz? offen |
+| 85 | **Stuhl: ergonomisch, gepolstert, Armlehnen → Sitzerweiterung, Kissen, Beinauflage, Synchron, Forward Tilt** (11.12.) | – | ✅ gebaut (Schritt 81) – alles per Regler/Antippen |
+| 86 | **Overengineered Zukunftsplan (Organisation, IT, Gesundheit, Management, Kleinigkeiten, links extra)** (11.12.) | alle | 💡 `docs/zukunftsplan.md` – wartet auf Auswahl |
+| 87 | **Nummern für Klappfächer/Klapp-Schubladen, Klappfächer fahren heraus; Kabel-Wirbelsäule hinter das linke Bein; Eck-Regal + Schubladen-Turm getrennt** (11.12.) | 6, 30, 3, 74 | ✅ Korrekturen 11/33, 08, 72 |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
+
+> **Neu 11.12.:** großer Zukunftsplan mit ~60 Vorschlägen nach Lebensbereichen + Plan für die Fläche hinter den Monitoren: `docs/zukunftsplan.md`.
+- Kameralicht schlanker: zwei LED-Röhren links/rechts am oberen Monitor statt Panel auf Stange (falls das Panel auch stört).
 
 **Mehr Beinfreiheit (Aufgabe 72, 11.12.)** – heute frei: vorne ca. 43 cm zwischen Drucker (X −200) und PC (X 230), hinten durch USV/PC enger.
 - A) **PC in den rechten Schrank** (Schubladen r3+r4 → PC-Fach mit Lüftungsgitter, 50 × 30 × 65 cm) → rechts 21 cm mehr Fußraum.
