@@ -1,6 +1,7 @@
 // Schritt 20 (Aufgabe 15) – Die schwarzen Boxen werden Schränke mit (teils Custom-)Schubladen.
 // Spezifikation: docs/schritte/20-schraenke.md
 import { UNTERPLATTE } from './05-unterplatte-boxen.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const W = 18;                 // Plattenstärke Korpus
 const Z_VORNE = 1800, TIEFE = 380;
@@ -32,8 +33,11 @@ export function schublade(ctx, id, name, x0, x1, y0, y1, zFront, tiefe, auszug, 
     m.position.set(cx, cy, cz + auszug); m.castShadow = m.receiveShadow = true; m.userData.partId = id; g.add(m);
   };
   const xm = (x0 + x1) / 2, b = x1 - x0, h = y1 - y0;
-  p(b, h, W, xm, (y0 + y1) / 2, zFront - W / 2);                                         // Front
-  p(60, 12, 14, xm, y1 - 25, zFront + 7, 'alu');                                         // Griff
+  const fr = new THREE.Mesh(new RoundedBoxGeometry(b - 3, h - 3, W, 2, 3), ctx.mat('lack_schwarz'));   // Front (3 mm Fuge)
+  fr.position.set(xm, (y0 + y1) / 2, zFront - W / 2 + auszug); fr.castShadow = fr.receiveShadow = true; fr.userData.partId = id; g.add(fr);
+  const gb = Math.min(160, b * 0.6);
+  p(gb, 8, 10, xm, y1 - 22, zFront + 14, 'alu');                                         // Griffleiste
+  [-1, 1].forEach((s) => p(8, 8, 10, xm + s * (gb / 2 - 10), y1 - 22, zFront + 5, 'alu'));  // Stützen
   const ik0 = x0 + 15, ik1 = x1 - 15, kh = h - 30, zh = zFront - tiefe;                  // Kasten
   p(ik1 - ik0, 10, tiefe - W, (ik0 + ik1) / 2, y0 + 10, zh + (tiefe - W) / 2, 'birke_multiplex');
   [ik0 + 6, ik1 - 6].forEach((x) => p(12, kh, tiefe - W, x, y0 + 15 + kh / 2, zh + (tiefe - W) / 2, 'birke_multiplex'));

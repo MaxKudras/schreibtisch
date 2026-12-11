@@ -47,12 +47,30 @@ export default {
     // Drucker
     const d = ctx.group('drucker-p1s', { name: 'Bambu Lab P1S', masse: '389 × 458 × 389', material: 'kunststoff_schwarz' });
     const xm = P.x0 + P.b / 2, ym = P.y0 + P.h / 2, zm = P.z1 - P.t / 2 + a;
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b, P.h, P.t), 'kunststoff_schwarz', xm, ym, zm);
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b - 40, P.h - 90, 2), 'glas', xm, ym + 15, P.z1 + 1 + a);
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b - 40, 2, P.t - 40), 'glas', xm, P.y0 + P.h + 1, zm);
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(80, 50, 3), 'bildschirm', xm - 120, P.y0 + 40, P.z1 + 2 + a);
-    m(d, 'drucker-p1s', new THREE.BoxGeometry(250, 6, 250), 'stahl_schwarz', xm, P.y0 + 120, zm);
-
+    // Gehäuse als Rahmen (innen sichtbar): Sockel, Seiten, Rückwand, Deckelrahmen, Tür mit Glas
+    const S = 14, SOCKEL = 90, zv = P.z1 + a, zh = P.z1 - P.t + a, yo = P.y0 + P.h;
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b, SOCKEL, P.t), 'kunststoff_schwarz', xm, P.y0 + SOCKEL / 2, zm);
+    [P.x0 + S / 2, P.x0 + P.b - S / 2].forEach((x) => m(d, 'drucker-p1s', new THREE.BoxGeometry(S, P.h - SOCKEL, P.t), 'kunststoff_schwarz', x, P.y0 + SOCKEL + (P.h - SOCKEL) / 2, zm));
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b - 2 * S, P.h - SOCKEL, S), 'kunststoff_schwarz', xm, P.y0 + SOCKEL + (P.h - SOCKEL) / 2, zh + S / 2);
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b, 20, P.t), 'kunststoff_schwarz', xm, yo - 10, zm);
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b - 40, 2, P.t - 40), 'glas', xm, yo + 1, zm);                     // Glasdeckel
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(P.b - 2 * S, P.h - SOCKEL - 20, 3), 'glas', xm, P.y0 + SOCKEL + (P.h - SOCKEL - 20) / 2, zv - 2);  // Glastür
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(10, 120, 12), 'alu', P.x0 + P.b - 30, P.y0 + SOCKEL + 180, zv + 6);    // Türgriff
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(80, 45, 3), 'touch_glas', xm - 120, P.y0 + 45, zv + 1.5);               // Display
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(120, 6, 2), 'led_rgb', xm + 60, P.y0 + 45, zv + 1);                     // Statusleiste
+    // Innenraum: Druckbett (PEI), gedrucktes Teil, Portal mit Druckkopf
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(256, 8, 256), 'pei_platte', xm, P.y0 + SOCKEL + 60, zm);
+    const vase = new THREE.Mesh(new THREE.LatheGeometry([0, 30, 38, 34, 22, 26, 30].map((r, i) => new THREE.Vector2(r || 0.1, i * 16)), 32), ctx.mat('akzent_orange'));
+    vase.position.set(xm - 30, P.y0 + SOCKEL + 64, zm + 20); vase.castShadow = true; vase.userData.partId = 'drucker-p1s'; d.add(vase);
+    const yP = yo - 70;
+    [zm - 60, zm + 60].forEach((z) => m(d, 'drucker-p1s', new THREE.CylinderGeometry(4, 4, P.b - 2 * S, 10), 'kunststoff_schwarz', xm, yP, z).rotation.z = Math.PI / 2);  // Carbon-Stangen
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(60, 70, 150), 'kunststoff_schwarz', xm + 40, yP - 10, zm);                // Schlitten
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(56, 76, 56), 'kunststoff_weiss', xm + 40, yP - 30, zm + 40);              // Druckkopf
+    m(d, 'drucker-p1s', new THREE.CylinderGeometry(18, 18, 2, 20), 'kunststoff_schwarz', xm + 40, yP - 30, zm + 69).rotation.x = Math.PI / 2;
+    // Bauraum-Licht (leuchtet durchs Glas)
+    m(d, 'drucker-p1s', new THREE.BoxGeometry(200, 3, 10), 'led_warm', xm, yo - 22, zh + 30);
+    const licht = new THREE.PointLight(0xfff0d8, 0.35, 0.45, 2); licht.position.set(xm, yo - 40, zm); d.add(licht);
+    ctx.glow(d, [xm, yo - 40, zm], 300, 0xfff0d8, 0.25);
     const Y = UNTERPLATTE.OBERKANTE - UNTERPLATTE.DICKE;
     ctx.dim('mass-drucker-breite', { from: [P.x0, P.y0 + P.h + 30, P.z1 + a + 20], to: [P.x0 + P.b, P.y0 + P.h + 30, P.z1 + a + 20], label: '389 mm' });
     ctx.dim('mass-drucker-luft', { from: [P.x0 + P.b + 30, P.y0 + P.h, P.z1 + a], to: [P.x0 + P.b + 30, Y, P.z1 + a], label: `${Y - P.y0 - P.h} mm Luft` });

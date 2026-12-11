@@ -1,5 +1,6 @@
 // Schritt 22 (Aufgabe 17) – Homelab: 10"-Mini-Rack im kleinen Schrank unter dem Seitenteil, Glasfront, Akustikschaum.
 // Spezifikation: docs/schritte/22-homelab.md
+import { front } from './_fronten.js';
 import { UNTERPLATTE } from './05-unterplatte-boxen.js';
 
 const K = { x0: -1000, x1: -400, z0: 2400, z1: 2800, y1: UNTERPLATTE.BOX_H };
@@ -77,12 +78,15 @@ export default {
     [R.y0 + 8, R.y0 + rh - 8].forEach((y) => m(rack, 'homelab-rack', R.x1 - R.x0, 16, R.z1 - R.z0, rxm, y, rzm, 'stahl_schwarz'));
     const geraete = ctx.group('homelab-geraete', { name: 'Homelab-Geräte (Platzhalter)', masse: 'Patchpanel 1 HE, Switch 1 HE, 2 Mini-PCs 2 HE, NAS 2 HE, USV 2 HE', material: 'diverse' });
     let y = R.y0 + rh - 16 - 3;
+    const TYPEN = ['patch', 'switch', 'pc', 'pc', 'nas', 'usv'];
     [[1, 'alu'], [1, 'kunststoff_schwarz'], [1, 'stahl_weiss'], [1, 'stahl_weiss'], [2, 'kunststoff_schwarz'], [2, 'stahl_schwarz']].forEach(([n, mat], i) => {
-      const hh = n * R.he - 3;
-      m(geraete, 'homelab-geraete', R.x1 - R.x0 - 50, hh, R.z1 - R.z0 - 44, rxm - 5, y - hh / 2, rzm, mat);
-      for (let k = 0; k < (i < 2 ? 8 : 3); k++) m(geraete, 'homelab-geraete', 3, 5, 5, R.x1 - 28, y - hh / 2, R.z0 + 40 + k * 25, i === 0 ? 'led_warm' : 'led_rgb');
+      const hh = n * R.he - 3, bz = R.z1 - R.z0 - 44;
+      m(geraete, 'homelab-geraete', R.x1 - R.x0 - 50, hh, bz, rxm - 5, y - hh / 2, rzm, mat);
+      const fp = new THREE.Mesh(new THREE.PlaneGeometry(bz, hh), front(TYPEN[i], n));       // Gerätefront mit Ports/LEDs
+      fp.rotation.y = Math.PI / 2; fp.position.set(R.x1 - 29.4, y - hh / 2, rzm); fp.userData.partId = 'homelab-geraete'; geraete.add(fp);
       y -= n * R.he;
     });
+    ctx.glow(geraete, [R.x1 - 20, R.y0 + rh * 0.6, rzm], 360, 0x38ff7a, 0.12);            // grüner Schimmer der Status-LEDs
     // Lüfter + Schalldämpfer hinten rechts (hinter der Säule, neben dem Rack)
     const l = ctx.group('homelab-luefter', { name: 'Lüfter + Schalldämpfer', masse: 'Ø 80, Dämpfer 80 × 100 × 50', material: 'kunststoff_schwarz' });
     const fan = new THREE.Mesh(new THREE.CylinderGeometry(40, 40, 25, 24), ctx.mat('kunststoff_schwarz'));
