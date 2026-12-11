@@ -83,9 +83,26 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 60 | **Luftqualität: Sensor + Luftreiniger** (11.12.) | – | ✅ gebaut (Schritt 63) – Lage/Modell angenommen |
 | 61 | **Drucker** (11.12., Nutzer noch unentschieden) | – | ❓ offen – nicht gebaut |
 | 62 | **Archiv für erledigte Dokumente** (11.12.) | 58 | ❓ offen – Ort klären |
+| 63 | **Fuß-Hängematte (optional) + Fußstütze weich (Korrektur Schritt 36)** (11.12.) | – | ✅ gebaut (Schritt 64) – Annahmen in offenen Fragen |
+| 64 | **SKÅDIS hinten: Schrauben-Sets, Kabelbinder, Klett, ESP/Sensoren** (11.12.) | – | ✅ gebaut (Schritt 65) – Annahmen in offenen Fragen |
+| 65 | **Werkfläche unten: Werkstatt-Set (Löten, Reparieren, Nachbearbeiten)** (11.12.) | – | ✅ gebaut (Schritt 66) – Annahmen in offenen Fragen |
+| 66 | **Künstlerecke: Acryl-/Ölfarben, kleine Boxen** (11.12.) | – | ✅ gebaut (Schritt 67) – Annahmen in offenen Fragen |
+| 67 | **Kabelhalter-Module an der Magnetschiene** (11.12.) | – | ✅ gebaut (Schritt 68) – Annahmen in offenen Fragen |
+| 68 | **KVM-Matrix: Monitore frei mit allen Rechnern/Servern, eine Tastatur + Maus** (11.12.) | – | ✅ gebaut (Schritt 69) – Annahmen in offenen Fragen |
+| 69 | **Stauraum-Plan: Eck-Box selten, untere Auszüge Vorrat/Kleinteile** (11.12.) | – | ✅ gebaut (Schritt 70) – Annahmen in offenen Fragen |
+| 70 | **Oberer Monitor größer + Monitor-Inhalte** (11.12.) | – | ✅ Korrektur Schritt 27 (40″ 21:9) |
+| 71 | **Regal: Abstände kleiner + 1 Ebene** (11.12.) | – | ✅ Korrektur Schritt 17 |
+| 72 | **Mehr Beinfreiheit (PC, 3D-Drucker umplatzieren)** (11.12., Nutzer überlegt noch) | – | 💡 Vorschläge unten – Entscheidung offen |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
+
+**Mehr Beinfreiheit (Aufgabe 72, 11.12.)** – heute frei: vorne ca. 43 cm zwischen Drucker (X −200) und PC (X 230), hinten durch USV/PC enger.
+- A) **PC in den rechten Schrank** (Schubladen r3+r4 → PC-Fach mit Lüftungsgitter, 50 × 30 × 65 cm) → rechts 21 cm mehr Fußraum.
+- B) **USV mit in den rechten Schrank** oder flach hinten unter den Hauptorganisierer → Fußraum hinten frei.
+- C) **3D-Drucker raus aus dem Beinraum**: auf eigenen Rollwagen/Schrank neben dem Tisch (links oder rechts) – +40 cm Fußraum links; PLA-Box wandert mit.
+- D) **PC an die Wand/unter die untere Platte hängen** (Halterung quer, hinten) – nur wenn Keil-Auszüge kürzer werden.
+- Empfehlung: A + C zusammen → Beinraum ca. 1,1 m breit; dann passt auch die Fuß-Hängematte breiter.
 
 > Ausführliche Checkliste mit 100 Punkten (Fehlendes, Ergonomie, Sicherheit, Strom, Geräte, Licht, Raum, Stauraum, Smart Home, Bau, Viewer): `docs/checkliste.md` – wartet auf Auswahl durch den Nutzer.
 
