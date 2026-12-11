@@ -84,6 +84,7 @@ import neonWeg from './80-neon-weg.js';
 import stuhl from './81-stuhl.js';
 import lautsprecherNeu from './82-lautsprecher-neu.js';
 import eckRegalL from './83-eck-regal-l.js';
+import pultBruecke from './84-pult-bruecke.js';
 
 export const steps = [
   raum,
@@ -170,4 +171,5 @@ export const steps = [
   stuhl,
   lautsprecherNeu,
   eckRegalL,
+  pultBruecke,
 ];
