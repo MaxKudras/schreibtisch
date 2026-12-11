@@ -79,6 +79,7 @@ import kameraUnten from './75-kamera-unten.js';
 import aufraeumen from './74-aufraeumen.js';
 import geraeteStapel from './77-geraete-stapel.js';
 import kontrollzentrum2 from './78-kontrollzentrum-2.js';
+import handyTutorial from './79-handy-tutorial.js';
 
 export const steps = [
   raum,
@@ -160,4 +161,5 @@ export const steps = [
   monitoreUnten,
   geraeteStapel,
   kontrollzentrum2,
+  handyTutorial,
 ];
