@@ -7,6 +7,7 @@ import handschalter from './03-handschalter.js';
 import platteZarge from './04-platte-zarge.js';
 import unterplatte from './05-unterplatte-boxen.js';
 import unterplatteKuerzen from './06-unterplatte-kuerzen.js';
+import kabelklappe from './07-kabelklappe.js';
 
 export const steps = [
   raum,
@@ -16,4 +17,5 @@ export const steps = [
   platteZarge,
   unterplatte,
   unterplatteKuerzen,
+  kabelklappe,
 ];

@@ -23,7 +23,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | # | Aufgabe | gehört zusammen mit / hängt ab von | Status |
 |---|---|---|---|
 | 1 | **Untere Platte anpassen + Seitenteil 1 m**: über den Boxen volle Platte, hinten 10 cm Schlitz (Traverse) + zwischen den Boxen 20 cm frei (Kabel); Seitenteil oben/unten 1 m; alle Beine nach hinten | – | ✅ gebaut (Schritt 6, 2. Fassung) – wartet auf Abnahme |
-| 2 | **Hintere Leiste der oberen Platte**: letzte 5 cm fest, davor 10 cm Klappe, die man zur Wand hin aufklappt; darunter Kabelkanal mit 1–2 Steckdosen (Hauptteil; Seitenteil kleiner) | 1 (Platz hinter der unteren Platte), 3 | ⏳ ❓ „5 cm“ oder „5 %“? |
+| 2 | **Hintere Leiste der oberen Platte**: letzte 5 cm fest, davor 10 cm Klappe, die man zur Wand hin aufklappt; darunter Kabelkanal mit 1–2 Steckdosen (Hauptteil; Seitenteil kleiner) | 1 (Platz hinter der unteren Platte), 3 | ✅ gebaut (Schritt 7) – 5 cm fest + 10 cm Klappe angenommen, nur Hauptplatte |
 | 3 | **Kabelweg**: Kabelorganisierer oben → flexible Kabelführung (fährt mit) → **Hauptorganisierer unter der unteren Platte** (alle Steckdosenleisten) | 2 | ⏳ |
 | 4 | **Magnetschiene (Wyrmwood-Stil)** an oberer UND unterer Platte, Holzüberstand oben + unten, damit Module nicht rausfallen; untere Platte bleibt 4 cm dick (dafür) | 1, 2 | ⏳ ❓ an welchen Kanten genau? |
 | 5 | **Seitenteil oben custom**: erste 20 cm fest, nächste 50 cm hochklappbar (Zeichen-/Moodboard), mit 10 cm Verlängerung unten (60 → 70 cm), Rest fest | 4 | ⏳ |
