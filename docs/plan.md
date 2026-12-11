@@ -72,6 +72,17 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 49 | **Farbechtes Licht für die Künstlerecke** (11.12.) | – | ✅ gebaut (Schritt 52) – Lage/Modell angenommen |
 | 50 | **Licht in den Schränken** (11.12.) | – | ✅ gebaut (Schritt 53) – Lage/Modell angenommen |
 | 51 | **Bereich für Wasserkaraffe, Gläser, Sirupe** (11.12.) | – | ✅ gebaut (Schritt 54) – Lage/Modell angenommen |
+| 52 | **Handgelenkauflage** (11.12.) | – | ✅ gebaut (Schritt 55) – Lage/Modell angenommen |
+| 53 | **Mehr Monitorlicht (hochkant-Monitor + Bias-Licht)** (11.12.) | – | ✅ gebaut (Schritt 56) – Lage/Modell angenommen |
+| 54 | **Bewegliche Arbeitsleuchte, auf einen Punkt richtbar** (11.12.) | – | ✅ gebaut (Schritt 57) – Lage/Modell angenommen |
+| 55 | **Separates Smart-Home-Panel** (11.12.) | – | ✅ gebaut (Schritt 58) – Lage/Modell angenommen |
+| 56 | **Ethernet-Switch am Tisch** (11.12.) | – | ✅ gebaut (Schritt 59) – Lage/Modell angenommen |
+| 57 | **Wireless-Charging-Fläche** (11.12.) | – | ✅ gebaut (Schritt 60) – Lage/Modell angenommen |
+| 58 | **Dokumentenhalter (aktive Dokumente) + Orga-Wand** (11.12.) | – | ✅ gebaut (Schritt 61) – Lage/Modell angenommen |
+| 59 | **Mini-Regal Schreibwaren** (11.12.) | – | ✅ gebaut (Schritt 62) – Lage/Modell angenommen |
+| 60 | **Luftqualität: Sensor + Luftreiniger** (11.12.) | – | ✅ gebaut (Schritt 63) – Lage/Modell angenommen |
+| 61 | **Drucker** (11.12., Nutzer noch unentschieden) | – | ❓ offen – nicht gebaut |
+| 62 | **Archiv für erledigte Dokumente** (11.12.) | 58 | ❓ offen – Ort klären |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
