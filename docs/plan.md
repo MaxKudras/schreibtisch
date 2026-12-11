@@ -38,7 +38,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 14 | **Künstlerecke unten am Seitenteil**: magnetisches Whiteboard + SKÅDIS, Stifte, Pinsel | 1, 13 | ✅ gebaut (Schritt 19) – Lage im Ausschnitt angenommen |
 | 15 | **Boxen → Schränke/Regale mit (Custom-)Schubladen** | – | ✅ gebaut (Schritt 20) – Aufteilung angenommen |
 | 16 | **3D-Drucker Bambu Lab P1S** neben der Eck-Box, Box dafür ausgeschnitten, Drucker herausziehbar | 15 | ✅ gebaut (Schritt 21) – 15 cm Schnitt angenommen |
-| 17 | **Homelab**: Custom-Mini-Rack in der Box unter dem Seitenteil, Glasfront, schallgedämmt | 15 | ⏳ |
+| 17 | **Homelab**: Custom-Mini-Rack in der Box unter dem Seitenteil, Glasfront, schallgedämmt | 15 | ✅ gebaut (Schritt 22) – 10"-Rack angenommen |
 | 18 | **Auszüge unter der unteren Platte** (vorne bei den Beinen schmal, nach hinten immer breiter), Hauptteil + Seitenteil | 1, 15 | ⏳ |
 | 19 | **Ordnungsplan**: wo Notizblöcke, USB-Sticks, Stifte (oft/selten), PLA, Kunstmaterial, IT-Teile (HDD, RAM …) hinkommen | alle Stauräume | ⏳ |
 | 21 | **Arbeitsflächen-Einlagen**: Metallplatte (Sekundenkleber, schneiden, hämmern, Chemie) + Gummi-/Schneidmatte zum Basteln – Seite offen (eine oder beide) | 1, 4 | ⏳ ❓ wo, wie groß, fest oder einlegbar? |

@@ -22,6 +22,7 @@ import skadis from './18-skadis.js';
 import kuenstlerecke from './19-kuenstlerecke.js';
 import schraenke from './20-schraenke.js';
 import drucker from './21-3d-drucker.js';
+import homelab from './22-homelab.js';
 
 export const steps = [
   raum,
@@ -46,4 +47,5 @@ export const steps = [
   kuenstlerecke,
   schraenke,
   drucker,
+  homelab,
 ];
