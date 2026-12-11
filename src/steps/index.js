@@ -13,6 +13,7 @@ import magnetschiene from './09-magnetschiene.js';
 import zeichenbrett from './10-zeichenbrett.js';
 import klappfaecher from './11-klappfaecher.js';
 import muell from './12-muell.js';
+import monitore from './13-monitore.js';
 
 export const steps = [
   raum,
@@ -28,4 +29,5 @@ export const steps = [
   zeichenbrett,
   klappfaecher,
   muell,
+  monitore,
 ];
