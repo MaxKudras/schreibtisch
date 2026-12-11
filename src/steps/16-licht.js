@@ -1,6 +1,6 @@
 // Schritt 16 (Aufgabe 11) – Licht: freie Leuchte, Monitorlicht + Drehregler, LED-Leisten für die untere Ebene.
 // Spezifikation: docs/schritte/16-licht.md
-const MON_OBEN = 960;   // Oberkante oberer Monitor über der Platte (Schritt 13)
+import { obenLage } from './13-monitore.js';
 
 export default {
   titel: 'Licht',
@@ -21,6 +21,7 @@ export default {
   build(ctx) {
     const { THREE } = ctx;
     const H = ctx.param('tischhoehe');
+    const LAGE = obenLage(H), MON_OBEN = LAGE.obenY - H, MZ = LAGE.obenZ - 1205;   // Monitorlicht folgt dem oberen Monitor (Korrektur 11.12.)
 
     // --- Schreibtischleuchte
     const lampe = ctx.group('schreibtischleuchte', { name: 'Schreibtischleuchte (frei platzierbar)', material: 'stahl_schwarz' });
@@ -36,8 +37,8 @@ export default {
     // --- Monitorlicht + Drehregler
     const ml = ctx.group('monitorlicht', { name: 'Monitorlicht (Lichtleiste)', masse: '500 × 25 × 40', material: 'alu' });
     ml.userData.partId = 'monitorlicht';
-    add(ml, new THREE.BoxGeometry(500, 25, 40), 'alu', 0, H + MON_OBEN + 12, 1215);
-    add(ml, new THREE.BoxGeometry(480, 3, 30), 'led_warm', 0, H + MON_OBEN + 1, 1225);
+    add(ml, new THREE.BoxGeometry(500, 25, 40), 'alu', 0, H + MON_OBEN + 12, 1215 + MZ);
+    add(ml, new THREE.BoxGeometry(480, 3, 30), 'led_warm', 0, H + MON_OBEN + 1, 1225 + MZ);
     const dr = ctx.group('licht-drehregler', { name: 'Drehregler Monitorlicht (Helligkeit/Farbe)', masse: 'Ø 60', material: 'alu' });
     dr.userData.partId = 'licht-drehregler';
     add(dr, new THREE.CylinderGeometry(30, 32, 28, 40), 'alu', 420, H + 14, 1650);
@@ -51,7 +52,7 @@ export default {
     // --- Maße + Markierungen
     ctx.dim('mass-led-hoehe', { from: [300, 650, 1050], to: [300, tUnten - 6, 1050], label: `${Math.round((tUnten - 656) / 10)} cm über der unteren Platte` });
     ctx.hinweis('Schreibtischleuchte – frei auf der Platte platzierbar.', [lx + 320, H + 620, lz + 140], { details: ['Magnet-/Klemmfuß Ø 150 (angenommen).'] });
-    ctx.hinweis('Monitorlicht auf dem oberen Monitor.', [0, H + MON_OBEN + 40, 1215], { details: ['Lichtleiste 500 mm, leuchtet auf die Platte.'] });
+    ctx.hinweis('Monitorlicht auf dem oberen Monitor.', [0, H + MON_OBEN + 40, 1215 + MZ], { details: ['Lichtleiste 500 mm, leuchtet auf die Platte.'] });
     ctx.hinweis('Separater Drehregler: Helligkeit + Lichtfarbe.', [420, H + 40, 1650], { details: ['Ø 60 mm, X 420, Z 1650.'] });
     ctx.hinweis('LED-Leisten leuchten die untere Ebene aus (Bastelecke).', [-600, tUnten - 10, 1050], { masse: ['mass-led-hoehe'], details: ['Unter der Traverse (Hauptteil) und unter dem Träger (Seitenteil).', 'Über den Schlitzen → bei jeder Höhe kollisionsfrei.'] });
   },

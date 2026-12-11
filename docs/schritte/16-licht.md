@@ -25,3 +25,7 @@ den Schlitzen der unteren Platte → bei jeder Höhe kollisionsfrei.
 
 - Ob die Bastelecke bei Sitzhöhe auch Licht braucht (dann zusätzlich LEDs unter der unteren Platte?).
 - Positionen und Modelle angenommen.
+
+## Korrektur 11.12.
+
+- Monitorlicht folgt der neuen Lage des oberen Monitors (Schritt 13 korrigiert: tiefer, 10° gekippt).

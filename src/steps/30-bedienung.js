@@ -1,7 +1,7 @@
 // Schritt 30 – Bedienung: alles Bewegliche lässt sich im Modell antippen; Licht-Szenen (Aus/Arbeit/Gaming/Lesen/TV),
 // Monitorlicht dimmbar, Leuchte frei verschiebbar. Kontrollzentrum + Stream Deck schalten das alles.
 // Spezifikation: docs/schritte/30-bedienung.md
-const MON_OBEN = 960;
+import { obenLage } from './13-monitore.js';
 export const SZENEN = ['Alles aus', 'Arbeit', 'Gaming', 'Lesen', 'TV'];
 // je Szene: [LED unten Material, LED unten Stärke, Farbe, Leuchte an?, Leuchte Stärke]
 export const LICHT = [
@@ -30,8 +30,8 @@ export default {
       presets: SZENEN.map((label, wert) => ({ label, wert })) },
     monitorlicht: { label: 'Monitorlicht', min: 0, max: 100, start: 100, schritt: 10, einheit: '%', klick: ['monitorlicht', 'licht-drehregler'], klickWerte: [0, 50, 100],
       presets: [{ label: 'Aus', wert: 0 }, { label: 'Halb', wert: 50 }, { label: 'Voll', wert: 100 }] },
-    lampe_x: { label: 'Leuchte verschieben (links ↔ rechts)', min: -950, max: 650, start: -850, schritt: 10, einheit: 'cm' },
-    lampe_z: { label: 'Leuchte verschieben (hinten ↔ vorne)', min: 1100, max: 1700, start: 1180, schritt: 10, einheit: 'cm' },
+    lampe_x: { label: 'Leuchte verschieben (links ↔ rechts)', min: -950, max: 650, start: -920, schritt: 10, einheit: 'cm' },
+    lampe_z: { label: 'Leuchte verschieben (hinten ↔ vorne)', min: 1100, max: 1700, start: 1240, schritt: 10, einheit: 'cm' },
   },
   ansicht: { parameter: { tischhoehe: 1100, licht: 2, monitorlicht: 100, schubladen: 0, drucker: 0, auszuege: 0, homelab_tuer: 0 } },
   kamera: { position: [0.9, 1.6, 3.3], ziel: [-0.2, 0.7, 1.6] },
@@ -39,6 +39,7 @@ export default {
   build(ctx) {
     const { THREE } = ctx;
     const H = ctx.param('tischhoehe');
+    const LAGE = obenLage(H), MON_OBEN = LAGE.obenY - H, MZ = LAGE.obenZ - 1205;   // Monitorlicht folgt dem oberen Monitor (Korrektur 11.12.)
     const sz = ctx.param('licht'), [ledMat, ledI, farbe, lampeAn, lampeI] = LICHT[sz];
     const ml = ctx.param('monitorlicht');
     const add = (g, id, geo, mat, x, y, z, rot) => { const m = new THREE.Mesh(geo, ctx.mat(mat)); m.position.set(x, y, z); if (rot) m.rotation.set(...rot); m.castShadow = true; m.userData.partId = id; g.add(m); return m; };
@@ -96,16 +97,16 @@ export default {
     // Monitorlicht dimmbar
     ctx.replace('monitorlicht', () => {
       const g = ctx.group('monitorlicht', { name: `Monitorlicht (${ml} %)`, masse: '500 × 25 × 40', material: 'alu' });
-      add(g, 'monitorlicht', new THREE.BoxGeometry(500, 25, 40), 'alu', 0, H + MON_OBEN + 12, 1215);
-      const led = add(g, 'monitorlicht', new THREE.BoxGeometry(480, 3, 30), ml > 0 ? 'led_warm' : 'led_aus', 0, H + MON_OBEN + 1, 1225);
+      add(g, 'monitorlicht', new THREE.BoxGeometry(500, 25, 40), 'alu', 0, H + MON_OBEN + 12, 1215 + MZ);
+      const led = add(g, 'monitorlicht', new THREE.BoxGeometry(480, 3, 30), ml > 0 ? 'led_warm' : 'led_aus', 0, H + MON_OBEN + 1, 1225 + MZ);
       if (ml > 0) { led.material = led.material.clone(); led.material.emissiveIntensity = 0.3 + 1.2 * ml / 100; }
       const sp = new THREE.SpotLight(0xffe2b8, 2.5 * ml / 100, 0, 0.9, 0.7, 2);
-      sp.position.set(0, H + MON_OBEN - 10, 1240);
+      sp.position.set(0, H + MON_OBEN - 10, 1240 + MZ);
       const ziel = new THREE.Object3D(); ziel.position.set(0, H, 1650); g.add(ziel); sp.target = ziel; g.add(sp);
       if (ml > 0) {
         const k = ml / 100;
-        ctx.leistenGlow(g, [0, H + MON_OBEN - 1, 1225], 520, 60, 'x', 0xffe2b8, k);
-        ctx.glow(g, [0, H + MON_OBEN - 4, 1228], 300, 0xffe2b8, 0.35 * k);
+        ctx.leistenGlow(g, [0, H + MON_OBEN - 1, 1225 + MZ], 520, 60, 'x', 0xffe2b8, k);
+        ctx.glow(g, [0, H + MON_OBEN - 4, 1228 + MZ], 300, 0xffe2b8, 0.35 * k);
         ctx.lichtfleck(g, [0, H + 30, 1560], 1100, 560, 0xffe2b8, 0.25 * k);
       }
       return g;

@@ -1,7 +1,7 @@
 // Schritt 69 (Aufgabe 68) – KVM-Matrix: jeder Monitor zeigt frei wählbar jeden Rechner/Server, eine Tastatur + Maus für alles.
 // Spezifikation: docs/schritte/69-kvm.md
 import { teil } from './_teile.js';
-import { UW, OBEN, LEISTE, VERT } from './13-monitore.js';
+import { UW, OBEN, LEISTE, VERT, obenLage } from './13-monitore.js';
 import { BOEDEN } from './17-regal.js';
 import { konsole, quelleSchild } from './_bildschirme.js';
 
@@ -63,12 +63,13 @@ export default {
     const bild = (mon, q, b, h) => konsole(`${mon}-${q}`, PIX[mon][0], PIX[mon][1], QUELLEN[q][0], QUELLEN[q][1], TEXT[q]);
     const schild = (q) => quelleSchild(QUELLEN[q][0], QUELLEN[q][1]);
 
-    // oberer Monitor (flach, Bild bei z = UW.z + 11,5)
-    const yO = H + UW.unten + UW.h + OBEN.abstand + (OBEN.h + 20) / 2;
-    if (p.oben !== 'win') ebene(t.g, OBEN.b - 14, OBEN.h + 6, bild('oben', p.oben), 0, yO, UW.z + 12.4);
-    ebene(t.g, 150, 28, schild(p.oben), -OBEN.b / 2 + 90, yO - (OBEN.h + 20) / 2 + 26, UW.z + 12.8);
+    // oberer Monitor (nach vorne geneigt, Bild 6,5 mm vor der Mitte)
+    const lage = obenLage(H), yO = lage.y;
+    const go = new THREE.Group(); go.position.set(0, lage.y, lage.z); go.rotation.x = lage.kipp; t.g.add(go);
+    if (p.oben !== 'win') ebene(go, OBEN.b - 14, OBEN.h + 6, bild('oben', p.oben), 0, 0, 7.4);
+    ebene(go, 150, 28, schild(p.oben), -OBEN.b / 2 + 90, -(OBEN.h + 20) / 2 + 26, 7.8);
     // Leiste (−12° gekippt)
-    const gl = new THREE.Group(); gl.position.set(0, H + LEISTE.unten + LEISTE.h / 2, UW.z + 60); gl.rotation.x = THREE.MathUtils.degToRad(-12); t.g.add(gl);
+    const gl = new THREE.Group(); gl.position.set(0, H + LEISTE.mitte, LEISTE.z); gl.rotation.x = THREE.MathUtils.degToRad(-LEISTE.kipp); t.g.add(gl);
     if (p.leiste !== 'win') ebene(gl, LEISTE.b - 14, LEISTE.h - 14, bild('leiste', p.leiste), 0, 0, 7.2);
     ebene(gl, 130, 24, schild(p.leiste), -LEISTE.b / 2 + 78, -LEISTE.h / 2 + 22, 7.8);
     // Seitenmonitor (hochkant, gedreht)

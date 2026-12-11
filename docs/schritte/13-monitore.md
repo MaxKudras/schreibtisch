@@ -30,3 +30,14 @@ Oberkante des oberen Monitors = H + 960. Decke 2500 → **über ca. 154 cm Tisch
 
 - Halterung (Stange an der festen Leiste) angenommen.
 - Modelle von oberem, vertikalem und Leisten-Monitor offen (rosa Platzhalter); Seite des vertikalen Monitors (rechts) angenommen.
+
+## Korrektur 11.12. (Feinschliff, Nutzer)
+
+> „Der obere Monitor soll nach vorne gekippt sein. Leicht. … damit es halt nach unten guckt … Ebenso soll das untere Display auch ein bisschen mehr angewinkelt sein … Vielleicht 45 Grad … mein Main-Monitor tiefer gepackt werden … die Monitore sollen enger nebeneinander sein, dass der Gap … so klein wie nur möglich ist … dass die Monitore nicht so hoch gehen“
+
+- Ultrawide tiefer: Unterkante H+118 (Platz für die Leiste darunter).
+- Leiste 700 × 130 mm, 45° angewinkelt (Bildschirm schaut schräg nach oben zum Nutzer), Mitte H+64, Z 1265.
+- Oberer 40″ direkt über dem Ultrawide: Spalt 12 mm, 10° nach vorne gekippt (schaut nach unten). Oberkante ≈ H+898 (vorher ≈ H+980).
+- Hochkant-Monitor rechts enger an den Ultrawide: X 768, Z 1375 (Spalt ≈ 15 mm).
+- Monitorlicht (Schritt 16), Leuchten-/Licht-Positionen (Schritt 30) und KVM-Bild (Schritt 69) folgen der neuen Lage.
+- Annahmen: Kippwinkel oben 10°, Spalt 12 mm.

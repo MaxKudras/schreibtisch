@@ -20,3 +20,9 @@ wo ich will“, Monitorlicht mit separatem Drehregler (Helligkeit).
 | `licht` | 0 Aus, 1 Arbeit (warm), 2 Gaming (lila), 3 Lesen (Leuchte hell), 4 TV (blau gedimmt) – echte Lichtquellen |
 | `monitorlicht` | 0–100 % |
 | `lampe_x`, `lampe_z` | Leuchte frei auf der Hauptplatte verschiebbar |
+
+## Korrektur 11.12. (Nutzer)
+
+> „die Stehlampe, die ich so schwenken kann … ein bisschen verschoben werden. Auch in der Ecke bleiben“
+
+- Fuß der Schwenkleuchte: Startwert X −920 / Z 1240 (vorher −850 / 1180) – bleibt in der Ecke, Platz für den Turm-Rand.
