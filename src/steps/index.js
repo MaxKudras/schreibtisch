@@ -52,6 +52,7 @@ import webcam from './48-webcam.js';
 import kameralicht from './49-kameralicht.js';
 import ambienteLicht from './50-ambiente-licht.js';
 import pflanzenDeko from './51-pflanzen-deko.js';
+import kuenstlerlicht from './52-kuenstlerlicht.js';
 
 export const steps = [
   raum,
@@ -106,4 +107,5 @@ export const steps = [
   kameralicht,
   ambienteLicht,
   pflanzenDeko,
+  kuenstlerlicht,
 ];
