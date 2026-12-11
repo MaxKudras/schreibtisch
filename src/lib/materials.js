@@ -31,6 +31,16 @@ const defs = {
   edelstein:    { color: 0x5a2d82, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8 },
   pflanze:      { color: 0x3f7d3a, roughness: 0.8,  metalness: 0.0 },
   ton:          { color: 0xb86b45, roughness: 0.9,  metalness: 0.0 },
+  // Schreibtisch-Kleinkram
+  papier:       { color: 0xf7f5ef, roughness: 0.9,  metalness: 0.0 },
+  postit_gelb:  { color: 0xf6e04a, roughness: 0.85, metalness: 0.0 },
+  postit_pink:  { color: 0xff7eb6, roughness: 0.85, metalness: 0.0 },
+  postit_blau:  { color: 0x6fc8f2, roughness: 0.85, metalness: 0.0 },
+  keramik:      { color: 0x2f3a40, roughness: 0.35, metalness: 0.0 },
+  kaffee:       { color: 0x3b2316, roughness: 0.15, metalness: 0.0 },
+  snack:        { color: 0xc58b4a, roughness: 0.7,  metalness: 0.0 },
+  rot:          { color: 0xc4302b, roughness: 0.4,  metalness: 0.2 },
+  blau:         { color: 0x2f5fb3, roughness: 0.4,  metalness: 0.2 },
   // Raum
   boden:        { color: 0xd9d4cc, roughness: 0.9,  metalness: 0.0 },
   wand:         { color: 0xf4f2ee, roughness: 0.95, metalness: 0.0 },

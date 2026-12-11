@@ -31,6 +31,7 @@ import monitoreEcht from './27-monitore-echt.js';
 import arbeitsplatz from './28-arbeitsplatz.js';
 import airbrush from './29-airbrush-kammer.js';
 import bedienung from './30-bedienung.js';
+import schieneRundum from './31-magnetschiene-rundum.js';
 
 export const steps = [
   raum,
@@ -64,4 +65,5 @@ export const steps = [
   arbeitsplatz,
   airbrush,
   bedienung,
+  schieneRundum,
 ];
