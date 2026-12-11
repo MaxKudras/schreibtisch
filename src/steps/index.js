@@ -69,6 +69,7 @@ import skadisErgaenzung from './65-skadis-ergaenzung.js';
 import werkstattSet from './66-werkstatt-set.js';
 import kunstFarben from './67-kunst-farben.js';
 import kabelhalter from './68-kabelhalter.js';
+import kvm from './69-kvm.js';
 
 export const steps = [
   raum,
@@ -140,4 +141,5 @@ export const steps = [
   werkstattSet,
   kunstFarben,
   kabelhalter,
+  kvm,
 ];
