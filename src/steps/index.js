@@ -72,6 +72,7 @@ import kabelhalter from './68-kabelhalter.js';
 import kvm from './69-kvm.js';
 import stauraumPlan from './70-stauraum-plan.js';
 import regalHintenWeg from './71-regal-hinten-weg.js';
+import seitenTurm from './72-seiten-turm.js';
 
 export const steps = [
   raum,
@@ -146,4 +147,5 @@ export const steps = [
   kvm,
   stauraumPlan,
   regalHintenWeg,
+  seitenTurm,
   ];
