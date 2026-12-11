@@ -40,7 +40,7 @@ export default {
     t.box(36, 14, 26, 'kunststoff_weiss', xm + 62, H + 37, 1935);      // Ohrhörer-Case
     t.box(4, 2, 1, 'led_gruen', xm + 62, H + 40, 1948.5);
     ctx.glow(t.g, [xm - 7, H + 110, zf + 20], 120, 0x6fb0ff, 0.2);
-    t.kabel([xm, H + 5, L.z0], [xm, H - 70, L.z0 - 15], 3);
+    t.kabel([xm, H + 5, L.z0], [xm, H + 3, 1803], 3);                  // zum Kabeldurchlass an der Plattenfuge (Seitenteil/Hauptplatte)
     ctx.dim('mass-lade', { from: [L.x0, H + 290, L.z1], to: [L.x1, H + 290, L.z1], label: '16 cm' });
     ctx.hinweis('Ladestation: Tablet, 2 Handys, Uhr, Ohrhörer (+ Controller über USB-C).', [xm, H + 300, 1900], {
       masse: ['mass-lade'], details: ['Auf dem festen Stück des Seitenteils, X −590…−430, Z 1830…1970.', '100-W-Ladegerät im Sockel, 1 Kabel zur Steckdose.'],
