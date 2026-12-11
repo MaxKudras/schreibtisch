@@ -91,6 +91,7 @@ import ablageKleinkram from './87-ablage-kleinkram.js';
 import projektlager from './88-projektlager.js';
 import luftfeuchte from './89-luftfeuchte.js';
 import tageslichtFenster from './90-tageslicht-fenster.js';
+import zauberstab from './91-zauberstab.js';
 
 export const steps = [
   raum,
@@ -184,4 +185,5 @@ export const steps = [
   projektlager,
   luftfeuchte,
   tageslichtFenster,
+  zauberstab,
 ];

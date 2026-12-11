@@ -109,7 +109,15 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 86 | **Overengineered Zukunftsplan (Organisation, IT, Gesundheit, Management, Kleinigkeiten, links extra)** (11.12.) | alle | 💡 `docs/zukunftsplan.md` – wartet auf Auswahl |
 | 87 | **Nummern für Klappfächer/Klapp-Schubladen, Klappfächer fahren heraus; Kabel-Wirbelsäule hinter das linke Bein; Eck-Regal + Schubladen-Turm getrennt** (11.12.) | 6, 30, 3, 74 | ✅ Korrekturen 11/33, 08, 72 |
 | 88 | **Eck-Regal L-förmig + zusätzlich links an der Hauptplatte** (11.12.) | 74 | ✅ gebaut (Schritt 83) – Schenkel nach vorne angenommen |
-| 89 | **Abgleich ChatGPT-Anforderungen + Vorschläge aus der ChatGPT-Ausgabe** (11.12.) | alle | 💡 `docs/abgleich-chatgpt.md` (Teil A Lücken, Teil B B1–B44) – wartet auf Freigabe |
+| 89 | **Abgleich ChatGPT-Anforderungen + Vorschläge aus der ChatGPT-Ausgabe** (11.12.) | alle | 💡 `docs/abgleich-chatgpt.md` (Teil A Lücken, Teil B B1–B44) – Freigabe 11.12. teilweise → Aufgaben 90–97 gebaut; B23–B27, B30/B33/B41/B43 abgelehnt |
+| 90 | **Bedienpult-Brücke: 7 Licht-Hebel je Raum (motorisiert), Fingerabdruck, Schlüsselschalter, Jalousie + Temperatur, 7 Modus-Tasten** (B1–B3, 11.12.) | 78 | ✅ gebaut (Schritt 84) |
+| 91 | **Monitorlicht-Regler mit Bedienlogik (drücken/drehen/Farbe/doppelt aus)** (B4, 11.12.) | 16, 30 | ✅ gebaut (Schritt 85) |
+| 92 | **Steckdosen einzeln + in Gruppen schaltbar, Server/NAS/Drucker nur geordnet aus, 3 Kabel-Aufroller vorne** (B10/B11, 11.12.) | 7, 8 | ✅ gebaut (Schritt 86) |
+| 93 | **Ablage + Kleinkram: Versteckkasten, Schredder, Powerbank-Ladefach, Locher/Tacker, Taschentücher, Teebeutel, Teelichter, Zollstock, Duct Tape, Hanteln, Pinsel- + Collegeblock-Halter** (B13–B19, 11.12.) | 83 | ✅ gebaut (Schritt 87) |
+| 94 | **Projektlager-Rollwagen: Reparieren/Verkaufen/Ersatzteile, Projekt-Boxen, 10 kg Ton** (11.12.) | 5 | ✅ gebaut (Schritt 88) – Auszug nach rechts angenommen |
+| 95 | **Luftbefeuchter + Luftentfeuchter** (11.12.) | 63 | ✅ gebaut (Schritt 89) |
+| 96 | **Tageslicht-Fenster (ohne UV)** (B9, 11.12.) | – | ✅ gebaut (Schritt 90) – an der Wand links statt Decke (Viewer kann nicht nach oben schauen) |
+| 97 | **Zauberstab (Gesten-Fernbedienung)** (11.12.) | – | ✅ gebaut (Schritt 91) – Gesten-Belegung ist Vorschlag |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
