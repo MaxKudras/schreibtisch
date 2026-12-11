@@ -28,6 +28,7 @@ import werkflaechen from './24-werkflaechen.js';
 import ordnungsplan from './25-ordnungsplan.js';
 import skadisGross from './26-skadis-gross.js';
 import monitoreEcht from './27-monitore-echt.js';
+import arbeitsplatz from './28-arbeitsplatz.js';
 
 export const steps = [
   raum,
@@ -58,4 +59,5 @@ export const steps = [
   ordnungsplan,
   skadisGross,
   monitoreEcht,
+  arbeitsplatz,
 ];

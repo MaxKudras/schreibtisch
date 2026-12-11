@@ -1,6 +1,62 @@
 // Schritt 15 (Aufgabe 10) – Smart-Home-Kontrollzentrum auf dem festen Stück des Seitenteils.
 // Spezifikation: docs/schritte/15-kontrollzentrum.md
-const P = { x0: -980, x1: -420, z0: 1820, z1: 1980 };
+export const P = { x0: -980, x1: -420, z0: 1820, z1: 1980 };
+
+/**
+ * Kontrollzentrum als Gruppe in lokalen Koordinaten (x nach rechts, z zur Person, y nach oben, Ursprung = hintere linke
+ * Ecke der Oberfläche). pos = [x, y, z] der Ecke, dreh = Drehung um Y in Grad. Knöpfe tragen userData.aktion
+ * (wird vom Viewer ausgeführt, sobald die Regler dazu existieren – siehe Schritt „Bedienung“).
+ */
+export function bauePult(ctx, pos, dreh = 0, aufbau = false) {
+  const { THREE } = ctx;
+  const g = new THREE.Group();
+  g.position.set(...pos); g.rotation.y = THREE.MathUtils.degToRad(dreh);
+  const add = (geo, mat, x, y, z, rot, aktion) => {
+    const m = new THREE.Mesh(geo, typeof mat === 'string' ? ctx.mat(mat) : mat); m.position.set(x, y, z); if (rot) m.rotation.set(...rot);
+    m.castShadow = true; m.userData.partId = 'kontrollzentrum'; if (aktion) m.userData.aktion = aktion; g.add(m); return m;
+  };
+  const B = (sx, sy, sz) => new THREE.BoxGeometry(sx, sy, sz);
+  const Z = (r, h) => new THREE.CylinderGeometry(r, r, h, 24);
+  const W = P.x1 - P.x0, T = P.z1 - P.z0, z = (abs) => abs - P.z0;
+  const y = aufbau ? 15 : 0;                    // aufgesetzt (15 mm Pult) oder bündig eingelassen
+  add(B(W, aufbau ? 15 : 4, T), 'stahl_schwarz', W / 2, aufbau ? 7.5 : -1, T / 2);
+
+  let x = 30;
+  const schieber = [['Licht', 'monitorlicht'], ['Musik'], ['Temperatur'], ['Lüftung', 'absaugung']];
+  schieber.forEach(([label, param], i) => {
+    add(B(8, 2, 110), 'kunststoff_schwarz', x, y + 2, z(1900));
+    add(B(22, 14, 14), i % 2 ? 'led_warm' : 'alu', x, y + 8, z(1870 + i * 18), null, param ? { label: `Schieber ${label}`, umschalten: param } : null);
+    x += 34;
+  });
+  x += 10;
+  const schalter = [['Licht an/aus', 'licht', [0, 1]], ['Monitorlicht an/aus', 'monitorlicht', [0, 100]], ['Absaugung an/aus', 'absaugung'], ['LED unten', 'licht', [4, 1]]];
+  schalter.forEach(([label, param, werte]) => {
+    add(B(18, 6, 30), 'kunststoff_schwarz', x, y + 3, z(1900));
+    add(B(6, 18, 6), 'alu', x, y + 12, z(1895), [THREE.MathUtils.degToRad(20), 0, 0], { label: `Schalter ${label}`, umschalten: param, werte });
+    x += 28;
+  });
+  x += 10;
+  for (let i = 0; i < 2; i++) {
+    add(Z(16, 18), 'alu', x + 10, y + 9, z(1865), null, { label: i ? 'Drehregler Monitorlicht' : 'Drehregler Tischhöhe', umschalten: i ? 'monitorlicht' : 'tischhoehe', werte: i ? [0, 50, 100] : [750, 1100, 2000] });
+    add(Z(16, 18), 'alu', x + 10, y + 9, z(1912));
+    x += 40;
+  }
+  // Hebel: Tisch hoch/runter
+  add(B(20, 6, 60), 'kunststoff_schwarz', x, y + 3, z(1900));
+  add(Z(4, 60), 'alu', x, y + 28, z(1890), [THREE.MathUtils.degToRad(-20), 0, 0], { label: 'Hebel Tisch Sitzen/Max', umschalten: 'tischhoehe', werte: [750, 2000] });
+  add(new THREE.SphereGeometry(10, 16, 12), 'kunststoff_schwarz', x, y + 56, z(1880), null, { label: 'Hebel Tisch Sitzen/Max', umschalten: 'tischhoehe', werte: [750, 2000] });
+  x += 40;
+  add(Z(14, 3), 'touch_glas', x, y + 2, z(1870));
+  add(Z(12, 10), 'alu', x, y + 5, z(1935));
+  add(B(3, 3, 12), 'kunststoff_schwarz', x, y + 11, z(1935));
+  x += 50;
+  const rot = new THREE.MeshStandardMaterial({ color: 0xd62828, roughness: 0.4, emissive: 0x400000 });
+  add(Z(30, 10), 'stahl_schwarz', x, y + 5, z(1900));
+  add(Z(24, 18), rot, x, y + 14, z(1900), null, { label: 'ALLES AUS', setze: { licht: 0, monitorlicht: 0, absaugung: 0 } });
+  const szenen = [['led_rgb', 'Gaming', { licht: 2, tischhoehe: 750 }], ['led_warm', 'Lesen', { licht: 3 }], ['touch_glas', 'TV', { licht: 4, monitorlicht: 0 }], ['led_rgb', 'Arbeit', { licht: 1, monitorlicht: 100 }]];
+  szenen.forEach(([m, label, setze], i) => add(B(46, 8, 22), m, 330 + i * 52, y + 4, z(1962), null, { label: `Szene ${label}`, setze }));
+  return { gruppe: g, rechts: x };
+}
 
 export default {
   titel: 'Kontrollzentrum Smart Home',
@@ -19,52 +75,10 @@ export default {
   kamera: { position: [-0.35, 1.25, 2.35], ziel: [-0.7, 0.75, 1.9] },
 
   build(ctx) {
-    const { THREE } = ctx;
     const H = ctx.param('tischhoehe');
-    const g = ctx.group('kontrollzentrum', { name: 'Kontrollzentrum Smart Home', masse: '560 × 160 mm', material: 'alu + kunststoff' });
-    const add = (geo, mat, x, y, z, rot) => {
-      const m = new THREE.Mesh(geo, ctx.mat(mat)); m.position.set(x, y, z); if (rot) m.rotation.set(...rot);
-      m.castShadow = true; m.userData.partId = 'kontrollzentrum'; g.add(m); return m;
-    };
-    const B = (sx, sy, sz) => new THREE.BoxGeometry(sx, sy, sz);
-    const Z = (r, h) => new THREE.CylinderGeometry(r, r, h, 24);
-    const y = H;                                 // bündig eingelassen
-    add(B(P.x1 - P.x0, 4, P.z1 - P.z0), 'stahl_schwarz', (P.x0 + P.x1) / 2, y - 1, (P.z0 + P.z1) / 2);
-
-    let x = P.x0 + 30;
-    // 4 Schieber (Schlitz + Knopf)
-    for (let i = 0; i < 4; i++) {
-      add(B(8, 2, 110), 'kunststoff_schwarz', x, y + 2, 1900);
-      add(B(22, 14, 14), i % 2 ? 'led_warm' : 'alu', x, y + 8, 1870 + i * 18);
-      x += 34;
-    }
-    x += 10;
-    // 4 Kippschalter
-    for (let i = 0; i < 4; i++) {
-      add(B(18, 6, 30), 'kunststoff_schwarz', x, y + 3, 1900);
-      add(B(6, 18, 6), 'alu', x, y + 12, 1895, [THREE.MathUtils.degToRad(20), 0, 0]);
-      x += 28;
-    }
-    x += 10;
-    // 2 Drehregler
-    for (let i = 0; i < 2; i++) { add(Z(16, 18), 'alu', x + 10, y + 9, 1865); add(Z(16, 18), 'alu', x + 10, y + 9, 1912); x += 40; }
-    // Hebel
-    add(B(20, 6, 60), 'kunststoff_schwarz', x, y + 3, 1900);
-    add(Z(4, 60), 'alu', x, y + 28, 1890, [THREE.MathUtils.degToRad(-20), 0, 0]);
-    add(new THREE.SphereGeometry(10, 16, 12), 'kunststoff_schwarz', x, y + 56, 1880);
-    x += 40;
-    // Fingerabdruck + Schlüssel
-    add(Z(14, 3), 'touch_glas', x, y + 2, 1870);
-    add(Z(12, 10), 'alu', x, y + 5, 1935);
-    add(B(3, 3, 12), 'kunststoff_schwarz', x, y + 11, 1935);
-    x += 50;
-    // großer roter Alles-Aus-Knopf
-    const rot = new THREE.MeshStandardMaterial({ color: 0xd62828, roughness: 0.4, emissive: 0x400000 });
-    add(Z(30, 10), 'stahl_schwarz', x, y + 5, 1900);
-    add(Z(24, 18), rot, x, y + 14, 1900);
-    // 4 Szenen-Knöpfe in einer Reihe vorn
-    const szenen = ['led_rgb', 'led_warm', 'touch_glas', 'led_rgb'];
-    szenen.forEach((m, i) => add(B(46, 8, 22), m, P.x0 + 330 + i * 52, y + 4, 1962));
+    const { gruppe, rechts } = bauePult(ctx, [P.x0, H, P.z0]);
+    ctx.add('kontrollzentrum', gruppe, { name: 'Kontrollzentrum Smart Home', masse: '560 × 160 mm', material: 'alu + kunststoff' });
+    const y = H, x = P.x0 + rechts;
 
     ctx.dim('mass-pult', { from: [P.x0, y + 40, P.z0 - 10], to: [P.x1, y + 40, P.z0 - 10], label: '560 mm' });
     ctx.hinweis('Kontrollzentrum Smart Home auf dem festen Stück des Seitenteils.', [(P.x0 + P.x1) / 2, y + 30, P.z0], { masse: ['mass-pult'], details: ['560 × 160 mm, X −980…−420, Z 1820…1980.'] });
