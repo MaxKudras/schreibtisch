@@ -50,6 +50,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 27 | **Magnetschiene rundum** an beiden Tischen + Module (Getränk, Snacks, Headset-Halter) (11.12.) | 4 | ✅ gebaut (Schritt 31) – Module/Lage angenommen |
 | 28 | **Schreibtisch-Bereich oben**: Kugelschreiber, Notizblöcke, Post-its, USB-Sticks (11.12.) | 24 | ✅ gebaut (Schritt 32) – Tablett rechts angenommen |
 | 29 | **Alles verfeinern, 10 Runden** – detaillierter, schöneres Licht (11.12.) | alle | ✅ Verfeinerung 1–10 (Commits „Verfeinerung N/10“) |
+| 30 | **Klapp-Schubladen unter der oberen Seitenplatte** (fallen etwas runter, hängen 45°, hochklappen = zu) – nicht beim Zeichenbrett/Modulen (11.12.) | 5, 6 | ✅ gebaut (Schritt 33) – 2 Stück, Teilung angenommen |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
