@@ -19,6 +19,10 @@ const defs = {
   filz_grau:    { color: 0x7d7f84, roughness: 0.95, metalness: 0.0 },
   filz_dunkel:  { color: 0x3a3c41, roughness: 0.97, metalness: 0.0 },
   gummi:        { color: 0x2a2b2e, roughness: 0.9,  metalness: 0.0 },
+  samt_petrol:  { color: 0x1f4b55, roughness: 1.0,  metalness: 0.0 },   // weicher Bezug (Fußkissen)
+  stoff_natur:  { color: 0xcdbb9c, roughness: 1.0,  metalness: 0.0 },   // Baumwolle (Hängematte)
+  platine:      { color: 0x1e6b3a, roughness: 0.6,  metalness: 0.1 },   // Leiterplatte (ESP, Sensoren)
+  kupfer:       { color: 0xb87333, roughness: 0.35, metalness: 0.9 },
   glas:         { color: 0xbfd8e8, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.3 },
   bildschirm:   { color: 0x0b0d12, roughness: 0.2,  metalness: 0.1 },
   bildschirm_an: { color: 0x22406a, roughness: 0.15, metalness: 0.1, emissive: 0x2d5a96, emissiveIntensity: 0.9 },
