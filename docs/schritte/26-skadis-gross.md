@@ -26,3 +26,7 @@ Sichtbarkeit: Unterkante = H − 60 − 600. Komplett über der unteren Platte (
 
 - „Erst bei 1,50 m komplett sichtbar“ würde 79 cm Länge bedeuten → im Sitzen (H = 71,5–75 cm) säße die Wand 13 cm unter dem
   Boden. Deshalb 60 cm (max.). Alternative: zweiteilige Teleskop-Lochwand oder Sitzhöhe ≥ 89 cm.
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Ablage + Werkzeugkoffer und Schraubendreher-Block 45 mm tiefer gesetzt (überlappten mit Teilen darüber).

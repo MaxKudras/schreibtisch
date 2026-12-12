@@ -7,7 +7,7 @@ import { REGAL } from './72-seiten-turm.js';
 // Neuer Schenkel: links an der Hauptplatte, vom vorhandenen Regal (Z 1400) bis kurz vor die Vorderkante (Z 1780)
 export const SCHENKEL = { x0: -1000, x1: -800, z0: 1400, z1: 1780 };
 const W = 18, POST = 20;
-const MIKRO_DX = 195;   // Mikrofon-Klemme rückt vor den Schenkel (X −965 → −770)
+const MIKRO_DX = 270;   // Mikrofon-Fuß rückt vor den Schenkel (X −965 → −695; Korrektur 12.12.: 27 statt 19,5 cm, frei von Ladefach + Pfosten)
 
 export default {
   titel: 'Eck-Regal L-förmig',
@@ -18,7 +18,7 @@ export default {
     'Ebene 2 (62 cm): Ammonit-Fossil auf Ständer + Erzstufen (Pyrit, Kupfererz).',
     'Oben (88 cm): Mammutknochen liegend auf zwei Haltern.',
     'Ebene 0 (Platte) bleibt frei. Fährt mit der Platte mit wie das ganze Regal.',
-    'Die Mikrofon-Klemme stand genau dort → 195 mm nach rechts, vor den Schenkel.',
+    'Die Mikrofon-Klemme stand genau dort → 270 mm nach rechts, vor den Schenkel.',
   ],
   offeneFragen: [
     '„Links an der Hauptplatte“ als Schenkel nach vorne entlang der linken Kante verstanden – richtig? (Alternative: L nach rechts hinter die Monitore.)',
@@ -75,7 +75,7 @@ export default {
     ctx.dim('mass-schenkel-laenge', { from: [S.x1 + 25, H + top + 140, S.z0], to: [S.x1 + 25, H + top + 140, S.z1], label: `${st / 10} cm nach vorne` });
     ctx.hinweis('Regal jetzt L-förmig: neuer Schenkel an der linken Kante der Hauptplatte.', [sxm, H + top + 200, szm], {
       masse: ['mass-schenkel-tiefe', 'mass-schenkel-laenge'],
-      details: [`X ${S.x0}…${S.x1}, Z ${S.z0}…${S.z1}, Böden 30 / 62 / 88 cm wie hinten.`, 'Fährt mit der Platte mit. Ebene 0 bleibt frei.', 'Mikrofon-Klemme 19,5 cm nach rechts versetzt.'],
+      details: [`X ${S.x0}…${S.x1}, Z ${S.z0}…${S.z1}, Böden 30 / 62 / 88 cm wie hinten.`, 'Fährt mit der Platte mit. Ebene 0 bleibt frei.', 'Mikrofon 27 cm nach rechts versetzt.'],
     });
     ctx.hinweis('Sammlung: Steinzeit-Topf, Pfeilspitzen, Ammonit, Erze, Mammutknochen.', [S.x1 + 40, y2 + 60, szm], {
       details: ['Ebene 1: Steinzeit-Topf + Vitrine mit 3 Feuerstein-Pfeilspitzen.', 'Ebene 2: Ammonit-Fossil, Pyrit- und Kupfererz.', 'Oben: Mammutknochen (≈ 38 cm) auf zwei Haltern.'],

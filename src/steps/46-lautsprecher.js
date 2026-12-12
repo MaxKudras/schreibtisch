@@ -2,9 +2,9 @@
 // Spezifikation: docs/schritte/46-lautsprecher.md
 import { teil } from './_teile.js';
 
-const SAT = { b: 100, h: 160, t: 110, z0: 1240 };
+const SAT = { b: 100, h: 160, t: 110, z0: 1195 };   // Korrektur 12.12.: 4,5 cm weiter hinten, sonst stieß der rechte in den Hochkant-Monitor
 const LINKS = -710, RECHTS = 710;
-const MITTE = { x0: -210, x1: 210, z0: 1305, z1: 1395, h: 60 };
+const MITTE = { x0: -110, x1: 110, z0: 1318, z1: 1398, h: 60 };   // Korrektur 12.12.: 22 cm breit, frei von Dockingstation + Monitorfuß
 const SUB = { x0: -195, x1: 5, z0: 1160, z1: 1380, h: 300 };
 
 export default {
@@ -12,7 +12,7 @@ export default {
   kurz: 'Links, Mitte, rechts auf der Platte (bewegen sich mit) + Subwoofer auf dem Boden.',
   beschreibung: [
     '2 Satelliten (10 × 16 × 11 cm) links und rechts hinten auf der oberen Platte, zu dir gerichtet – fahren mit, bleiben auf Ohrhöhe.',
-    'Center (42 × 6 × 9 cm) flach vor dem Leisten-Monitor, unter dem Ultrawide.',
+    'Center (22 × 6 × 8 cm) flach vor dem Leisten-Monitor, unter dem Ultrawide (Korrektur 12.12.: schmaler, damit er nicht in die Dockingstation ragt).',
     'Subwoofer (20 × 30 × 22 cm) auf dem Boden hinten im Beinraum (neben der USV).',
     'Verstärker ist im Subwoofer; Kabel über die Kabel-Säule.',
   ],
@@ -25,7 +25,7 @@ export default {
 
   build(ctx) {
     const H = ctx.param('tischhoehe');
-    const t = teil(ctx, 'lautsprecher', { name: 'Lautsprecher 3.1 (L, C, R + Subwoofer)', masse: 'Satellit 100 × 160 × 110, Center 420 × 60 × 90, Sub 200 × 300 × 220', material: 'walnuss + filz' });
+    const t = teil(ctx, 'lautsprecher', { name: 'Lautsprecher 3.1 (L, C, R + Subwoofer)', masse: 'Satellit 100 × 160 × 110, Center 220 × 60 × 80, Sub 200 × 300 × 220', material: 'walnuss + filz' });
     const sat = (x) => {
       const zm = SAT.z0 + SAT.t / 2;
       t.box(SAT.b, SAT.h, SAT.t, 'walnuss', x, H + SAT.h / 2, zm);
@@ -48,9 +48,9 @@ export default {
     ctx.dim('mass-ls-abstand', { from: [LINKS, H + SAT.h + 30, 1300], to: [RECHTS, H + SAT.h + 30, 1300], label: '142 cm Abstand' });
     ctx.dim('mass-sub', { from: [SUB.x0 - 15, 0, SUB.z1], to: [SUB.x0 - 15, SUB.h, SUB.z1], label: '30 cm' });
     ctx.hinweis('Satelliten links + rechts – zu dir gerichtet, fahren mit.', [LINKS, H + SAT.h + 40, 1295], {
-      masse: ['mass-ls-abstand'], details: ['X ±660…760, Z 1240…1350.', 'Links neben der Leuchte, rechts unter dem hochkant-Monitor.'],
+      masse: ['mass-ls-abstand'], details: ['X ±660…760, Z 1195…1305.', 'Links neben der Leuchte, rechts unter dem hochkant-Monitor.'],
     });
-    ctx.hinweis('Center vor dem Leisten-Monitor.', [cx, H + 90, cz], { details: ['42 × 6 × 9 cm, X −210…210, Z 1305…1395.'] });
+    ctx.hinweis('Center vor dem Leisten-Monitor.', [cx, H + 90, cz], { details: ['22 × 6 × 8 cm, X −110…110, Z 1318…1398.'] });
     ctx.hinweis('Subwoofer auf dem Boden (Verstärker drin).', [sx, SUB.h + 40, sz], { masse: ['mass-sub'], details: ['X −195…5, Z 1160…1380, neben der USV.'] });
   },
 };

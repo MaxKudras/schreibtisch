@@ -3,7 +3,7 @@
 import { SICHTBAR } from './04-platte-zarge.js';
 import { UNTERPLATTE } from './05-unterplatte-boxen.js';
 
-const K = { x0: -840, x1: -420, z0: 1420, z1: 1790, h: 400, flach: 40 };
+const K = { x0: -795, x1: -420, z0: 1420, z1: 1790, h: 400, flach: 40 };   // Korrektur 12.12.: links 45 mm schmaler – daneben fahren die Turm-Schubladen heraus
 
 export default {
   titel: 'Airbrush-/Spray-Kammer',
@@ -53,7 +53,7 @@ export default {
     // Abluftschlauch (nur aufgebaut, beim Falten abgezogen): links raus, durch den Schlitz an der Außenkante nach unten
     if (h >= 150) {
       const sch = ctx.group('airbrush-abluft', { name: 'Abluftschlauch Ø 80 (abnehmbar)', material: 'alu' });
-      const r = 40, ys = Y + 90, xs = -950, zs = 1450;
+      const r = 40, ys = Y + 90, xs = -950, zs = 1450;   // läuft vor dem Schubladen-Turm (ab Schritt 72) – zum Öffnen der Turm-Schubladen kurz abziehen
       const s1 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, ys - 50, 20, 1, true), ctx.mat('alu'));
       s1.position.set(xs, (ys + 50) / 2, zs); s1.userData.partId = 'airbrush-abluft'; sch.add(s1);
       const s2 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, K.x0 - xs, 20, 1, true), ctx.mat('alu'));

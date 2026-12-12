@@ -27,3 +27,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details); Maßlinien: 
 ## Offene Fragen / Annahmen
 
 - Lage der Klemme + Mikrofonart (dynamisch, XLR/USB) angenommen.
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Senkrechte Klemmstange ersetzt durch Schraub-Fuß 60 × 4 × 70 mm auf der Platte (Klemme kollidierte unter der Platte mit Konsole, Kippschublade und Träger).

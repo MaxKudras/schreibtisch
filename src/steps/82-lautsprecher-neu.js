@@ -2,17 +2,17 @@
 // Spezifikation: docs/schritte/82-lautsprecher-neu.md
 import { teil } from './_teile.js';
 
-// Satelliten: gleiche Box wie Schritt 46, jetzt direkt hinter der Kabelklappe (Z ab 1172 statt 1240)
+// Satelliten: gleiche Box wie Schritt 46, jetzt direkt hinter der Kabelklappe (Z ab 1172 statt 1195)
 export const SAT2 = { b: 100, h: 160, t: 110, z0: 1172, links: -710, rechts: 710 };
 const SUB = { x0: -195, x1: 5, z0: 1160, z1: 1380, h: 300 };   // unverändert aus Schritt 46
 
 export default {
   titel: 'Lautsprecher umgestellt',
-  kurz: 'Center-Lautsprecher von der Platte genommen (Phantom-Mitte), Satelliten 68 mm weiter nach hinten.',
+  kurz: 'Center-Lautsprecher von der Platte genommen (Phantom-Mitte), Satelliten 23 mm weiter nach hinten.',
   beschreibung: [
     'Der Center vor dem Leisten-Monitor ist weg – die Fläche zwischen Tastatur und Monitoren ist frei.',
     'Die Mitte kommt jetzt als „Phantom-Center“ aus beiden Satelliten (DSP im Subwoofer-Verstärker). Am Schreibtisch sitzt man genau im Dreieck – das klingt so sogar sauberer.',
-    'Satelliten 68 mm weiter nach hinten: Z 1172–1282 (vorher 1240–1350), direkt hinter der Kabelklappe. Links bleibt er auf Ebene 0 des Eck-Regals.',
+    'Satelliten 23 mm weiter nach hinten: Z 1172–1282 (vorher 1195–1305), direkt hinter der Kabelklappe. Links bleibt er auf Ebene 0 des Eck-Regals.',
     'Subwoofer bleibt auf dem Boden.',
   ],
   offeneFragen: [
@@ -43,13 +43,13 @@ export default {
       return t.g;
     });
 
-    ctx.dim('mass-ls-hinten', { from: [SAT2.rechts + 70, H + 20, 1240], to: [SAT2.rechts + 70, H + 20, SAT2.z0], label: '68 mm nach hinten' });
-    ctx.dim('mass-ls-frei', { from: [-210, H + 15, 1350], to: [210, H + 15, 1350], label: 'frei (Center weg)' });
+    ctx.dim('mass-ls-hinten', { from: [SAT2.rechts + 70, H + 20, 1195], to: [SAT2.rechts + 70, H + 20, SAT2.z0], label: '23 mm nach hinten' });
+    ctx.dim('mass-ls-frei', { from: [-110, H + 15, 1358], to: [110, H + 15, 1358], label: 'frei (Center weg)' });
     ctx.hinweis('Center weg → Fläche vor dem Leisten-Monitor frei (Phantom-Mitte aus L + R).', [0, H + 60, 1350], {
-      masse: ['mass-ls-frei'], details: ['Vorher: Center 42 × 6 × 9 cm bei Z 1305–1395.', 'Phantom-Center per DSP im Subwoofer-Verstärker.'],
+      masse: ['mass-ls-frei'], details: ['Vorher: Center 22 × 6 × 8 cm bei Z 1318–1398.', 'Phantom-Center per DSP im Subwoofer-Verstärker.'],
     });
-    ctx.hinweis('Satelliten 68 mm weiter hinten (direkt hinter der Kabelklappe).', [SAT2.rechts, H + SAT2.h + 40, SAT2.z0 + 55], {
-      masse: ['mass-ls-hinten'], details: [`Z ${SAT2.z0}–${SAT2.z0 + SAT2.t} (vorher 1240–1350), X ±660…760.`, 'Links weiter auf Ebene 0 des Eck-Regals (zwischen den Pfosten).'],
+    ctx.hinweis('Satelliten 23 mm weiter hinten (direkt hinter der Kabelklappe).', [SAT2.rechts, H + SAT2.h + 40, SAT2.z0 + 55], {
+      masse: ['mass-ls-hinten'], details: [`Z ${SAT2.z0}–${SAT2.z0 + SAT2.t} (vorher 1195–1305), X ±660…760.`, 'Links weiter auf Ebene 0 des Eck-Regals (zwischen den Pfosten).'],
     });
   },
 };

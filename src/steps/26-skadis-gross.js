@@ -91,13 +91,13 @@ export default {
       m(g, id, R(120, 30, 30, 5), 'stahl_schwarz', -820, oben - 62, z + 30);
       m(g, id, B(30, 22, 26), 'alu', -775, oben - 62, z + 30);                                                     // Schlagfläche
       m(g, id, B(40, 12, 22), 'stahl_schwarz', -880, oben - 52, z + 30, [0, 0, 0.35]);                             // Klaue
-      // Schraubendreher in Halteleiste
-      m(g, id, R(200, 14, 40, 3), 'alu', -700, oben - 90, z + 20);
+      // Schraubendreher in Halteleiste – Korrektur 12.12.: 45 mm tiefer, Griffe stießen in den Träger
+      m(g, id, R(200, 14, 40, 3), 'alu', -700, oben - 135, z + 20);
       ['rot', 'blau', 'akzent_orange', 'rot', 'blau', 'akzent_orange'].forEach((mat, i) => {
         const x = -780 + i * 32, l = 90 + (i % 3) * 30;
-        m(g, id, C(12, 95), mat, x, oben - 90 + 55, z + 25);
-        m(g, id, C(13, 12), 'kunststoff_schwarz', x, oben - 90 + 105, z + 25);
-        m(g, id, new THREE.CylinderGeometry(3, 3, l, 8), 'alu', x, oben - 97 - l / 2, z + 25);
+        m(g, id, C(12, 95), mat, x, oben - 135 + 55, z + 25);
+        m(g, id, C(13, 12), 'kunststoff_schwarz', x, oben - 135 + 105, z + 25);
+        m(g, id, new THREE.CylinderGeometry(3, 3, l, 8), 'alu', x, oben - 142 - l / 2, z + 25);
       });
       // Zange: zwei Griffe (rot), Gelenk, Backen
       haken(-590, oben - 80);
@@ -106,13 +106,13 @@ export default {
       m(g, id, C(9, 18), 'alu', -590, oben - 105, z + 24, [Math.PI / 2, 0, 0]);
       m(g, id, B(14, 55, 12), 'stahl_schwarz', -594, oben - 75, z + 24, [0, 0, 0.06]);
       m(g, id, B(14, 55, 12), 'stahl_schwarz', -586, oben - 75, z + 24, [0, 0, -0.06]);
-      // Ablage + Werkzeugkoffer (mit Griff + Schnallen)
-      m(g, id, R(400, 14, 120, 3), 'alu', -400, unten(oben) + 160, z + 60);
-      [-560, -240].forEach((x) => m(g, id, B(14, 60, 110), 'alu', x, unten(oben) + 130, z + 55));
-      m(g, id, R(380, 150, 110, 10), 'rot', -400, unten(oben) + 242, z + 60);
-      m(g, id, B(382, 6, 112), 'kunststoff_schwarz', -400, unten(oben) + 262, z + 60);
-      [-520, -280].forEach((x) => m(g, id, R(26, 30, 6, 2), 'alu', x, unten(oben) + 262, z + 117));
-      m(g, id, new THREE.TorusGeometry(50, 8, 10, 24, Math.PI), 'kunststoff_schwarz', -400, unten(oben) + 317, z + 60);
+      // Ablage + Werkzeugkoffer (mit Griff + Schnallen) – Korrektur 12.12.: 45 mm tiefer, Griff stieß in den Träger
+      m(g, id, R(400, 14, 120, 3), 'alu', -400, unten(oben) - 45 + 160, z + 60);
+      [-560, -240].forEach((x) => m(g, id, B(14, 60, 110), 'alu', x, unten(oben) - 45 + 130, z + 55));
+      m(g, id, R(380, 150, 110, 10), 'rot', -400, unten(oben) - 45 + 242, z + 60);
+      m(g, id, B(382, 6, 112), 'kunststoff_schwarz', -400, unten(oben) - 45 + 262, z + 60);
+      [-520, -280].forEach((x) => m(g, id, R(26, 30, 6, 2), 'alu', x, unten(oben) - 45 + 262, z + 117));
+      m(g, id, new THREE.TorusGeometry(50, 8, 10, 24, Math.PI), 'kunststoff_schwarz', -400, unten(oben) - 45 + 317, z + 60);
       // Schreibzeug: Becher mit Stiften + Notizblock mit Linien
       m(g, id, R(90, 14, 60, 3), 'alu', -200, oben - 200, z + 30);
       m(g, id, new THREE.CylinderGeometry(38, 38, 100, 20, 1, true), 'stahl_schwarz', -200, oben - 143, z + 45);

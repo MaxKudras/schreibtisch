@@ -3,7 +3,8 @@
 // Spezifikation: docs/schritte/77-geraete-stapel.md
 import { teil } from './_teile.js';
 
-const D = { x0: 150, x1: 380, z0: 1320, z1: 1410, h: 32 };           // Dockingstation (Schritt 39) bleibt
+const D = { x0: 230, x1: 460, z0: 1320, z1: 1410, h: 32 };           // Dockingstation (Schritt 39) – Korrektur 12.12.: 80 mm nach rechts, frei vom Center (X ≤ 210)
+const VERSATZ = 80;
 const LUFT = 4;                                                          // Gummi-Abstandshalter (Wärme)
 export const STAPEL = { xm: (D.x0 + D.x1) / 2, zm: (D.z0 + D.z1) / 2, hoehe: D.h + LUFT + 26 + LUFT + 22 };
 
@@ -22,6 +23,7 @@ export default {
   build(ctx) {
     const H = ctx.param('tischhoehe');
     const ySw = D.h + LUFT, yHub = ySw + 26 + LUFT;
+    ctx.update('dockingstation', (o) => { o.position.x += VERSATZ; });
     ctx.update('ethernet-switch', (o) => { o.position.x += STAPEL.xm - 345; o.position.y += ySw; o.position.z += STAPEL.zm - 1490; });
     ctx.update('usb-hub', (o) => { o.position.x += STAPEL.xm - 190; o.position.y += yHub; o.position.z += STAPEL.zm - 1500; });
     const t = teil(ctx, 'geraete-stapel', { name: 'Stapel-Rahmen (Alu) + Gummi-Abstandshalter', masse: `Höhe ${STAPEL.hoehe} mm`, material: 'alu' });

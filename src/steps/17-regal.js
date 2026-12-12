@@ -94,8 +94,9 @@ export default {
     for (let i = 0; i < 9; i++) { const k = add(deko, new THREE.ConeGeometry(14, 220 - (i % 3) * 40, 4), i % 2 ? 'blatt_dunkel' : 'blatt_hell', -600 + Math.cos(i * 2.1) * 18, y3 + 100 - (i % 3) * 20, zm + Math.sin(i * 2.1) * 14, [Math.sin(i) * 0.12, i, Math.cos(i) * 0.12]); k.scale.set(1, 1, 0.25); }
     y3 = topf(deko, 0, auf(3), zm, 50, 80);
     for (let i = 0; i < 26; i++) {
-      const t = i / 25, x = Math.sin(i * 1.3) * 60 * (1 - t * 0.3), z = zm + 40 + t * 80, y = y3 + 20 - t * 230;
-      const k = add(deko, new THREE.SphereGeometry(16, 8, 6), i % 3 ? 'blatt_hell' : 'blatt_dunkel', x, Math.max(auf(2) + 120, y), Math.min(z, 1010), [i, i * 0.5, 0]); k.scale.set(1, 0.35, 1.4);
+      // Korrektur 12.12.: Ranke erst nach vorne über die Kante, dann runter (vorher hing sie durch den Boden) – rechts neben der Monitor-Stange
+      const t = i / 25, x = 95 + Math.sin(i * 1.3) * 30 * (1 - t * 0.3), z = zm + 40 + Math.min(1, t * 4) * (1030 - zm - 40), y = y3 + 20 - t * 230;
+      const k = add(deko, new THREE.SphereGeometry(16, 8, 6), i % 3 ? 'blatt_hell' : 'blatt_dunkel', t < 0.25 ? x * t * 4 : x, Math.max(auf(2) + 120, y), z, [0, i * 0.5, 0]); k.scale.set(1, 0.35, 1.4);
     }
     y3 = topf(deko, 600, auf(3), zm, 45, 80);
     add(deko, new THREE.CapsuleGeometry(28, 120, 6, 12), 'blatt_dunkel', 600, y3 + 85, zm);

@@ -39,3 +39,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 - Inhalt der 12 Schubladen angenommen (Handcreme, Batterien, Putztücher …) – was soll rein?
 - Regal 35 × 25 cm, 88 cm hoch angenommen. Bei Tischhöhe 200 cm stößt die Deko an die Decke (wie die Monitore).
 - Unterste Schublade in Höhe der unteren Platte (65 cm) lässt sich nur halb öffnen (Airbrush-Kammer davor).
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Magnetschiene an der Kante Z 1150 um die Kabel-Wirbelsäule herum geteilt (X bis −765 / ab −675). Turm-Schubladen, die unter die Oberkante der unteren Platte reichen, öffnen nicht (Hinweis-Detail erklärt das). Geode 16 mm höher.

@@ -55,7 +55,9 @@ export default {
       { x: MUELL_OBEN.x, z: MUELL_OBEN.z, r: 57 }, { x: MUELL_UNTEN.x, z: MUELL_UNTEN.z, r: MUELL_UNTEN.r },
     ]));
     const kanten = KANTEN_UNTEN.filter((k) => !(k.achse === 'z' && k.flaeche === -900 && k.von === 1150))
-      .map((k) => (k.achse === 'x' && k.flaeche === 1150 && k.von === -912 ? { ...k, von: SCHNITT.x1 } : k));
+      .map((k) => (k.achse === 'x' && k.flaeche === 1150 && k.von === -912 ? { ...k, von: SCHNITT.x1 } : k))
+      // Korrektur 12.12.: hinten links Lücke für die Kabel-Wirbelsäule (X −760…−680), sonst lief sie durch die Schiene
+      .reduce((l, k) => (k.achse === 'x' && k.flaeche === 1150 && k.von === SCHNITT.x1 ? l.concat([{ ...k, bis: -765 }, { ...k, von: -675 }]) : l.concat([k])), []);
     ctx.replace('magnetschiene-unten', () => schieneRundum(ctx, 'magnetschiene-unten', 'Magnetschiene untere Platte (rundum)', UNTERPLATTE.OBERKANTE - UNTERPLATTE.DICKE, UNTERPLATTE.OBERKANTE, kanten));
     ctx.replace('schrank-links', () => korpus(ctx, 'schrank-links', 'Schrank links (hinten gekürzt: Platz für Schubladen-Turm + Bein)', -850, -600, 0, UNTERPLATTE.BOX_H, 1420, 1800));
     ctx.update('schranklicht', (o) => o.traverse((c) => { if (c.isMesh && c.position.x < 0 && Math.abs(c.position.z - 1175) < 1) c.position.z = 1440; }));
@@ -84,8 +86,8 @@ export default {
     d.box(130, 6, 40, 'walnuss', -765, y2 + 3, 1350);
     [-810, -780, -750, -720].forEach((x, i) => { d.zyl(9, 120, 'glas', x, y2 + 66, 1350); d.zyl(8, 30 + i * 15, ['fluessig_gruen', 'rubin', 'fluessig_blau', 'amethyst'][i], x, y2 + 11 + (30 + i * 15) / 2, 1350); });
     // oben: Geode mit Amethyst, Pflanze, Mikroskop, Gold-/Silberbarren
-    d.geo(new THREE.SphereGeometry(60, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), 'geode_stein', -935, y4 + 56, 1250, [0, 0, -0.5]);
-    for (let i = 0; i < 7; i++) d.zyl(7, 40 + (i % 3) * 12, 'amethyst', -935 + Math.cos(i) * 22, y4 + 30, 1250 + Math.sin(i) * 22, [Math.sin(i) * 0.3, 0, 0.3], 9, 6);
+    d.geo(new THREE.SphereGeometry(60, 20, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), 'geode_stein', -935, y4 + 72, 1250, [0, 0, -0.5]);   // Korrektur 12.12.: 16 mm höher, stand im Boden
+    for (let i = 0; i < 7; i++) d.zyl(7, 40 + (i % 3) * 12, 'amethyst', -935 + Math.cos(i) * 22, y4 + 46, 1250 + Math.sin(i) * 22, [Math.sin(i) * 0.3, 0, 0.3], 9, 6);
     d.box(90, 14, 110, 'stahl_schwarz', -730, y4 + 7, 1250); d.box(22, 130, 30, 'stahl_weiss', -730, y4 + 75, 1215); d.zyl(13, 90, 'stahl_weiss', -730, y4 + 130, 1235, [-0.5, 0, 0]);
     [[-830, 0, 'gold'], [-780, 0, 'gold'], [-805, 26, 'gold'], [-890, 0, 'silber']].forEach(([x, dy, m]) => { const k = d.zyl(40, 26, m, x, y4 + 13 + dy, 1355, [0, Math.PI / 4, 0], 52, 4); k.scale.set(0.9, 1, 0.55); });
     d.zyl(44, 95, 'ton', -835, y4 + 47.5, 1235, null, 36); d.zyl(40, 4, 'erde', -835, y4 + 91, 1235);
@@ -103,7 +105,9 @@ export default {
     SCHUB.forEach((n, i) => {
       const id = `turm-schublade-${i + 1}`;
       const s = teil(ctx, id, { name: `Turm-Schublade T${i + 1}: ${n}`, masse: `${tb - 26} × ${Math.round(sh - 3)} × ${tt - 20} mm`, material: 'walnuss' });
-      const y0 = yO - W - (i + 1) * sh + 1.5, ym = y0 + (sh - 3) / 2, dz = auf * (0.55 + 0.04 * (i % 3));
+      const y0 = yO - W - (i + 1) * sh + 1.5, ym = y0 + (sh - 3) / 2;
+      // Korrektur 12.12.: Schubladen, die gerade auf/unter Höhe der unteren Platte hängen, können nicht ausfahren (Platte/Schrank davor)
+      const frei = y0 >= UNTERPLATTE.OBERKANTE + 2, dz = frei ? auf * (0.55 + 0.04 * (i % 3)) : 0;
       s.box(tb - 26, sh - 3, 10, 'walnuss', txm, ym, T.z1 - 5 + dz);
       s.box(tb - 34, 4, tt - 30, 'birke_multiplex', txm, y0 + 3, T.z1 - 10 - (tt - 30) / 2 + dz);
       [-1, 1].forEach((q) => s.box(4, sh - 12, tt - 30, 'birke_multiplex', txm + q * ((tb - 34) / 2 - 2), y0 + (sh - 12) / 2 + 3, T.z1 - 10 - (tt - 30) / 2 + dz));
@@ -125,7 +129,7 @@ export default {
       details: ['Ebene 0: Ladestation + linker Lautsprecher · Ebene 1: Getränke · Ebene 2: Totenkopf, Edelsteine, Laborglas · oben: Geode, Pflanze, Mikroskop, Gold/Silber.', 'Offen (nur Eck-Stützen) – von vorne und rechts erreichbar, LED unter jedem Boden.'],
     });
     ctx.hinweis('Schubladen-Turm genau darunter: 12 kleine Schubladen T1–T12 (antippen).', [txm, (yO + yU) / 2, T.z1 + 40 + auf * 0.6], {
-      masse: ['mass-turm-hoehe', 'mass-turm-breite', 'mass-turm-boden'], details: SCHUB.map((n, i) => `T${i + 1}: ${n}`),
+      masse: ['mass-turm-hoehe', 'mass-turm-breite', 'mass-turm-boden'], details: SCHUB.map((n, i) => `T${i + 1}: ${n}`).concat(['Schubladen, die gerade unter der Oberkante der unteren Platte hängen, gehen nicht auf – erst die Platte hochfahren.']),
     });
     ctx.hinweis('Darunter frei geräumt: untere Platte ausgeschnitten, Schrank links hinten gekürzt.', [-850, UNTERPLATTE.OBERKANTE + 10, 1280], {
       details: [`Ausschnitt X ${SCHNITT.x0}…${SCHNITT.x1}, Z ${SCHNITT.z0}…${SCHNITT.z1}.`, 'Schrank links jetzt Z 1420…1800 (so tief wie die Schubladen) – das linke Bein steht frei dahinter.', 'Klapp-Schublade K1 entfällt (der Turm hängt darunter).'],

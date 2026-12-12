@@ -35,3 +35,7 @@ Regal fährt mit der Platte (Stäbe auf der Leiste). Folge: Kabelklappe nur noch
 | Oberster Boden | H + 950 | unverändert (Decke wie vorher) |
 | Neuer Boden (unten) | – | Fachbücher, Laborjournale, 2 Schachteln (Annahme) |
 | Efeutute (Schritt 51) | unter Boden 350 | hängt unter dem untersten Boden |
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Efeutute-Ranke läuft erst nach vorne über die Kante, dann nach unten (X ≈ 95, rechts neben der Monitor-Stange) – vorher schnitt sie die Stange.

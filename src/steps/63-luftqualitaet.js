@@ -23,7 +23,7 @@ export default {
     const H = ctx.param('tischhoehe');
     // Sensor oben auf dem Mini-Regal
     const s = teil(ctx, 'luftsensor', { name: 'Luftqualitäts-Sensor', masse: '90 × 60 × 40 mm', material: 'kunststoff_weiss' });
-    const sx = WAND.x1 + 50, sy = H + 545, sz = 2690;
+    const sx = WAND.x1 + 50, sy = H + 596, sz = 2738;   // Korrektur 12.12.: auf der Box statt in den Sachen auf dem Regal
     const g = new THREE.Group(); g.position.set(sx, sy, sz); g.rotation.y = Math.PI / 2; s.g.add(g);
     const k = teil(ctx, 'luftsensor', null, g);
     k.box(90, 60, 40, 'kunststoff_weiss', 0, 30, 0);

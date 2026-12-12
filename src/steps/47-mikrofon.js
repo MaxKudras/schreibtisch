@@ -1,4 +1,4 @@
-// Schritt 47 (Aufgabe 44) – Mikrofon an einem Schwenkarm, Klemme vorne links.
+// Schritt 47 (Aufgabe 44) – Mikrofon an einem Schwenkarm, Schraub-Fuß vorne links.
 // Spezifikation: docs/schritte/47-mikrofon.md
 import { teil } from './_teile.js';
 
@@ -9,11 +9,11 @@ export default {
   titel: 'Mikrofon am Schwenkarm',
   kurz: 'Podcast-Mikrofon mit Spinne und Popschutz am Schwenkarm – vor dir zum Sprechen, weggeschwenkt nach links oben.',
   beschreibung: [
-    'Schwenkarm mit Klemme vorne links an der Platte (vor der Leuchte, hinter dem Totenkopf).',
+    'Schwenkarm mit Schraub-Fuß vorne links auf der Platte (vor der Leuchte, hinter dem Totenkopf).',
     'Im Einsatz hängt das Mikro ca. 40 cm vor deinem Mund, links von der Tastatur; weggeschwenkt steht es links oben.',
     'Fährt mit der Platte mit → passt im Sitzen und Stehen. Kabel läuft im Arm.',
   ],
-  offeneFragen: ['Lage der Klemme + Mikrofonart (dynamisch, XLR/USB) angenommen.'],
+  offeneFragen: ['Lage des Fußes + Mikrofonart (dynamisch, XLR/USB) angenommen.'],
   parameter: {
     mikrofon: { label: 'Mikrofon', min: 0, max: 100, start: 100, schritt: 10, einheit: '%', klick: ['mikrofon'], klickWerte: [100, 0],
       presets: [{ label: 'Weggeschwenkt', wert: 0 }, { label: 'Vor dir', wert: 100 }] },
@@ -28,9 +28,9 @@ export default {
     const t = teil(ctx, 'mikrofon', { name: 'Mikrofon + Schwenkarm', masse: 'Arm 2 × 400 mm', material: 'stahl_schwarz' });
     const lerp = (a, b) => a + (b - a) * k;
     const mic = new THREE.Vector3(lerp(POS.weg[0], POS.an[0]), H + lerp(POS.weg[1], POS.an[1]), lerp(POS.weg[2], POS.an[2]));
-    // Klemme + Säule
+    // Fuß + Säule
     t.box(50, 20, 60, 'stahl_schwarz', KLEMME.x, H + 10, KLEMME.z);
-    t.box(50, 80, 10, 'stahl_schwarz', KLEMME.x, H - 20, KLEMME.z - 35);
+    t.box(60, 4, 70, 'stahl_schwarz', KLEMME.x, H + 2, KLEMME.z);                  // Schraub-Fuß (Korrektur 12.12.: keine Klemmbacke unter der Platte – dort sitzen Träger/Konsole)
     const sockel = new THREE.Vector3(KLEMME.x, H + 140, KLEMME.z);
     t.kabel([KLEMME.x, H + 20, KLEMME.z], sockel.toArray(), 12, 'stahl_schwarz');
     // Zwei-Gelenk-Arm: Ellbogen über der Verbindungslinie
@@ -54,7 +54,7 @@ export default {
     t.kabel([mic.x, mic.y + 40, mic.z + 15], [mic.x, mic.y + 40, mic.z + 66], 2, 'stahl_schwarz');
     ctx.dim('mass-mikro-mund', { from: [mic.x, mic.y + 40, mic.z + 70], to: [0, H + 450, 2150], label: k > 0.5 ? '≈ 40 cm zum Mund' : 'weggeschwenkt' });
     ctx.hinweis(k > 0.5 ? 'Mikrofon vor dir (antippen: wegschwenken).' : 'Mikrofon weggeschwenkt (antippen: holen).', [mic.x, mic.y + 120, mic.z], {
-      masse: ['mass-mikro-mund'], details: ['Klemme vorne links (X −965, Z 1420).', 'Arm 2 × 40 cm, fährt mit der Platte mit.', 'Popschutz + Spinne gegen Tippgeräusche.'],
+      masse: ['mass-mikro-mund'], details: ['Schraub-Fuß vorne links (X −965, Z 1420).', 'Arm 2 × 40 cm, fährt mit der Platte mit.', 'Popschutz + Spinne gegen Tippgeräusche.'],
     });
   },
 };

@@ -28,3 +28,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details); Maßlinien: 
 ## Offene Fragen / Annahmen
 
 - Luftreiniger-Größe angenommen; reicht einer, oder zusätzlich eine Absaugung direkt an der Airbrush-Kammer?
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Sensor bei Y H+596, Z 2738 (vorher Überlappung mit dem Mini-Regal).

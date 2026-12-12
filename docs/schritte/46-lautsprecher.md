@@ -29,3 +29,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details); Maßlinien: 
 
 - 3.1 = links + Mitte + rechts + Subwoofer. Für echten Surround bräuchte man zusätzlich 2 Lautsprecher hinter dir (5.1) – willst du das?
 - Größen angenommen; der rechte Satellit steht 1 cm unter dem hochkant-Monitor.
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Satelliten Z 1195…1305 (statt ab 1240); Center schmaler: 22 × 6 × 8 cm bei X −110…110, Z 1318…1398 – vorher überlappte er mit dem Geräte-Stapel (USB-Hub/Switch/Dock).

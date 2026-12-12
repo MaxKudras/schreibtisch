@@ -26,3 +26,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 
 - Belegung der Dosen angenommen – welche Geräte hast du genau?
 - Aufroller-Lage vorne rechts (zwischen Klappfach F2 und F3) angenommen.
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Kabel-Aufroller: Kabel tritt unter der Vorderkante aus (Austritt Y H−61, Z 1788). Untere smarte Leiste 36 mm versenkt (kollidierte bei Sitzhöhe mit den Kippschubladen).

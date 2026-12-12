@@ -21,3 +21,7 @@ Regler `kammer` (0–100 %) und `absaugung` (aus/an). Höhe im Modell = min(gew�
 
 - Lage, Größe, faltbare Bauweise angenommen (die obere Platte deckt die untere komplett ab).
 - Abluft-Ziel offen.
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Kammer beginnt bei X −795 statt −840 (Kollision mit dem Seiten-Turm). Abluft-Schlauch bleibt bei Z 1450 – zum Öffnen der Turm-Schubladen kurz abziehen.

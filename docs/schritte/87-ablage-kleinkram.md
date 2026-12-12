@@ -36,3 +36,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 - Collegeblock-Halter in den 20-cm-Streifen (der äußere Streifen ist mit Kabeldurchlässen und Pflanze belegt) – ok?
 - Teelichter: echte Flamme oder LED-Teelichter (sicherer neben Papier/Lösungsmitteln)? Echt angenommen, mit Metallschale.
 - Hantelgewicht 3 kg angenommen.
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Collegeblock-Halter bei X −720 (Lehne nach hinten geneigt), wegen neuem Kabeldurchlass. Versteckkasten flacher (Deckel 7 mm, Filzmulde 12 mm) bei X 760…860, Z 1580…1705. Schredder ist jetzt ein Bodengerät neben dem Schrank (X 975…1135, Z 1230…1510, 38 cm hoch) – auf dem Müllrohr kollidierte er. Duct Tape bei X 540, Zollstock bei X 796; Ladefach-Klappe öffnet nach links.

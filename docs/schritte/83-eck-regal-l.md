@@ -31,3 +31,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 - „Links an der Hauptplatte“ als Schenkel nach vorne entlang der linken Kante verstanden – richtig? (Alternative: L nach rechts hinter die Monitore.)
 - Tiefe des Schenkels 20 cm angenommen (freie Fläche links vorne schrumpft auf 25 × 33 cm).
 - Sammlerstücke als Beispiel-Objekte (Größen angenommen) – deine echten Stücke?
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Mikrofon um 27 cm (statt 19,5 cm) nach rechts versetzt – sonst Kollision mit dem L-Schenkel.

@@ -25,3 +25,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 ## Offene Fragen / Annahmen
 
 - „auf die Dockingstation und die Switch“ als Stapel Dock → Switch → USB-Hub verstanden. Gemeint war vielleicht nur Switch auf Dock?
+
+## Korrektur 12.12. (Überlappungs-Prüfung mit `npm run kollision`)
+
+- Dockingstation X 230…460 und um 80 mm nach rechts versetzt (Platz für den Center-Lautsprecher).
