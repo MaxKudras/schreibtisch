@@ -36,6 +36,7 @@ Sprache im Projekt: **Deutsch** (UI-Texte, Kommentare, Commit-Messages, Antworte
 5. Unklarheiten der Aufgabe **vor** dem Bauen klären (AskUserQuestion mit Vorschlägen). Der Nutzer diktiert per
    Sprache: Zahlen und Einheiten können verrutschen („4 mm“ meinte 4 cm) – bei Zweifel nachfragen.
 6. Neue Ideen von Claude nur als Vorschlag (Abschnitt „Vorschläge“ in `docs/plan.md`), nie ungefragt bauen.
+7. Verweise auf Dateien immer **genau**: Datei + Abschnitt (Überschrift) und/oder Zeile – nie nur „steht in Datei X“ (Nutzer 12.12.).
 
 ## Arbeitsweise (wichtigste Regeln)
 
@@ -70,6 +71,7 @@ und Agenten in `.claude/agents/` (siehe unten).
 | `HANDY=1 npm run shots -- 6 schritt` | Screenshot in iPhone-Größe (375 × 667) |
 | `npm run shots -- 2-4 vorne oben` | Bereich + bestimmte Ansichten (`schritt, perspektive, vorne, oben, links, rechts`) |
 | `npm run masse -- 3` | alle Teile von Schritt 3 mit gemessener Bounding-Box in mm |
+| `npm run kollision -- 3` (`PARAMS="tischhoehe=715"`, Bereich `1-95`) | Teile, die sich durchdringen (Mesh gegen Mesh); Gewolltes steht in `ERLAUBT` in `tools/kollision.mjs` |
 | `npm run build` | `dist/index.html` bauen – eine Datei mit allem, läuft auf altem iOS-Safari |
 | `CHECK_DIST=1 NO_WEBGL2=1 npm run check` | gebaute Datei prüfen und dabei ein Gerät ohne WebGL2 simulieren |
 | `npm run vendor` | Three.js aus `node_modules` nach `vendor/three` kopieren (nur bei Versions-Update) |

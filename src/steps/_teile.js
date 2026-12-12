@@ -30,6 +30,7 @@ export function teil(ctx, id, meta, parent = null) {
       const v = new THREE.Vector3(...a), n = new THREE.Vector3(...b);
       const k = fertig(new THREE.Mesh(new THREE.CylinderGeometry(r, r, Math.max(0.5, v.distanceTo(n)), 10), M(mat)), mat, (v.x + n.x) / 2, (v.y + n.y) / 2, (v.z + n.z) / 2);
       k.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n.clone().sub(v).normalize());
+      k.userData.kabel = true;
       return k;
     },
   };

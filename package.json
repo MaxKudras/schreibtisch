@@ -10,6 +10,7 @@
     "check": "node tools/check.mjs",
     "shots": "node tools/screenshot.mjs",
     "masse": "node tools/measure.mjs",
+    "kollision": "node tools/kollision.mjs",
     "build": "node tools/build.mjs"
   },
   "devDependencies": {

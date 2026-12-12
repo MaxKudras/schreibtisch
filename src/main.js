@@ -710,6 +710,23 @@ window.__desk = {
     if (b.isEmpty()) b.setFromObject(o);
     return { min: b.min.toArray().map((v) => Math.round(v * 1000)), max: b.max.toArray().map((v) => Math.round(v * 1000)) };
   },
+  // Für tools/kollision.mjs: jedes Mesh als orientierte Box (lokale Geometrie-Box + Weltmatrix), nach Teil gruppiert.
+  meshBoxen: () => {
+    const out = [];
+    for (const [id, p] of state.current.parts) {
+      if (p.meta && p.meta.hilfsobjekt) continue;
+      p.obj.updateWorldMatrix(true, true);
+      p.obj.traverse((k) => {
+        if (!k.isMesh || k.userData.effekt || !k.visible || !k.geometry) return;
+        let v = k; while (v) { if (!v.visible) return; v = v.parent; }
+        const m = k.material; if (m && (m.opacity < 0.3 || m.blending === THREE.AdditiveBlending)) return;
+        if (!k.geometry.boundingBox) k.geometry.computeBoundingBox();
+        const b = k.geometry.boundingBox;
+        out.push({ id, typ: k.geometry.type, kabel: !!k.userData.kabel || k.geometry.type === 'TubeGeometry', min: b.min.toArray(), max: b.max.toArray(), m: k.matrixWorld.elements.slice() });
+      });
+    }
+    return out;
+  },
   error: () => ($('error').hidden ? null : $('error').textContent),
   params: () => Object.values(paramDefs(steps, state.index)),
   werte: () => ({ ...state.params }),
