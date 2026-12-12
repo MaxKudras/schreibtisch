@@ -16,6 +16,7 @@ const defs = {
   // Kunststoff / Sonstiges
   kunststoff_schwarz: { color: 0x1c1c1f, roughness: 0.55, metalness: 0.0 },
   kunststoff_weiss:   { color: 0xf2f2f0, roughness: 0.5,  metalness: 0.0 },
+  kunststoff_grau: { color: 0x9a9ea5, roughness: 0.6, metalness: 0.0 },   // Bürogeräte (Drucker)
   filz_grau:    { color: 0x7d7f84, roughness: 0.95, metalness: 0.0 },
   filz_dunkel:  { color: 0x3a3c41, roughness: 0.97, metalness: 0.0 },
   gummi:        { color: 0x2a2b2e, roughness: 0.9,  metalness: 0.0 },
