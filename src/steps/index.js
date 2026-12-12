@@ -92,6 +92,10 @@ import projektlager from './88-projektlager.js';
 import luftfeuchte from './89-luftfeuchte.js';
 import tageslichtFenster from './90-tageslicht-fenster.js';
 import zauberstab from './91-zauberstab.js';
+import whiteboardMobil from './92-whiteboard-mobil.js';
+import druckerArchiv from './93-drucker-archiv.js';
+import beinfreiheit from './94-beinfreiheit.js';
+import seitenAuszug from './95-seiten-auszug.js';
 
 export const steps = [
   raum,
@@ -186,4 +190,8 @@ export const steps = [
   luftfeuchte,
   tageslichtFenster,
   zauberstab,
+  whiteboardMobil,
+  druckerArchiv,
+  beinfreiheit,
+  seitenAuszug,
 ];
