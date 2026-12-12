@@ -104,7 +104,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 81 | **Fläche hinter den Monitoren nutzen + gut erreichbar** (11.12.) | – | 💡 Plan in `docs/zukunftsplan.md` §8 – Empfehlung Seiten-Auszug, wartet auf Freigabe |
 | 82 | **Kontrollzentrum 2.0: mehr Regler, kompakter, overengineert, neuer Ort** (11.12.) | 10, 76 | ✅ gebaut (Schritt 78) – links neben der Tastatur angenommen |
 | 83 | **Handyhalterung als Monitor-Erweiterung, Wireless-Laden in der Halterung** (11.12.) | 38, 57 | ✅ gebaut (Schritt 79), Ladefläche (60) entfernt |
-| 84 | **„create“-Licht gefällt nicht** (11.12.) | 47 | ✅ Neon-Schriftzug entfernt (Schritt 80) – Ersatz? offen |
+| 84 | **„create“-Licht gefällt nicht** (11.12.) | 47 | ✅ Neon-Schriftzug entfernt (Schritt 80) – Ersatz: Nutzer 12.12. „freilassen“ |
 | 85 | **Stuhl: ergonomisch, gepolstert, Armlehnen → Sitzerweiterung, Kissen, Beinauflage, Synchron, Forward Tilt** (11.12.) | – | ✅ gebaut (Schritt 81) – alles per Regler/Antippen |
 | 86 | **Overengineered Zukunftsplan (Organisation, IT, Gesundheit, Management, Kleinigkeiten, links extra)** (11.12.) | alle | 💡 `docs/zukunftsplan.md` – wartet auf Auswahl |
 | 87 | **Nummern für Klappfächer/Klapp-Schubladen, Klappfächer fahren heraus; Kabel-Wirbelsäule hinter das linke Bein; Eck-Regal + Schubladen-Turm getrennt** (11.12.) | 6, 30, 3, 74 | ✅ Korrekturen 11/33, 08, 72 |
@@ -118,6 +118,13 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 | 95 | **Luftbefeuchter + Luftentfeuchter** (11.12.) | 63 | ✅ gebaut (Schritt 89) |
 | 96 | **Tageslicht-Fenster (ohne UV)** (B9, 11.12.) | – | ✅ gebaut (Schritt 90) – an der Wand links statt Decke (Viewer kann nicht nach oben schauen) |
 | 97 | **Zauberstab (Gesten-Fernbedienung)** (11.12.) | – | ✅ gebaut (Schritt 91) – Gesten-Belegung ist Vorschlag |
+| 98 | **Whiteboard auf Rollen 80 × 140, drehbar/neigbar, 5 Modul-Boxen mit Magnetkarten** (B20/B21, 12.12.) | 14 | ✅ gebaut (Schritt 92) – Parkplatz rechts neben dem Tisch angenommen |
+| 99 | **Drucker + Archiv** („gucke das es gut hinpasst“, 12.12.) | 87 | ✅ gebaut (Schritt 93) – Sideboard links neben dem Seitenteil |
+| 100 | **Mehr Beinfreiheit: A PC in den rechten Schrank (Test), B USV flach hinten, C Drucker erklären** (12.12.) | 72 | ✅ A+B gebaut (Schritt 94) – A nur mit kompaktem Gehäuse (Tischsäule im Fach); C erklärt in `docs/b-punkte-erklaert.md` → Entscheidung offen |
+| 101 | **Fläche hinter den Monitoren: einfacher Seiten-Auszug mit klarem Zweck** (12.12.) | 81 | ✅ gebaut (Schritt 95) – manuell, 45 cm Auszug |
+| 102 | **Kabeldurchlässe: die 2 vorderen weg, neuer hinten auf der anderen Seite des Zeichenbretts** (12.12.) | 73 | ✅ Korrektur Schritt 73 |
+| 103 | **Alle überlappenden Modelle finden + fixen** (z. B. Geräte-Stapel ↔ Center-Lautsprecher, 12.12.) | alle | ✅ Werkzeug `npm run kollision` + Korrekturen 17, 26, 29, 46, 47, 63, 72, 77, 82, 83, 86, 87 – offen: Airbrush-Kammer bei Sitzhöhe (siehe Bericht) |
+| 104 | **B-Punkte verständlich erklären; Zukunftsplan: Status auf einen Blick** (12.12.) | 86, 89 | ✅ `docs/b-punkte-erklaert.md`, `docs/zukunftsplan.md` „Auf einen Blick“ – wartet auf Auswahl |
 | 20 | **Vorschläge von Claude** (siehe unten) – nur nach Freigabe | – | ⏳ |
 
 ## Vorschläge (noch nicht eingeplant)
@@ -125,7 +132,7 @@ Geräte, die Strom und Halterungen brauchen, dann Stauraum und Deko.
 > **Neu 11.12.:** großer Zukunftsplan mit ~60 Vorschlägen nach Lebensbereichen + Plan für die Fläche hinter den Monitoren: `docs/zukunftsplan.md`.
 - Kameralicht schlanker: zwei LED-Röhren links/rechts am oberen Monitor statt Panel auf Stange (falls das Panel auch stört).
 
-**Mehr Beinfreiheit (Aufgabe 72, 11.12.)** – heute frei: vorne ca. 43 cm zwischen Drucker (X −200) und PC (X 230), hinten durch USV/PC enger.
+**Mehr Beinfreiheit (Aufgabe 72, 11.12.)** – ✅ 12.12.: A testweise + B gebaut (Schritt 94), C erklärt, D nicht gewählt. Ursprüngliche Liste – heute frei: vorne ca. 43 cm zwischen Drucker (X −200) und PC (X 230), hinten durch USV/PC enger.
 - A) **PC in den rechten Schrank** (Schubladen r3+r4 → PC-Fach mit Lüftungsgitter, 50 × 30 × 65 cm) → rechts 21 cm mehr Fußraum.
 - B) **USV mit in den rechten Schrank** oder flach hinten unter den Hauptorganisierer → Fußraum hinten frei.
 - C) **3D-Drucker raus aus dem Beinraum**: auf eigenen Rollwagen/Schrank neben dem Tisch (links oder rechts) – +40 cm Fußraum links; PLA-Box wandert mit.
