@@ -26,3 +26,7 @@ Lage und Maße: Konstanten oben im Code + Hinweis-Punkte (Details).
 
 - Lage im Streifen hinter dem Zeichenbrett angenommen (vorne sitzt jetzt das Kontrollzentrum). Lieber woanders?
 - Steckdosenleiste: 4 Schuko + 2 USB-C angenommen.
+
+## Korrektur 12.12. (vom Nutzer)
+
+- Nutzer (12.12.): „ich finde den hintersten gut und die 2 forderen sollen entfernt werden. ebenso soll auf der anderen seite des zeichenbretts auch einer hinten sein“. Jetzt 2 Durchlässe bei X −895: Z 2530 (hinter dem Zeichenbrett, der bisherige hinterste) und Z 1900 (vor dem Zeichenbrett, neu). Kanal 16 × 12 mm bei X −921 unter der Platte (Z 1875…2555), Abgang bei Z 2540 zur Steckdosenleiste.
