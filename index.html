@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schreibtisch – Schritt für Schritt</title>
+  <meta name="claude:search" content="Interaktiver 3D-Planer für einen Schreibtisch, Schritt für Schritt aufgebaut. Man blättert über eine Zeitleiste durch die Bauschritte, sieht neue, geänderte und entfernte Teile farbig markiert, mit Maßlinien und Stückliste. Ähnlich einem Möbel-Konfigurator oder einer Bauanleitung in 3D." />
+  <link rel="stylesheet" href="src/style.css" />
+  <script>
+    // Fehler sichtbar machen (auch auf dem Handy ohne Konsole): Meldung + Datei:Zeile:Spalte
+    (function () {
+      function zeige(text) {
+        var box = document.getElementById('error');
+        if (!box) { document.addEventListener('DOMContentLoaded', function () { zeige(text); }); return; }
+        box.hidden = false;
+        box.textContent = (box.textContent && !box.hidden ? box.textContent + '\n' : '') + text;
+      }
+      window.addEventListener('error', function (e) {
+        var ort = e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ':' + e.colno + ')' : '';
+        var stack = e.error && e.error.stack ? '\n' + String(e.error.stack).split('\n').slice(0, 4).join('\n') : '';
+        zeige('Fehler: ' + (e.message || 'unbekannt') + ort + stack + (/^Script error/.test(e.message || '') ? '\n(Browser verbirgt Details – Fehler stammt vermutlich nicht aus dieser Seite)' : ''));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason; zeige('Fehler (Promise): ' + (r && r.message ? r.message : String(r)));
+      });
+    })();
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <section id="viewport" aria-label="3D-Ansicht">
+      <div id="canvas-host"><div id="hint-card" class="hint-card" hidden></div></div>
+
+      <div class="toolbars" id="toolbars">
+        <button id="b-menu" class="menu-btn" aria-expanded="true" title="Leisten ein-/ausklappen">☰ <span id="b-menu-text">Einklappen</span></button>
+      <div class="toolbar toolbar-views" role="group" aria-label="Kamera">
+        <button data-view="schritt" title="Kamera dieses Schritts (C)">Schritt</button>
+        <button data-view="perspektive" title="Perspektive (1)">3D</button>
+        <button data-view="vorne" title="Von vorne (2)">Vorne</button>
+        <button data-view="oben" title="Von oben (3)">Oben</button>
+        <button data-view="links" title="Von links (4)">Links</button>
+        <button data-view="rechts" title="Von rechts (5)">Rechts</button>
+      </div>
+
+      <div class="toolbar toolbar-toggles" role="group" aria-label="Anzeige">
+        <label title="Neu/geändert/entfernt farbig markieren (D)"><input type="checkbox" id="t-diff" checked /> Änderungen</label>
+        <label title="Maßlinien (M)"><input type="checkbox" id="t-dims" checked /> Maße</label>
+        <label title="Alle Maßlinien statt nur der zu den Punkten dieses Schritts"><input type="checkbox" id="t-alle-masse" /> alle Maße</label>
+        <label title="Hilfsobjekte wie Größenvergleich (H)"><input type="checkbox" id="t-helpers" checked /> Hilfsobjekte</label>
+        <label title="Nummerierte Markierungen: was in diesem Schritt gemacht wurde (N)"><input type="checkbox" id="t-hints" checked /> Markierungen</label>
+        <button id="b-raumlicht" title="Raumlicht: Tag / Abend / Nacht (L) – nachts sieht man die Lampen wirklich leuchten">☀ Tag</button>
+        <button id="b-prev-hold" title="Gedrückt halten (oder Taste V): vorherigen Schritt zeigen">Vorher ⇆</button>
+      </div>
+      </div>
+
+      <div id="legend" class="legend">
+        <span><i class="sw sw-new"></i>neu</span>
+        <span><i class="sw sw-changed"></i>geändert</span>
+        <span><i class="sw sw-removed"></i>entfernt</span>
+      </div>
+
+      <div id="compare-badge" class="compare-badge" hidden>Vorheriger Schritt</div>
+      <div id="error" class="error" hidden></div>
+
+      <nav id="timeline" aria-label="Schritte">
+        <button id="b-prev" class="nav-btn" title="Vorheriger Schritt (←)">◀</button>
+        <ol id="timeline-dots"></ol>
+        <button id="b-next" class="nav-btn" title="Nächster Schritt (→)">▶</button>
+      </nav>
+    </section>
+
+    <aside id="panel">
+      <header>
+        <p class="eyebrow" id="step-counter">Schritt 0 / 0</p>
+        <h1 id="step-title">…</h1>
+        <p class="lead" id="step-short"></p>
+      </header>
+
+      <section id="sec-params" class="params-box" hidden>
+        <h2>Einstellen</h2>
+        <div id="params"></div>
+      </section>
+
+      <section>
+        <h2>Was in diesem Schritt passiert</h2>
+        <ul id="step-desc"></ul>
+      </section>
+
+      <section id="sec-hints" hidden>
+        <h2>Im Modell markiert</h2>
+        <ol id="step-hints" class="hints"></ol>
+      </section>
+
+      <section id="sec-changes">
+        <h2>Änderungen gegenüber vorher</h2>
+        <ul id="step-changes" class="changes"></ul>
+      </section>
+
+      <section id="sec-questions">
+        <h2>Offene Fragen</h2>
+        <ul id="step-questions" class="questions"></ul>
+      </section>
+
+      <section>
+        <h2>Stückliste (Stand dieses Schritts)</h2>
+        <table id="parts">
+          <thead><tr><th>Teil</th><th>Maße</th><th>seit</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="sec-selected" hidden>
+        <h2>Ausgewähltes Teil</h2>
+        <div id="selected"></div>
+      </section>
+
+      <footer class="keys">
+        <kbd>←</kbd><kbd>→</kbd> Schritte · <kbd>V</kbd> vorher · <kbd>D</kbd> Änderungen · <kbd>M</kbd> Maße · <kbd>N</kbd> Markierungen · <kbd>1</kbd>–<kbd>5</kbd> Ansichten · Klick auf Teil = Details
+      </footer>
+    </aside>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
